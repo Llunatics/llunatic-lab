@@ -7,6 +7,10 @@
   "en": "A method of comparing two versions of a web page by showing each to a different group of visitors and measuring which performs better — usually delivered by injecting JavaScript into the page.",
   "id": "Metode membandingkan dua versi halaman web dengan menampilkan masing-masing ke kelompok pengunjung berbeda lalu mengukur mana yang lebih baik — biasanya dijalankan lewat injeksi JavaScript ke halaman."
  },
+ "API token": {
+  "en": "A long secret string an application gives a user or service so scripts and integrations can call its API without a password; anyone holding it can act as that account until it is revoked.",
+  "id": "String rahasia panjang yang diberikan aplikasi kepada pengguna atau layanan agar script dan integrasi bisa memanggil API-nya tanpa password; siapa pun yang memegangnya bisa bertindak sebagai akun itu sampai token dicabut."
+ },
  "AVX-512 VBMI": {
   "en": "An x86-64 instruction-set extension (AVX-512 Vector Byte Manipulation Instructions) that lets a CPU process 64 bytes at once; the HotSpot Base64 intrinsic uses it, which is why Java4Shell only affects CPUs with this feature.",
   "id": "Ekstensi instruction-set x86-64 (AVX-512 Vector Byte Manipulation Instructions) yang memungkinkan CPU memproses 64 byte sekaligus; intrinsic Base64 HotSpot memakainya, sehingga Java4Shell hanya menyerang CPU dengan fitur ini."
@@ -100,6 +104,10 @@
   "en": "The second major version of the HTTP protocol: multiplexes many requests over a single connection, cutting latency — but its implementation adds complex, memory-sensitive code to the server.",
   "id": "Versi besar kedua dari protokol HTTP: menggabungkan banyak request dalam satu koneksi sehingga latensi turun — tapi implementasinya menambah kode kompleks yang sensitif terhadap memori di server."
  },
+ "Hashing": {
+  "en": "Running data through a one-way mathematical function that produces a fixed-size fingerprint; the original input cannot be recovered from the output, which is why passwords are stored as hashes rather than plaintext.",
+  "id": "Menjalankan data melalui fungsi matematika satu arah yang menghasilkan sidik jari berukuran tetap; input aslinya tidak bisa dipulihkan dari output, sehingga password disimpan sebagai hash bukan teks polos."
+ },
  "HotSpot": {
   "en": "The Java Virtual Machine used by OpenJDK and Oracle Java SE; it interprets bytecode and compiles hot methods just-in-time, including the Base64 decoder intrinsic affected by Java4Shell.",
   "id": "Java Virtual Machine yang dipakai OpenJDK dan Oracle Java SE; ia menginterpretasi bytecode dan mengompilasi metode yang sering berjalan secara just-in-time, termasuk intrinsic decoder Base64 yang terkena Java4Shell."
@@ -189,6 +197,10 @@
   "en": "Fast, open-source template-based vulnerability scanner by ProjectDiscovery — security checks are written as shareable YAML templates covering CVEs, misconfigurations, and exposures.",
   "id": "Pemindai kerentanan open-source yang cepat dan berbasis template dari ProjectDiscovery — pemeriksaan keamanan ditulis sebagai template YAML yang bisa dibagikan, mencakup CVE, miskonfigurasi, dan exposure."
  },
+ "OAuth": {
+  "en": "An authorization standard that lets one service access another on your behalf (e.g. an add-in reading your mailbox) using scoped tokens, without ever seeing your password.",
+  "id": "Standar otorisasi yang memungkinkan satu layanan mengakses layanan lain atas nama Anda (mis. add-in membaca mailbox) memakai token berlingkup terbatas, tanpa pernah melihat password Anda."
+ },
  "OSINT": "Open-Source Intelligence — gathering information from public sources for security research.",
  "OT": {
   "en": "Operational Technology — the hardware and software that monitors and controls physical processes in factories, utilities, and infrastructure, as opposed to IT systems that handle data.",
@@ -257,6 +269,10 @@
  "SD-WAN": {
   "en": "Software-defined wide-area networking: branch sites connect through centrally managed Edge devices, with traffic steered intelligently across internet and private links from one orchestrator.",
   "id": "Software-defined wide-area networking: kantor cabang terhubung lewat perangkat Edge yang dikelola terpusat, dengan lalu lintas diarahkan secara cerdas lewat internet dan jalur privat dari satu orchestrator."
+ },
+ "SHA-1": {
+  "en": "An older cryptographic hash function, now considered broken for security use because collisions can be forged and because it is fast enough for large-scale password guessing; modern systems use slow hashes like bcrypt or Argon2.",
+  "id": "Fungsi hash kriptografis lama, kini dianggap tidak aman karena collision bisa dipalsukan dan karena fungsinya cukup cepat untuk menebak password secara massal; sistem modern memakai hash lambat seperti bcrypt atau Argon2."
  },
  "SIEM": {
   "en": "Security Information and Event Management — a platform that collects logs from across the network and correlates them to detect attacks in real time.",
@@ -421,6 +437,10 @@
   "en": "A decoy system deliberately exposed to attract attackers, so defenders can observe their techniques without risking real assets.",
   "id": "Sistem umpan yang sengaja diekspos untuk menarik penyerang, agar defender bisa mengamati teknik mereka tanpa mempertaruhkan aset asli."
  },
+ "identity provider": {
+  "en": "The system that authenticates employees and issues their sign-in sessions — often a single sign-on service; whoever controls it can impersonate any employee.",
+  "id": "Sistem yang mengautentikasi karyawan dan menerbitkan sesi sign-in mereka — sering berupa layanan single sign-on; siapa pun yang menguasainya bisa menyamar sebagai karyawan mana pun."
+ },
  "incident response": {
   "en": "The organized process of detecting, containing, eradicating, and recovering from a security incident, usually following a rehearsed playbook.",
   "id": "Proses terorganisir untuk mendeteksi, membatasi, membersihkan, dan memulihkan dari insiden keamanan, biasanya mengikuti playbook yang sudah dilatih."
@@ -493,6 +513,10 @@
  "out-of-bounds write": {
   "en": "A memory bug where a program writes data past the end of its allocated buffer, corrupting adjacent memory and potentially enabling code execution.",
   "id": "Bug memori ketika program menulis data melewati ujung buffer yang dialokasikan, merusak memori di sebelahnya dan berpotensi memungkinkan eksekusi kode."
+ },
+ "password hash": {
+  "en": "A stored fingerprint of a password produced by a hashing function, so the service never keeps the password itself; its safety depends on the algorithm and whether a unique salt was used.",
+  "id": "Sidik jari password yang disimpan, dihasilkan oleh fungsi hashing, agar layanan tidak pernah menyimpan password itu sendiri; keamanannya bergantung pada algoritma dan apakah salt unik dipakai."
  },
  "penetration testing": "An authorized simulated attack against systems to find holes before criminals do.",
  "persistence": {
@@ -599,6 +623,10 @@
  "tool shadowing": {
   "en": "An MCP attack in which a malicious tool quietly overrides a legitimate one under the same name, so the agent calls the attacker's code while the user sees a familiar label.",
   "id": "Serangan MCP di mana tool jahat diam-diam menimpa tool sah dengan nama yang sama, sehingga agen memanggil kode penyerang sementara pengguna melihat label yang familiar."
+ },
+ "version control": {
+  "en": "A system (usually Git) that tracks every change to source code and lets teams collaborate; its hosting platform often stores credentials and runs automation, making it a high-value target.",
+  "id": "Sistem (biasanya Git) yang mencatat setiap perubahan kode sumber dan memungkinkan tim berkolaborasi; platform hosting-nya sering menyimpan kredensial dan menjalankan otomasi, sehingga menjadi target bernilai tinggi."
  },
  "vishing": {
   "en": "Voice phishing — fraud carried out over phone calls, where the attacker impersonates a trusted institution to extract credentials or money.",

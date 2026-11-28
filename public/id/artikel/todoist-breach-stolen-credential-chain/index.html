@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pelanggaran Todoist: Bagaimana Satu Kredensial Curian Merangkai Jalan ke Sistem Produksi — llunatic-lab</title>
+<meta name="description" content="Antara 22 dan 23 November, satu kredensial developer yang dicuri membuat penyerang menulis ulang workflow CI, merebut sistem sign-in karyawan, lalu masuk ke database produksi Todoist — membocorkan alamat email dan password hash berusia satu dekade milik sekitar 6% pengguna. Pelanggaran ini adalah contoh klasik credential chaining, dan utang teknis yang sudah lama kedaluwarsa.">
+<meta property="og:title" content="Pelanggaran Todoist: Bagaimana Satu Kredensial Curian Merangkai Jalan ke Sistem Produksi">
+<meta property="og:description" content="Antara 22 dan 23 November, satu kredensial developer yang dicuri membuat penyerang menulis ulang workflow CI, merebut sistem sign-in karyawan, lalu masuk ke database produksi Todoist — membocorkan alamat email dan password hash berusia satu dekade milik sekitar 6% pengguna. Pelanggaran ini adalah contoh klasik credential chaining, dan utang teknis yang sudah lama kedaluwarsa.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/todoist-breach-stolen-credential-chain.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/todoist-breach-stolen-credential-chain/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/todoist-breach-stolen-credential-chain/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/id/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/id/arsip/">Arsip</a>
+      <a href="/id/tentang/">Tentang</a>
+      <a class="lang-toggle" href="/artikel/todoist-breach-stolen-credential-chain/">EN</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>artikel</div>
+              <h1>Pelanggaran Todoist: Bagaimana Satu Kredensial Curian Merangkai Jalan ke Sistem Produksi</h1>
+              <div class="meta"><span>29 November 2026</span><span>·</span>
+              <span>7 mnt baca</span><a class="tag" href="/id/tag/case-breakdown/">case-breakdown</a> <a class="tag" href="/id/tag/todoist/">todoist</a> <a class="tag" href="/id/tag/credential-theft/">credential-theft</a> <a class="tag" href="/id/tag/incident-response/">incident-response</a></div>
+              <img class="cover" src="/assets/covers/todoist-breach-stolen-credential-chain.jpg" alt="Pelanggaran Todoist: Bagaimana Satu Kredensial Curian Merangkai Jalan ke Sistem Produksi">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Daftar tugas Anda tahu banyak hal tentang Anda. Ia tahu proyek Anda, tenggat Anda, ide-ide setengah jadi — dan, bagi banyak orang, password Anda. Pada 23 November 2026, seorang penyerang masuk ke sistem produksi Todoist dan menghabiskan sore hari mengobok-obok data semacam itu. Jalan masuknya bukan zero-day, bukan kegagalan firewall, dan bukan email phishing ke pengguna. Jalan masuknya adalah satu kredensial developer yang dicuri — dan rantai kepercayaan yang membuat satu kredensial itu membuka semua pintu berikutnya.</p>
+<p>Inilah anatomi rantai itu, berdasarkan laporan insiden Todoist sendiri, dan apa artinya bagi siapa pun yang membangun software atau menyimpan rahasia di aplikasi catatan.</p>
+<h2 id="rantainya-jam-demi-jam"><span class="hnum">01</span>Rantainya, jam demi jam</h2>
+<p>Todoist mempublikasikan timeline detail serangan ini, dan isinya seperti tur berpemandu menyusuri <span class="gterm" data-term="lateral movement" data-def="Pergerakan penyerang dari satu mesin yang sudah dikuasai ke mesin lain di jaringan yang sama, memburu target bernilai lebih tinggi seperti domain controller.">lateral movement</span> modern — setiap langkah kecil, setiap langkah membuka pintu berikutnya.</p>
+<p><strong>22 November, 14:04 UTC.</strong> Penyerang pertama kali memakai kredensial curian yang terikat ke sistem <span class="gterm" data-term="version control" data-def="Sistem (biasanya Git) yang mencatat setiap perubahan kode sumber dan memungkinkan tim berkolaborasi; platform hosting-nya sering menyimpan kredensial dan menjalankan otomasi, sehingga menjadi target bernilai tinggi.">version control</span> Todoist. Alih-alih sekadar membaca kode lalu pergi, mereka mengubah automated workflow di tiga repositori. Workflow-workflow itu berjalan dengan hak akses yang tidak dimiliki penyerang — jadi merusaknya adalah cara memanen kredensial <em>tambahan</em>. Penyerang juga bisa membaca source code Todoist selama jendela ini. Todoist menyatakan investigasinya tidak menemukan perubahan pada application code.</p>
+<p><strong>23 November, 06:06 UTC.</strong> Salah satu kredensial hasil panen membuka workflow otomasi infrastruktur, yang menyerahkan kepada penyerang kredensial administratif untuk sistem yang dipakai karyawan untuk sign in — <span class="gterm" data-term="identity provider" data-def="Sistem yang mengautentikasi karyawan dan menerbitkan sesi sign-in mereka — sering berupa layanan single sign-on; siapa pun yang menguasainya bisa menyamar sebagai karyawan mana pun.">identity provider</span> internal perusahaan.</p>
+<p><strong>06:33–06:54 UTC.</strong> Penyerang mengubah pengaturan autentikasi seorang karyawan lalu sign in ke infrastruktur cloud Todoist <em>sebagai karyawan itu</em>. Pada titik ini penyerang bukan lagi orang luar yang mengutak-atik repositori. Bagi platform cloud, mereka adalah karyawan yang sah.</p>
+<p><strong>08:20–08:22 UTC.</strong> Penyerang membuat akun-akun tambahan di dalam infrastruktur — langkah <span class="gterm" data-term="persistence" data-def="Teknik yang dipakai penyerang agar tetap bertahan melewati reboot dan pembersihan — service, scheduled task, registry key — sehingga akses tetap ada setelah pijakan awal.">persistence</span>, supaya kehilangan satu kredensial pun tidak mengunci mereka keluar.</p>
+<p><strong>09:08 UTC dan seterusnya.</strong> Penyerang mengakses production database dan menjalankan perintah di dalam infrastruktur produksi.</p>
+<p><strong>12:45–12:51 UTC.</strong> Penyerang mengekspor dan mengunduh file berisi catatan akun.</p>
+<p><strong>13:05–17:12 UTC.</strong> Penyerang melakukan query tertarget untuk token akun, mengakses mailbox Outlook yang terhubung, dan mencari kredensial di konten pelanggan.</p>
+<p><strong>17:01 UTC.</strong> Monitoring keamanan Todoist menandai adanya akun administrator yang tak terduga, dan respons insiden dimulai. Dalam 41 menit, tim menonaktifkan access key buatan penyerang di akun produksi utama, menghapus akun-akun buatan penyerang, dan membatasi remote command execution.</p>
+<p>Seluruh penyusupan, dari pemakaian pertama kredensial curian sampai pengusiran, berlangsung sekitar 27 jam. Penyerang menghabiskan kira-kira empat jam di antaranya di dalam production database.</p>
+<h2 id="apa-saja-yang-diambil"><span class="hnum">02</span>Apa saja yang diambil</h2>
+<p>Todoist membagi akun yang terdampak ke dalam empat kelompok, dengan irisan yang minimal:</p>
+<ul>
+<li><strong>Sekitar 6% pengguna:</strong> alamat email, <span class="gterm" data-term="password hash" data-def="Sidik jari password yang disimpan, dihasilkan oleh fungsi hashing, agar layanan tidak pernah menyimpan password itu sendiri; keamanannya bergantung pada algoritma dan apakah salt unik dipakai.">password hash</span>, dan tanggal pembuatan akun. Mereka adalah pengguna yang passwordnya disimpan dengan metode lama — salted <span class="gterm" data-term="SHA-1" data-def="Fungsi hash kriptografis lama, kini dianggap tidak aman karena collision bisa dipalsukan dan karena fungsinya cukup cepat untuk menebak password secara massal; sistem modern memakai hash lambat seperti bcrypt atau Argon2.">SHA-1</span> — karena mereka belum pernah mengganti password sejak Todoist berhenti memakai metode itu <em>lebih dari satu dekade lalu</em>. Todoist blak-blakan soal ini: &quot;We should have retired support for it sooner and have now done so.&quot; Hash SHA-1 yang diberi salt memang bukan password teks polos, tapi SHA-1 cukup cepat sehingga password yang lemah bisa dipecahkan dengan menebak dalam skala besar — itulah mengapa usia metode hashing lebih penting daripada keberadaan salt.</li>
+<li><strong>Sekitar 0,003% pengguna:</strong> <span class="gterm" data-term="API token" data-def="String rahasia panjang yang diberikan aplikasi kepada pengguna atau layanan agar script dan integrasi bisa memanggil API-nya tanpa password; siapa pun yang memegangnya bisa bertindak sebagai akun itu sampai token dicabut.">API token</span> Todoist dan token integrasi Slack. Untuk sebagian kecil lagi, penyerang memakai API token yang bocor untuk menarik data proyek, task, dan komentar lewat endpoint <code>/sync</code> API Todoist.</li>
+<li><strong>Sekitar 0,001% pengguna:</strong> konten yang menyerupai kredensial. Penyerang mencari teks task dan komentar, nama file lampiran, dan nama proyek dengan kata kunci seperti <code>seed</code>, <code>seed phrase</code>, <code>mnemonic</code>, <code>private key</code>, <code>metamask</code>, dan <code>recovery phrase</code>, ditambah format yang dikenali untuk API key, kredensial cloud, dan Slack webhook. Scanner otomatis kemudian memperluas jangkauan ke pola kredensial GitHub, AWS, Google, Azure, Cloudflare, OpenAI, Anthropic, Stripe, Slack, Discord, Telegram, dan banyak lagi. Pencarian manual mengembalikan 300–320 karakter pertama dari entri yang cocok; scanner otomatis meminta hingga 700 karakter. Entri yang pendek bisa jadi tertangkap utuh.</li>
+<li><strong>Sekitar 0,001% pengguna:</strong> mailbox Outlook yang terhubung. Memakai kredensial yang dicuri dari add-in Todoist for Outlook, penyerang meminta subjek email, informasi pengirim, 255 karakter pertama isi pesan, dan nama lampiran — preview dari 10 pesan terbaru di tiap mailbox, plus pencarian kata kunci seperti <code>password</code>, <code>api key</code>, <code>AWS</code>, <code>VPN</code>, dan nama-nama bursa kripto.</li>
+</ul>
+<p>Todoist menyatakan tinjauannya terhadap sesi sign-in baru tidak menemukan indikasi penyerang sign in langsung ke akun pelanggan yang terdampak. Perusahaan menonaktifkan password yang terdampak, mencabut API token, memutuskan aplikasi <span class="gterm" data-term="OAuth" data-def="Standar otorisasi yang memungkinkan satu layanan mengakses layanan lain atas nama Anda (mis. add-in membaca mailbox) memakai token berlingkup terbatas, tanpa pernah melihat password Anda.">OAuth</span> yang terhubung, dan mengakhiri sesi aktif. Mereka juga menonaktifkan add-in Outlook sepenuhnya pada 24 November dan sejak itu mewajibkan persetujuan ulang.</p>
+<p>Satu fakta yang <em>tidak</em> diketahui Todoist: bagaimana kredensial aslinya dicuri. Teori utama mereka adalah perangkat seorang karyawan mungkin telah dikompromikan — tapi mereka menegaskan hal itu belum terkonfirmasi.</p>
+<h2 id="mengapa-pelanggaran-ini-layak-dipelajari"><span class="hnum">03</span>Mengapa pelanggaran ini layak dipelajari</h2>
+<p>Tiga pelajaran menonjol, dan tidak satu pun spesifik untuk Todoist.</p>
+<p><strong>1. CI/CD adalah sistem identitas, bukan sekadar alat build.</strong> Penyerang tidak pernah membobol server. Mereka mengedit file workflow, dan hak akses workflow itu sendiri yang menyelesaikan sisanya. Setiap pipeline <span class="gterm" data-term="CI/CD" data-def="Continuous Integration / Continuous Delivery: pipeline otomatis yang membangun, menguji, dan men-deploy kode pada setiap perubahan — dan target bernilai tinggi, karena berjalan dengan akses repositori dan infrastruktur yang luas.">CI/CD</span> adalah mesin yang menjalankan kode dengan kredensial kuat — dan kredensial apa pun yang bisa mengubah pipeline pada dasarnya adalah kredensial untuk semua yang bisa dijangkau pipeline itu. Kalau workflow Anda bisa membaca kredensial cloud, sistem version control Anda <em>adalah</em> perimeter produksi Anda. Perlakukan akses tulis ke repositori dengan semestinya: wajibkan review untuk perubahan workflow, pin action ke hash, dan beri workflow izin sesempit mungkin yang masih berfungsi.</p>
+<p><strong>2. Password hash lawas adalah utang yang bunganya terus berjalan.</strong> Kelompok 6% itu bukan terkena karena password mereka lemah di tahun 2026. Mereka terkena karena metode hashing yang sudah dipensiunkan lebih dari sepuluh tahun lalu masih diam-diam dihormati untuk akun yang tak pernah mengganti password. Algoritma <span class="gterm" data-term="Hashing" data-def="Menjalankan data melalui fungsi matematika satu arah yang menghasilkan sidik jari berukuran tetap; input aslinya tidak bisa dipulihkan dari output, sehingga password disimpan sebagai hash bukan teks polos.">hashing</span> tidak kedaluwarsa dengan berisik — ia duduk di database, bekerja dengan baik, sampai suatu hari seseorang mengunduh file itu. Kalau sistem Anda masih memverifikasi format hash lawas apa pun, paksakan migrasi: saat login berikutnya, hash ulang dengan algoritma modern, dan tetapkan tenggat setelah itu akun yang belum bermigrasi wajib reset. Todoist mempelajari ini di depan publik; semua orang lain bisa mempelajarinya gratis.</p>
+<p><strong>3. Aplikasi to-do Anda adalah brankas rahasia, entah Anda merencanakannya atau tidak.</strong> Bagian paling mengungkapkan dari insiden ini adalah daftar belanja penyerang: seed phrase, private key, API token, password Wi-Fi. Mereka tidak mencari task di Todoist. Mereka mencari <em>kredensial</em> — karena mereka tahu, dengan benar, bahwa orang menempelkan rahasia ke task manager, aplikasi catatan, dan komentar. Setiap aplikasi yang menyimpan teks tulisan pengguna adalah calon tempat penyimpanan kredensial, dan penyerang sudah belajar meng-grep-nya. Kalau sebuah rahasia tinggal di task, komentar, atau catatan, anggap saja ia bisa dicari, disalin, dan dipakai — dan taruh di secrets manager yang sesungguhnya.</p>
+<h2 id="apa-yang-harus-dilakukan"><span class="hnum">04</span>Apa yang harus dilakukan</h2>
+<p><strong>Kalau Anda memakai Todoist:</strong> periksa apakah Anda menerima email dari <code>no-reply@notify.todoist.com</code>. Kalau tidak, Todoist menyatakan tidak ada yang perlu dilakukan. Kalau ya, ikuti instruksi di email itu — reset password Anda, ubah juga di layanan lain tempat Anda memakai ulang password yang sama, sambungkan ulang integrasi Slack dan Outlook, dan putar ulang API token atau rahasia apa pun yang pernah Anda tempel ke task atau komentar. Menghapus kontennya tidak membantu: rahasia yang sudah disalin tetap berlaku sampai Anda mencabutnya. Dan waspadai email phishing yang menyamar sebagai pemberitahuan Todoist — perusahaan menyatakan mereka tidak akan pernah meminta password Anda atau meminta Anda memasang software terkait insiden ini.</p>
+<p><strong>Kalau Anda membangun software:</strong> audit apa saja yang bisa dijangkau workflow CI Anda. Workflow yang bisa membaca kredensial cloud adalah kredensial itu sendiri. Berlakukan token berumur pendek, batasi perubahan apa saja yang bisa memicu workflow sensitif, dan tambahkan review otomatis yang menandai perubahan pada file workflow dan apa pun yang bisa mengekspor data — persis seperti yang kini ditambahkan Todoist. Tinjau format hash lawas Anda dengan urgensi yang sama seperti saat Anda menangani kerentanan aktif, karena bagi penyerang yang memegang file unduhan, format itu adalah satu kerentanan.</p>
+<p><strong>Kalau Anda menjalankan sistem identitas:</strong> kredensial admin untuk sistem sign-in karyawan adalah kunci utama. Pantau akun administrator yang tak terduga dan perubahan pengaturan autentikasi seperti Anda memantau pelanggaran — karena memang itulah pelanggarannya. Todoist menangkap penyusup lewat sinyal itu, sekitar empat jam setelah penyerang mencapai produksi. Tanpa sinyal itu, timeline-nya bisa jauh lebih panjang.</p>
+<h2 id="intinya"><span class="hnum">05</span>Intinya</h2>
+<p>Pelanggaran Todoist tidak melibatkan kerentanan eksotis dan tidak melibatkan malware canggih. Yang ada hanyalah kredensial curian, pipeline yang terlalu percaya, sistem identitas dengan terlalu banyak kuasa di satu tempat, dan format hash berusia satu dekade yang tak pernah dipaksa pensiun. Setiap mata rantai itu secara terpisah tampak wajar. Bersama-sama, mereka membawa penyerang dari sebuah repositori ke database produksi dalam waktu kurang dari sehari.</p>
+<p>Keamanan jarang dikalahkan oleh satu kegagalan besar. Ia dikalahkan oleh rantai — dan rantai dibangun dari kepercayaan-kepercayaan kecil yang biasa, yang sudah berhenti kita perhatikan. Audit milik Anda sebelum orang lain yang menapaki jalannya.</p><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/shirudo-openai-cisco-ebpf-shields/"><span class="dir">← sebelumnya</span><span class="t">Shirudo: Perisai eBPF dari OpenAI dan Cisco untuk Menutup Celah Patch</span></a><span></span></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#rantainya-jam-demi-jam">Rantainya, jam demi jam</a></li><li style="margin-left:0px"><a href="#apa-saja-yang-diambil">Apa saja yang diambil</a></li><li style="margin-left:0px"><a href="#mengapa-pelanggaran-ini-layak-dipelajari">Mengapa pelanggaran ini layak dipelajari</a></li><li style="margin-left:0px"><a href="#apa-yang-harus-dilakukan">Apa yang harus dilakukan</a></li><li style="margin-left:0px"><a href="#intinya">Intinya</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>catatan keamanan dari sisi gelap internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="cari artikel…" aria-label="search">
+    <div class="search-hint">ketik minimal 2 huruf · esc untuk tutup · ctrl+k dari mana saja</div>
+    <div class="search-results" data-empty="nggak ketemu — coba kata kunci lain."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

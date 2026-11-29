@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token Kosong yang Membuat Penyerang Login Sebagai Admin: Xen Orchestra CVE-2026-133469 — llunatic-lab</title>
+<meta name="description" content="Pada 10 November, Vates mengungkapkan celah kritis di Xen Orchestra: satu cookie yang dibuat khusus dan berisi objek JSON kosong — {} — bisa membuat penyerang login sebagai administrator, tanpa password. Celah ini sedang aktif dieksploitasi, tidak meninggalkan jejak di log autentikasi, dan CISA memberi instansi federal tiga hari untuk memperbaikinya.">
+<meta property="og:title" content="Token Kosong yang Membuat Penyerang Login Sebagai Admin: Xen Orchestra CVE-2026-133469">
+<meta property="og:description" content="Pada 10 November, Vates mengungkapkan celah kritis di Xen Orchestra: satu cookie yang dibuat khusus dan berisi objek JSON kosong — {} — bisa membuat penyerang login sebagai administrator, tanpa password. Celah ini sedang aktif dieksploitasi, tidak meninggalkan jejak di log autentikasi, dan CISA memberi instansi federal tiga hari untuk memperbaikinya.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/xen-orchestra-empty-token-admin.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/xen-orchestra-empty-token-admin/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/xen-orchestra-empty-token-admin/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/id/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/id/arsip/">Arsip</a>
+      <a href="/id/tentang/">Tentang</a>
+      <a class="lang-toggle" href="/artikel/xen-orchestra-empty-token-admin/">EN</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>artikel</div>
+              <h1>Token Kosong yang Membuat Penyerang Login Sebagai Admin: Xen Orchestra CVE-2026-133469</h1>
+              <div class="meta"><span>30 November 2026</span><span>·</span>
+              <span>7 mnt baca</span><a class="tag" href="/id/tag/threat-intel/">threat-intel</a> <a class="tag" href="/id/tag/xen-orchestra/">xen-orchestra</a> <a class="tag" href="/id/tag/authentication-bypass/">authentication-bypass</a> <a class="tag" href="/id/tag/cve/">cve</a></div>
+              <img class="cover" src="/assets/covers/xen-orchestra-empty-token-admin.jpg" alt="Token Kosong yang Membuat Penyerang Login Sebagai Admin: Xen Orchestra CVE-2026-133469">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Dua karakter berhasil membobol ruang kendali dari begitu banyak infrastruktur virtualisasi bulan ini: <code>{}</code>. Bukan password. Bukan sesi yang dicuri. Sebuah objek JSON kosong, dikirim sebagai cookie, yang dengan sopan diubah server menjadi sesi administrator.</p>
+<p>Pada 10 November 2026, Vates menerbitkan security advisory VSA-2026-062 untuk <span class="gterm" data-term="Xen Orchestra" data-def="Konsol manajemen web untuk infrastruktur virtualisasi XCP-ng dan XenServer, dikelola oleh Vates. Satu instalasi bisa mengelola banyak pool host beserta virtual machine-nya, sehingga menjadi control plane dari seluruh infrastruktur virtual.">Xen Orchestra</span>, konsol web yang mengelola infrastruktur <span class="gterm" data-term="XCP-ng" data-def="Platform virtualisasi open-source yang dibangun di atas hypervisor Xen, umumnya dikelola melalui Xen Orchestra.">XCP-ng</span> dan XenServer. Celah ini, yang kini dilacak sebagai <span class="gterm" data-term="CVE" data-def="Common Vulnerabilities and Exposures — the official numbering system for published security vulnerabilities.">CVE</span>-2026-133469, mendapat skor 9,8 pada skala <span class="gterm" data-term="CVSS" data-def="Common Vulnerability Scoring System: skor 0.0-10.0 untuk tingkat keparahan intrinsik sebuah celah (keterjangkauan, kompleksitas, dampak). Skor ini tidak mengatakan apa-apa tentang apakah ada yang benar-benar mengeksploitasi celah tersebut.">CVSS</span> — dan ini bukan celah teoretis. Vates menyatakan dengan jelas bahwa celah ini sedang aktif dieksploitasi oleh seorang threat actor. Pada 25 November, <span class="gterm" data-term="CISA" data-def="Cybersecurity and Infrastructure Security Agency AS, yang mengelola katalog Known Exploited Vulnerabilities (KEV) berisi celah yang terkonfirmasi dieksploitasi di lapangan.">CISA</span> memasukkannya ke katalog <span class="gterm" data-term="Known Exploited Vulnerabilities" data-def="Katalog KEV milik CISA: daftar resmi celah yang terkonfirmasi dieksploitasi di lapangan, beserta tenggat patch yang mengikat bagi instansi federal AS.">Known Exploited Vulnerabilities</span> dengan tenggat perbaikan tiga hari — 28 November — ditambah syarat forensic triage, yang merupakan cara pemerintah mengatakan: jangan cuma menambal, selidiki, karena eksploitasi sudah berlangsung saat entri itu ditulis.</p>
+<h2 id="kenapa-satu-konsol-ini-begitu-penting"><span class="hnum">01</span>Kenapa satu konsol ini begitu penting</h2>
+<p><span class="gterm" data-term="Xen Orchestra" data-def="Konsol manajemen web untuk infrastruktur virtualisasi XCP-ng dan XenServer, dikelola oleh Vates. Satu instalasi bisa mengelola banyak pool host beserta virtual machine-nya, sehingga menjadi control plane dari seluruh infrastruktur virtual.">Xen Orchestra</span> — biasanya disingkat XO — adalah <span class="gterm" data-term="control plane" data-def="Bagian dari sebuah sistem yang mengelola dan mengendalikan sisanya — dalam virtualisasi, konsol atau API yang membuat, mengonfigurasi, dan mengoperasikan host dan virtual machine, berbeda dengan workload yang berjalan di atasnya.">control plane</span> untuk infrastruktur virtual yang dibangun di atas <span class="gterm" data-term="hypervisor" data-def="Perangkat lunak yang membuat dan menjalankan virtual machine dengan membagi CPU, memori, dan penyimpanan sebuah host fisik di antara mereka.">hypervisor</span> Xen. Di mana hypervisor menjalankan virtual machine, XO adalah konsol web yang dipakai administrator untuk melihat, menyalakan dan mematikan, mencadangkan, serta mendelegasikan akses ke virtual machine tersebut. Satu instalasi XO bisa mengelola banyak pool host <span class="gterm" data-term="XCP-ng" data-def="Platform virtualisasi open-source yang dibangun di atas hypervisor Xen, umumnya dikelola melalui Xen Orchestra.">XCP-ng</span>, setiap host menjalankan banyak virtual machine, dan setiap virtual machine menjalankan workload yang menjadi sandaran organisasi.</p>
+<p>Posisi itulah yang membuat <span class="gterm" data-term="authentication bypass" data-def="Celah yang memungkinkan penyerang mendapatkan akses ke sebuah sistem tanpa kredensial yang valid, dengan mengeksploitasi kelemahan dalam cara autentikasi diperiksa atau ditegakkan.">authentication bypass</span> di sini sangat berbahaya. Konsol ini tidak sekadar menampilkan infrastruktur; ia mengendalikannya. Seorang administrator di XO bisa membuat dan menghapus virtual machine, mengakses konsolnya, dan menjalankan perintah lewat lapisan manajemen. Pernyataan dampak dari Vates sendiri mengatakannya secara langsung: &quot;An adversary can bypass authentication and perform actions with &#x27;Admin&#x27; privilege. Xen Orchestra compromise can lead to arbitrary code execution on managed pools and a full XCP-ng node takeover as root.&quot;</p>
+<p>Dari sebuah node yang sudah dikompromikan, penyerang bisa membaca memori dan disk dari setiap virtual machine di node itu — database, kredensial, kunci, data — lalu bergerak lateral ke apa pun yang bisa dijangkau mesin-mesin tersebut. Para peneliti yang dikreditkan atas penemuan ini berasal dari TDC NET Security.</p>
+<h2 id="bagaimana-objek-kosong-menjadi-admin"><span class="hnum">02</span>Bagaimana objek kosong menjadi admin</h2>
+<p>Celah ini hidup di cara REST API XO mem-parsing cookie login-nya. Saat pengguna login, server menerbitkan sebuah authentication token dan browser menyimpannya dalam cookie bernama <code>authenticationToken</code>. Nilai cookie itu adalah string yang di-encode sebagai JSON: huruf <code>j:</code> diikuti representasi JSON dari token. Pada setiap request, server membaca cookie, men-decode JSON-nya, dan memeriksa token tersebut terhadap koleksi token yang sudah diterbitkan.</p>
+<p>Celahnya adalah <span class="gterm" data-term="type confusion" data-def="Bug di mana kode memperlakukan sebuah nilai sebagai satu tipe data padahal sebenarnya tipe lain — misalnya meneruskan objek JSON di tempat yang seharusnya string — sehingga nilai itu lolos dari pemeriksaan yang ditulis untuk tipe yang diasumsikan.">type confusion</span>: server tidak pernah memeriksa bahwa nilai yang di-decode itu benar-benar sebuah string. Penyerang bisa mengirim cookie yang nilai JSON-nya bukan string token sama sekali, melainkan sebuah objek kosong:</p>
+<pre><code class="language-code">Cookie: authenticationToken=j:%7B%7D</code></pre>
+<p><code>%7B%7D</code> hanyalah bentuk URL-encoded dari <code>{}</code>. Parser cookie REST men-decode itu menjadi objek kosong, dan kode autentikasi meneruskan objek tersebut langsung ke token provider tanpa mensyaratkan bahwa ia harus berupa string. Koleksi token kemudian memperlakukan <code>{}</code> sebagai lookup tanpa filter — sebuah query tanpa kondisi — dan mengembalikan token pertama dalam koleksi. Di sebagian besar instalasi, token pertama itu milik administrator, karena administrator biasanya adalah akun pertama yang dibuat dan pertama yang login. Penyerang kini terautentikasi sebagai administrator, tanpa pernah tahu password atau token apa pun.</p>
+<p>Dari sana, serangan menyelesaikan dirinya sendiri lewat API produk itu sendiri. Route terautentikasi <code>/rest/v0/users/me/authentication_tokens</code> mengembalikan daftar ID login token yang bisa dipakai ulang untuk pengguna saat ini — token-token asli yang masih berfungsi dan bisa dipakai penyerang kapan saja. Trik objek kosong itu hanya dibutuhkan sekali; setelah itu, penyerang memegang token-token sah milik akun administrator.</p>
+<p>Satu catatan jujur: penyerang tidak bisa memilih token mana yang dikembalikan. Bypass ini membutuhkan token pertama itu belum kedaluwarsa dan milik pengguna yang masih ada. Dalam praktik, pada konsol yang rutin dipakai admin untuk login, kondisi itu biasanya terpenuhi.</p>
+<h2 id="bagian-terburuknya-tidak-meninggalkan-log"><span class="hnum">03</span>Bagian terburuknya: tidak meninggalkan log</h2>
+<p>Dua detail membuat celah ini lebih buruk daripada kesan pertamanya. Pertama, serangan ini diam secara desain. Vates menyatakan bahwa dalam kasus eksploitasi yang berhasil, tidak ada log untuk mendeteksi akses yang tidak terautentikasi. Sistem autentikasi itu sendiri adalah hal yang di-bypass, jadi ia tidak mencatat apa pun tentang bypass tersebut — request itu terlihat, di dalam log, seperti request terautentikasi biasa. Log autentikasi yang bersih tidak membuktikan apa pun di sini. Satu-satunya cara melihat serangan ini adalah dengan memeriksa raw HTTP request, sebelum aplikasi mencatatnya, dan mencari pola cookie itu sendiri.</p>
+<p>Kedua, celah ini ada di penanganan cookie REST API, yang berarti ia bisa dijangkau dari klien mana pun yang bisa mengirim HTTP request ke antarmuka web XO. Tidak ada pemeriksaan di sisi klien, tidak ada perilaku browser, tidak ada interaksi pengguna. Seluruh serangan adalah satu request.</p>
+<h2 id="apa-yang-ditinggalkan-kampanye-yang-teramati"><span class="hnum">04</span>Apa yang ditinggalkan kampanye yang teramati</h2>
+<p>Vates memublikasikan metode deteksi dan indikator untuk kampanye yang mereka identifikasi, dan jejaknya layak diperiksa bahkan jika kamu sudah menambal di hari perbaikan dirilis. Jejak kampanye ini mencakup sebuah virtual machine bernama <code>pivot2</code> yang berjalan di infrastruktur yang dikompromikan — sebuah titik staging untuk pivot lebih jauh ke dalam jaringan korban — dan file-file persistence di host XCP-ng, termasuk entri cron di bawah <code>/etc/cron.d/zz-ustar*</code> dan file tersembunyi <code>/.ustar5</code> dan <code>/.ustar6</code>, plus <code>/etc/ld.so.preload</code>. Infrastruktur penyerang mencakup alamat 91.211.251.112 pada port 8001 dan sebuah Tor onion service, yang membuat lalu lintas command-and-control lebih sulit dilacak dan lebih sulit diblokir hanya dengan alamat IP.</p>
+<p>Vates berhati-hati mencatat bahwa metode deteksinya hanya mencakup kampanye spesifik yang teridentifikasi sejauh ini. Eksploitasi oleh threat actor lain, dengan taktik dan infrastruktur berbeda, tidak bisa dikesampingkan — dan tidak adanya indikator yang dipublikasikan saja tidak cukup untuk menyimpulkan bahwa tidak ada kompromi yang terjadi.</p>
+<h2 id="apa-yang-harus-dilakukan-sekarang"><span class="hnum">05</span>Apa yang harus dilakukan sekarang</h2>
+<p><strong>Tambal dulu.</strong> Perbaikan dirilis bersamaan dengan advisory pada 10 November: upgrade ke Xen Orchestra 6.9.2 pada channel stable (xo-server 5.211.2) atau 6.10.1 pada channel latest (xo-server 5.213.1). Xen Orchestra Appliance terdampak pada versi yang sama dan membutuhkan upgrade yang sama. Instalasi dari source harus update ke build yang mengandung perbaikan (PR #10748). Konfirmasi versi yang berjalan di halaman About setelah upgrade — lalu tetap selidiki kemungkinan kompromi sebelum penambalan, karena perbaikan sudah keluar sejak 10 November dan jendela eksploitasi dihitung dalam hitungan minggu.</p>
+<p><strong>Berburu, jangan cuma memeriksa log.</strong> Cari di raw HTTP traffic kamu — log proxy, packet capture, log WAF — pola cookie <code>authenticationToken=j:%7B%7D</code> atau <code>authenticationToken=j:{}</code>. Request apa pun yang membawa nilai itu adalah upaya eksploitasi, berhasil atau tidak. Lalu periksa infrastrukturnya sendiri: cari virtual machine bernama <code>pivot2</code>, virtual machine yang membawa parameter <code>hvm_serial: file</code>, dan file-file persistence yang disebutkan di atas pada host kamu. Jika lingkunganmu tidak menyimpan log HTTP request untuk antarmuka manajemen, mulailah menyimpannya sekarang — dan perlakukan ketiadaan log sebagai celah, bukan sebagai bukti keamanan.</p>
+<p><strong>Jika menemukan tanda-tanda kompromi, asumsikan yang terburuk.</strong> Vates merekomendasikan memutar (rotate) semua password dan secret yang dipakai XO: proxy, backup remote (NFS, S3, Azure, SMB), akun root, pool secret, akun pengguna, secret OTP, dan kredensial mail server. Dan Vates merekomendasikan instalasi ulang penuh setelah kompromi yang terkonfirmasi, karena pembersihan saja tidak bisa menjamin setiap backdoor sudah hilang.</p>
+<p><strong>Jika upgrade harus menunggu,</strong> cabut XO dari internet — Vates bilang jangan mengeksposnya — dan batasi antarmuka web hanya ke jaringan tepercaya. Aturan reverse proxy atau WAF yang memblokir pola cookie token kosong bisa membantu sebagai penahan sementara, tapi Vates memperingatkan bahwa aturan itu bisa di-bypass dengan format lain. Tak satu pun dari ini menggantikan update.</p>
+<h2 id="pelajaran-dari-dua-karakter"><span class="hnum">06</span>Pelajaran dari dua karakter</h2>
+<p>Ini adalah celah yang bisa dihentikan oleh satu baris validasi: periksa bahwa token yang di-decode adalah string sebelum menyerahkannya ke token provider. Ia duduk di sebuah parser yang dilewati setiap request login, di dalam sebuah konsol yang menjaga seluruh infrastruktur virtual, dan satu-satunya hal yang berdiri antara penyerang dan admin adalah pengecekan tipe yang tidak pernah ditulis.</p>
+<p>Pola ini layak diingat jauh melampaui Xen Orchestra. Kapan pun kodemu men-decode input yang tidak tepercaya menjadi nilai bertipe longgar — JSON di dalam cookie, parameter query, objek yang di-deserialize — tanyakan apa yang terjadi ketika nilainya punya bentuk yang benar bagi parser tapi tipe yang salah bagi logika. Sebuah objek kosong bukanlah ketiadaan. Di lookup yang salah, ia adalah segalanya.</p>
+<p>Tambal ke 6.9.2 atau 6.10.1, buru pola cookie itu di traffic-mu, dan perlakukan log autentikasi yang bersih sebagaimana adanya di sini: keheningan, bukan keamanan.</p>
+<h2 id="sumber"><span class="hnum">07</span>Sumber</h2>
+<ul>
+<li>Vates security advisory VSA-2026-062 — https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/</li>
+<li>Entri NVD untuk CVE-2026-133469 — https://nvd.nist.gov/vuln/detail/CVE-2026-133469</li>
+<li>Katalog Known Exploited Vulnerabilities CISA — https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133469</li>
+<li>GitHub advisory GHSA-2r3w-c2vx-fv5g — https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-2r3w-c2vx-fv5g</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/todoist-breach-stolen-credential-chain/"><span class="dir">← sebelumnya</span><span class="t">Pelanggaran Todoist: Bagaimana Satu Kredensial Curian Merangkai Jalan ke Sistem Produksi</span></a><span></span></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#kenapa-satu-konsol-ini-begitu-penting">Kenapa satu konsol ini begitu penting</a></li><li style="margin-left:0px"><a href="#bagaimana-objek-kosong-menjadi-admin">Bagaimana objek kosong menjadi admin</a></li><li style="margin-left:0px"><a href="#bagian-terburuknya-tidak-meninggalkan-log">Bagian terburuknya: tidak meninggalkan log</a></li><li style="margin-left:0px"><a href="#apa-yang-ditinggalkan-kampanye-yang-teramati">Apa yang ditinggalkan kampanye yang teramati</a></li><li style="margin-left:0px"><a href="#apa-yang-harus-dilakukan-sekarang">Apa yang harus dilakukan sekarang</a></li><li style="margin-left:0px"><a href="#pelajaran-dari-dua-karakter">Pelajaran dari dua karakter</a></li><li style="margin-left:0px"><a href="#sumber">Sumber</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>catatan keamanan dari sisi gelap internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="cari artikel…" aria-label="search">
+    <div class="search-hint">ketik minimal 2 huruf · esc untuk tutup · ctrl+k dari mana saja</div>
+    <div class="search-results" data-empty="nggak ketemu — coba kata kunci lain."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

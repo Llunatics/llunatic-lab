@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Empty Token That Logged Attackers In as Admin: Xen Orchestra CVE-2026-133469 — llunatic-lab</title>
+<meta name="description" content="On November 10, Vates disclosed a critical flaw in Xen Orchestra: a single crafted cookie carrying an empty JSON object — {} — could log an attacker in as administrator, no password required. It is actively exploited, it leaves no trace in the auth logs, and CISA gave federal agencies three days to fix it.">
+<meta property="og:title" content="The Empty Token That Logged Attackers In as Admin: Xen Orchestra CVE-2026-133469">
+<meta property="og:description" content="On November 10, Vates disclosed a critical flaw in Xen Orchestra: a single crafted cookie carrying an empty JSON object — {} — could log an attacker in as administrator, no password required. It is actively exploited, it leaves no trace in the auth logs, and CISA gave federal agencies three days to fix it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/xen-orchestra-empty-token-admin.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/xen-orchestra-empty-token-admin/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/xen-orchestra-empty-token-admin/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/arsip/">Archive</a>
+      <a href="/tentang/">About</a>
+      <a class="lang-toggle" href="/id/artikel/xen-orchestra-empty-token-admin/">ID</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>article</div>
+              <h1>The Empty Token That Logged Attackers In as Admin: Xen Orchestra CVE-2026-133469</h1>
+              <div class="meta"><span>30 November 2026</span><span>·</span>
+              <span>8 min read</span><a class="tag" href="/tag/threat-intel/">threat-intel</a> <a class="tag" href="/tag/xen-orchestra/">xen-orchestra</a> <a class="tag" href="/tag/authentication-bypass/">authentication-bypass</a> <a class="tag" href="/tag/cve/">cve</a></div>
+              <img class="cover" src="/assets/covers/xen-orchestra-empty-token-admin.jpg" alt="The Empty Token That Logged Attackers In as Admin: Xen Orchestra CVE-2026-133469">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Two characters broke into the control room of countless virtualization setups this month: <code>{}</code>. Not a password. Not a stolen session. An empty JSON object, sent as a cookie, that the server politely turned into an administrator session.</p>
+<p>On November 10, 2026, Vates published security advisory VSA-2026-062 for <span class="gterm" data-term="Xen Orchestra" data-def="The web management console for XCP-ng and XenServer virtualization infrastructure, maintained by Vates. One installation can manage many host pools and their virtual machines, making it the control plane of the whole virtual infrastructure.">Xen Orchestra</span>, the web console that manages <span class="gterm" data-term="XCP-ng" data-def="An open-source virtualization platform built on the Xen hypervisor, commonly managed through Xen Orchestra.">XCP-ng</span> and XenServer infrastructure. The flaw, now tracked as <span class="gterm" data-term="CVE" data-def="Common Vulnerabilities and Exposures — the official numbering system for published security vulnerabilities.">CVE</span>-2026-133469, scores 9.8 on the <span class="gterm" data-term="CVSS" data-def="Common Vulnerability Scoring System: a 0.0-10.0 score for a flaw&#x27;s intrinsic severity (reachability, complexity, impact). It says nothing about whether anyone is actually exploiting the flaw.">CVSS</span> scale — and it is not a theoretical one. Vates states plainly that it is actively exploited by a threat actor. On November 25, <span class="gterm" data-term="CISA" data-def="The U.S. Cybersecurity and Infrastructure Security Agency, which runs the Known Exploited Vulnerabilities (KEV) catalog of flaws confirmed exploited in the wild.">CISA</span> added it to its <span class="gterm" data-term="Known Exploited Vulnerabilities" data-def="CISA&#x27;s KEV catalog: the official list of vulnerabilities confirmed exploited in the wild, with binding patch deadlines for US federal agencies.">Known Exploited Vulnerabilities</span> catalog with a three-day remediation deadline — November 28 — plus a forensic triage requirement, which is the government&#x27;s way of saying: don&#x27;t just patch, investigate, because the exploitation was already happening when the entry was written.</p>
+<h2 id="why-this-one-console-matters-so-much"><span class="hnum">01</span>Why this one console matters so much</h2>
+<p><span class="gterm" data-term="Xen Orchestra" data-def="The web management console for XCP-ng and XenServer virtualization infrastructure, maintained by Vates. One installation can manage many host pools and their virtual machines, making it the control plane of the whole virtual infrastructure.">Xen Orchestra</span> — usually just XO — is the <span class="gterm" data-term="control plane" data-def="The part of a system that manages and controls the rest of it — in virtualization, the console or API that creates, configures, and operates hosts and virtual machines, as opposed to the workloads running on them.">control plane</span> for virtual infrastructure built on the Xen <span class="gterm" data-term="hypervisor" data-def="Software that creates and runs virtual machines by sharing a physical host&#x27;s CPU, memory, and storage between them.">hypervisor</span>. Where the hypervisor runs the virtual machines, XO is the web console administrators use to see them, start and stop them, back them up, and delegate access to them. One XO installation can manage many pools of <span class="gterm" data-term="XCP-ng" data-def="An open-source virtualization platform built on the Xen hypervisor, commonly managed through Xen Orchestra.">XCP-ng</span> hosts, each host running many virtual machines, each virtual machine running workloads the organization depends on.</p>
+<p>That position is what makes an <span class="gterm" data-term="authentication bypass" data-def="A flaw that lets an attacker gain access to a system without valid credentials, by exploiting a weakness in how authentication is checked or enforced.">authentication bypass</span> here so dangerous. The console does not merely display the infrastructure; it controls it. An administrator in XO can create and delete virtual machines, reach their consoles, and run commands through the management layer. Vates&#x27; own impact statement says it directly: &quot;An adversary can bypass authentication and perform actions with &#x27;Admin&#x27; privilege. Xen Orchestra compromise can lead to arbitrary code execution on managed pools and a full XCP-ng node takeover as root.&quot;</p>
+<p>From a compromised node, an attacker can read the memory and disks of every virtual machine on that node — databases, credentials, keys, data — and move laterally to anything those machines can reach. The researchers credited with the discovery are at TDC NET Security.</p>
+<h2 id="how-an-empty-object-becomes-an-admin"><span class="hnum">02</span>How an empty object becomes an admin</h2>
+<p>The flaw lives in how XO&#x27;s REST API parses its login cookie. When a user logs in, the server issues an authentication token and the browser stores it in a cookie named <code>authenticationToken</code>. The cookie&#x27;s value is a JSON-encoded string: the letter <code>j:</code> followed by the JSON representation of the token. On each request, the server reads the cookie, decodes the JSON, and checks the token against its collection of issued tokens.</p>
+<p>The vulnerability is a <span class="gterm" data-term="type confusion" data-def="A bug where code treats a value as one data type when it is actually another — for example, passing a JSON object where a string was expected — letting the value slip past checks written for the assumed type.">type confusion</span>: the server never checks that the decoded value is actually a string. An attacker can send a cookie whose JSON value is not a token string at all, but an empty object:</p>
+<pre><code class="language-code">Cookie: authenticationToken=j:%7B%7D</code></pre>
+<p><code>%7B%7D</code> is just the URL-encoded form of <code>{}</code>. The REST cookie parser decodes that into the empty object, and the authentication code passes the object straight to the token provider without requiring it to be a string. The token collection then treats <code>{}</code> as an unfiltered lookup — a query with no conditions — and returns the first token in the collection. In most installations, the first token belongs to an administrator, because the administrator is usually the first account created and the first to log in. The attacker is now authenticated as an administrator, without ever knowing a password or a token.</p>
+<p>From there, the attack completes itself through the product&#x27;s own API. The authenticated route <code>/rest/v0/users/me/authentication_tokens</code> returns the list of reusable login token IDs for the current user — real, working tokens the attacker can reuse at will. The empty-object trick is only needed once; after that, the attacker holds legitimate tokens for an administrator account.</p>
+<p>One honest caveat: the attacker doesn&#x27;t choose which token comes back. The bypass needs that first token to be unexpired and to belong to an existing user. In practice, on a console the admin logs into regularly, that condition is usually met.</p>
+<h2 id="the-worst-part-it-leaves-no-log"><span class="hnum">03</span>The worst part: it leaves no log</h2>
+<p>Two details make this flaw worse than it first sounds. First, the attack is silent by design. Vates states that in the case of a successful exploitation, there is no log to detect unauthenticated access. The authentication system itself is the thing that was bypassed, so it records nothing about the bypass — the request looks, in the logs, like an ordinary authenticated request. A clean authentication log proves nothing here. The only way to see the attack is to look at the raw HTTP requests, before the application logs them, and search for the cookie pattern itself.</p>
+<p>Second, the flaw is in the REST API&#x27;s cookie handling, which means it is reachable from any client that can send an HTTP request to the XO web interface. No client-side check, no browser behavior, no user interaction. The entire attack is a single request.</p>
+<h2 id="what-the-observed-campaign-leaves-behind"><span class="hnum">04</span>What the observed campaign leaves behind</h2>
+<p>Vates published detection methods and indicators for the campaign it identified, and the footprint is worth checking for even if you patched the day the fix shipped. The campaign&#x27;s calling cards include a virtual machine named <code>pivot2</code> running on compromised infrastructure — a staging point for pivoting further into the victim network — and persistence files on the XCP-ng hosts, including cron entries under <code>/etc/cron.d/zz-ustar*</code> and hidden files <code>/.ustar5</code> and <code>/.ustar6</code>, plus <code>/etc/ld.so.preload</code>. The attacker infrastructure includes the address 91.211.251.112 on port 8001 and a Tor onion service, which makes the command-and-control traffic harder to trace and harder to block by IP alone.</p>
+<p>Vates is careful to note that its detection methods cover only the specific campaign identified so far. Exploitation by other threat actors, using different tactics and infrastructure, cannot be ruled out — and the absence of the published indicators alone is not sufficient to conclude that no compromise has occurred.</p>
+<h2 id="what-to-do-now"><span class="hnum">05</span>What to do now</h2>
+<p><strong>Patch first.</strong> The fix shipped with the advisory on November 10: upgrade to Xen Orchestra 6.9.2 on the stable channel (xo-server 5.211.2) or 6.10.1 on the latest channel (xo-server 5.213.1). The Xen Orchestra Appliance is affected in the same versions and needs the same upgrade. Source installs should update to a build containing the fix (PR #10748). Confirm the running version on the About page after upgrading — and then investigate for pre-patch compromise anyway, because the fix has been out since November 10 and the exploitation window is measured in weeks.</p>
+<p><strong>Hunt, don&#x27;t just check logs.</strong> Search your raw HTTP traffic — proxy logs, packet captures, WAF logs — for the cookie pattern <code>authenticationToken=j:%7B%7D</code> or <code>authenticationToken=j:{}</code>. Any request carrying that value is an exploitation attempt, whether or not it succeeded. Then check the infrastructure itself: look for a virtual machine named <code>pivot2</code>, for virtual machines carrying the <code>hvm_serial: file</code> parameter, and for the persistence files listed above on your hosts. If your environment does not retain HTTP request logs for the management interface, start retaining them now — and treat the absence of logs as a gap, not as evidence of safety.</p>
+<p><strong>If you find signs of compromise, assume the worst.</strong> Vates recommends rotating every password and secret XO uses: proxies, backup remotes (NFS, S3, Azure, SMB), root accounts, pool secrets, user accounts, OTP secrets, and mail server credentials. And it recommends a full reinstallation after a confirmed compromise, because cleanup alone cannot guarantee every backdoor is gone.</p>
+<p><strong>If the upgrade has to wait,</strong> take XO off the internet — Vates says not to expose it — and restrict the web interface to trusted networks only. A reverse proxy or WAF rule blocking the empty-token cookie pattern can help as a stopgap, but Vates warns it can be bypassed with other formats. None of these replaces the update.</p>
+<h2 id="the-lesson-in-two-characters"><span class="hnum">06</span>The lesson in two characters</h2>
+<p>This is a flaw that a single line of validation would have stopped: check that the decoded token is a string before handing it to the token provider. It sat in a parser that every login request passes through, in a console that guards entire virtual infrastructures, and the only thing standing between an attacker and admin was a type check nobody wrote.</p>
+<p>The pattern is worth remembering beyond Xen Orchestra. Whenever your code decodes untrusted input into a loosely typed value — JSON in a cookie, a query parameter, a deserialized object — ask what happens when the value is the right shape for the parser but the wrong type for the logic. An empty object is not nothing. In the wrong lookup, it is everything.</p>
+<p>Patch to 6.9.2 or 6.10.1, hunt the cookie pattern in your traffic, and treat a clean auth log as what it is here: silence, not safety.</p>
+<h2 id="sources"><span class="hnum">07</span>Sources</h2>
+<ul>
+<li>Vates security advisory VSA-2026-062 — https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/</li>
+<li>NVD entry for CVE-2026-133469 — https://nvd.nist.gov/vuln/detail/CVE-2026-133469</li>
+<li>CISA Known Exploited Vulnerabilities catalog — https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133469</li>
+<li>GitHub advisory GHSA-2r3w-c2vx-fv5g — https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-2r3w-c2vx-fv5g</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/todoist-breach-stolen-credential-chain/"><span class="dir">← previous</span><span class="t">Todoist Breach: How One Stolen Credential Chained Its Way Into Production</span></a><span></span></div></div>
+                <aside class="toc"><h4>Contents</h4><ol><li style="margin-left:0px"><a href="#why-this-one-console-matters-so-much">Why this one console matters so much</a></li><li style="margin-left:0px"><a href="#how-an-empty-object-becomes-an-admin">How an empty object becomes an admin</a></li><li style="margin-left:0px"><a href="#the-worst-part-it-leaves-no-log">The worst part: it leaves no log</a></li><li style="margin-left:0px"><a href="#what-the-observed-campaign-leaves-behind">What the observed campaign leaves behind</a></li><li style="margin-left:0px"><a href="#what-to-do-now">What to do now</a></li><li style="margin-left:0px"><a href="#the-lesson-in-two-characters">The lesson in two characters</a></li><li style="margin-left:0px"><a href="#sources">Sources</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>security notes from the dark side of the internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="search articles…" aria-label="search">
+    <div class="search-hint">type at least 2 characters · esc to close · ctrl+k anywhere</div>
+    <div class="search-results" data-empty="nothing found — try another keyword."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

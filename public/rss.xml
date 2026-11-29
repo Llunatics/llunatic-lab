@@ -4,7 +4,11 @@
 <title>llunatic-lab (en)</title><link>https://lab.llunaticsys.web.id/</link>
 <description>Security notes from the dark side of the internet</description>
 <language>en</language>
-<item><title>Todoist Breach: How One Stolen Credential Chained Its Way Into Production</title>
+<item><title>The Empty Token That Logged Attackers In as Admin: Xen Orchestra CVE-2026-133469</title>
+            <link>https://lab.llunaticsys.web.id/artikel/xen-orchestra-empty-token-admin/</link>
+            <description>On November 10, Vates disclosed a critical flaw in Xen Orchestra: a single crafted cookie carrying an empty JSON object — {} — could log an attacker in as administrator, no password required. It is actively exploited, it leaves no trace in the auth logs, and CISA gave federal agencies three days to fix it.</description>
+            <pubDate>Mon, 30 Nov 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/artikel/xen-orchestra-empty-token-admin/</guid></item><item><title>Todoist Breach: How One Stolen Credential Chained Its Way Into Production</title>
             <link>https://lab.llunaticsys.web.id/artikel/todoist-breach-stolen-credential-chain/</link>
             <description>Between November 22 and 23, a single stolen developer credential let an attacker rewrite CI workflows, seize an employee sign-in system, and walk into Todoist&#x27;s production databases — exposing email addresses and decade-old password hashes for about 6% of users. The breach is a textbook case of credential chaining, and of technical debt that outlived its welcome.</description>
             <pubDate>Sun, 29 Nov 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/artikel/kev-patch-by-exploitation-not-score/</link>
             <description>A CVSS 10.0 flaw with no known exploitation and a CVSS 8.8 flaw attackers are already using — which do you patch first? October 2026 gave that question a very expensive answer, and CISA&#x27;s KEV catalog is how smart teams stop getting it wrong.</description>
             <pubDate>Wed, 28 Oct 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/kev-patch-by-exploitation-not-score/</guid></item><item><title>The Invisible Sticker That Guards Windows: A Hands-On Mark of the Web Lab</title>
-            <link>https://lab.llunaticsys.web.id/artikel/mark-of-the-web-lab/</link>
-            <description>CVE-2026-96951, exploited in the wild, strips the invisible tag Windows puts on internet downloads — and with it, SmartScreen, Protected View, and the macro block all go quiet. This lab shows you how to see that tag, test what it controls, and hunt files that lost it.</description>
-            <pubDate>Mon, 26 Oct 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/mark-of-the-web-lab/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/artikel/kev-patch-by-exploitation-not-score/</guid></item>
 </channel>
 </rss>

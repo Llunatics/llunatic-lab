@@ -4,7 +4,11 @@
 <title>llunatic-lab (id)</title><link>https://lab.llunaticsys.web.id/id/</link>
 <description>Catatan keamanan dari sisi gelap internet</description>
 <language>id</language>
-<item><title>Pelanggaran Todoist: Bagaimana Satu Kredensial Curian Merangkai Jalan ke Sistem Produksi</title>
+<item><title>Token Kosong yang Membuat Penyerang Login Sebagai Admin: Xen Orchestra CVE-2026-133469</title>
+            <link>https://lab.llunaticsys.web.id/id/artikel/xen-orchestra-empty-token-admin/</link>
+            <description>Pada 10 November, Vates mengungkapkan celah kritis di Xen Orchestra: satu cookie yang dibuat khusus dan berisi objek JSON kosong — {} — bisa membuat penyerang login sebagai administrator, tanpa password. Celah ini sedang aktif dieksploitasi, tidak meninggalkan jejak di log autentikasi, dan CISA memberi instansi federal tiga hari untuk memperbaikinya.</description>
+            <pubDate>Mon, 30 Nov 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/xen-orchestra-empty-token-admin/</guid></item><item><title>Pelanggaran Todoist: Bagaimana Satu Kredensial Curian Merangkai Jalan ke Sistem Produksi</title>
             <link>https://lab.llunaticsys.web.id/id/artikel/todoist-breach-stolen-credential-chain/</link>
             <description>Antara 22 dan 23 November, satu kredensial developer yang dicuri membuat penyerang menulis ulang workflow CI, merebut sistem sign-in karyawan, lalu masuk ke database produksi Todoist — membocorkan alamat email dan password hash berusia satu dekade milik sekitar 6% pengguna. Pelanggaran ini adalah contoh klasik credential chaining, dan utang teknis yang sudah lama kedaluwarsa.</description>
             <pubDate>Sun, 29 Nov 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/id/artikel/kev-patch-by-exploitation-not-score/</link>
             <description>Celah CVSS 10.0 yang belum terbukti dieksploitasi melawan celah CVSS 8.8 yang sudah dipakai penyerang — mana yang Anda tambal dulu? Oktober 2026 memberi jawaban yang sangat mahal untuk pertanyaan itu, dan katalog KEV milik CISA adalah cara tim yang cerdas berhenti salah menjawab.</description>
             <pubDate>Wed, 28 Oct 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/kev-patch-by-exploitation-not-score/</guid></item><item><title>Stiker Tak Kasat Mata yang Menjaga Windows: Lab Hands-On Mark of the Web</title>
-            <link>https://lab.llunaticsys.web.id/id/artikel/mark-of-the-web-lab/</link>
-            <description>CVE-2026-96951, yang sudah dieksploitasi di lapangan, menghapus tanda tak kasat mata yang ditempel Windows pada file unduhan internet — dan bersamanya, SmartScreen, Protected View, dan pemblokir macro ikut diam. Lab ini menunjukkan cara melihat tanda itu, menguji apa yang dikendalikannya, dan memburu file yang kehilangan tanda tersebut.</description>
-            <pubDate>Mon, 26 Oct 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/mark-of-the-web-lab/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/kev-patch-by-exploitation-not-score/</guid></item>
 </channel>
 </rss>

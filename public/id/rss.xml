@@ -4,7 +4,11 @@
 <title>llunatic-lab (id)</title><link>https://lab.llunaticsys.web.id/id/</link>
 <description>Catatan keamanan dari sisi gelap internet</description>
 <language>id</language>
-<item><title>Token Kosong yang Membuat Penyerang Login Sebagai Admin: Xen Orchestra CVE-2026-133469</title>
+<item><title>Audit Armada WordPress-mu untuk CVE-2026-125812 WP Rocket Sebelum Bot yang Melakukannya</title>
+            <link>https://lab.llunaticsys.web.id/id/artikel/wp-rocket-cve-2026-125812-fleet-audit/</link>
+            <description>Pada 25 November, penyerang mulai mengubah WP Rocket — plugin caching di jutaan situs WordPress — menjadi pengunggah file gratis untuk shell PHP mereka. Patch-nya sudah berumur enam hari, eksploitasinya sudah otomatis, dan mengecek apakah kamu terekspos cuma butuh sekitar sepuluh menit per situs. Ini auditnya.</description>
+            <pubDate>Wed, 02 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/wp-rocket-cve-2026-125812-fleet-audit/</guid></item><item><title>Token Kosong yang Membuat Penyerang Login Sebagai Admin: Xen Orchestra CVE-2026-133469</title>
             <link>https://lab.llunaticsys.web.id/id/artikel/xen-orchestra-empty-token-admin/</link>
             <description>Pada 10 November, Vates mengungkapkan celah kritis di Xen Orchestra: satu cookie yang dibuat khusus dan berisi objek JSON kosong — {} — bisa membuat penyerang login sebagai administrator, tanpa password. Celah ini sedang aktif dieksploitasi, tidak meninggalkan jejak di log autentikasi, dan CISA memberi instansi federal tiga hari untuk memperbaikinya.</description>
             <pubDate>Mon, 30 Nov 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/id/artikel/litellm-pth-stealer-audit/</link>
             <description>Pada 21 Oktober 2026, rilis LiteLLM 1.107.0 yang diracuni menyembunyikan pencuri kredensial di dalam file startup Python — sehingga ia berjalan di setiap proses Python di host tersebut, bahkan yang tak pernah menyentuh LiteLLM. Inilah cara memeriksa apakah ia menyentuh Anda, dan cara membersihkannya dengan benar.</description>
             <pubDate>Fri, 30 Oct 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/litellm-pth-stealer-audit/</guid></item><item><title>Tambal Berdasarkan Eksploitasi, Bukan Skor: Cara Katalog KEV Milik CISA Menyusun Ulang Antrean Patch Anda</title>
-            <link>https://lab.llunaticsys.web.id/id/artikel/kev-patch-by-exploitation-not-score/</link>
-            <description>Celah CVSS 10.0 yang belum terbukti dieksploitasi melawan celah CVSS 8.8 yang sudah dipakai penyerang — mana yang Anda tambal dulu? Oktober 2026 memberi jawaban yang sangat mahal untuk pertanyaan itu, dan katalog KEV milik CISA adalah cara tim yang cerdas berhenti salah menjawab.</description>
-            <pubDate>Wed, 28 Oct 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/kev-patch-by-exploitation-not-score/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/litellm-pth-stealer-audit/</guid></item>
 </channel>
 </rss>

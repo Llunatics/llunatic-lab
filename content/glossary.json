@@ -320,6 +320,18 @@
     "en": "Web Authentication: the W3C web API browsers use to create and use public-key credentials (passkeys). The browser-side half of FIDO2.",
     "id": "Web Authentication: API web W3C yang dipakai browser untuk membuat dan memakai kredensial kunci publik (passkey). Separuh sisi browser dari FIDO2."
   },
+ "WP Rocket": {
+  "en": "A premium WordPress caching and performance plugin by WP Media that speeds up sites by caching pages, optimizing files, and lazy-loading media.",
+  "id": "Plugin caching dan optimasi performa WordPress berbayar dari WP Media yang mempercepat situs dengan caching halaman, optimasi file, dan lazy-loading media."
+ },
+ "WP-CLI": {
+  "en": "The command-line interface for WordPress — a tool that lets administrators manage sites, plugins, and settings from the terminal instead of the dashboard.",
+  "id": "Antarmuka baris perintah untuk WordPress — tool yang memungkinkan administrator mengelola situs, plugin, dan pengaturan dari terminal, bukan dari dashboard."
+ },
+ "WordPress": {
+  "en": "The world's most widely used content management system (CMS) — the software that powers a large share of all websites, including blogs, shops, and company pages.",
+  "id": "Content management system (CMS) paling banyak dipakai di dunia — perangkat lunak yang menjalankan sebagian besar website, termasuk blog, toko online, dan situs perusahaan."
+ },
   "XCP-ng": {
     "en": "An open-source virtualization platform built on the Xen hypervisor, commonly managed through Xen Orchestra.",
     "id": "Platform virtualisasi open-source yang dibangun di atas hypervisor Xen, umumnya dikelola melalui Xen Orchestra."
@@ -538,6 +550,10 @@
     "en": "A stored fingerprint of a password produced by a hashing function, so the service never keeps the password itself; its safety depends on the algorithm and whether a unique salt was used.",
     "id": "Sidik jari password yang disimpan, dihasilkan oleh fungsi hashing, agar layanan tidak pernah menyimpan password itu sendiri; keamanannya bergantung pada algoritma dan apakah salt unik dipakai."
   },
+ "path traversal": {
+  "en": "A flaw where an application fails to sanitize file paths, letting an attacker use ../ sequences to escape the intended directory and read or write files elsewhere on the server.",
+  "id": "Celah ketika aplikasi gagal memvalidasi path file, sehingga penyerang bisa memakai rangkaian ../ untuk keluar dari direktori yang dimaksud dan membaca atau menulis file di tempat lain di server."
+ },
   "penetration testing": "An authorized simulated attack against systems to find holes before criminals do.",
   "persistence": {
     "en": "Techniques an attacker uses to survive reboots and cleanup — services, scheduled tasks, registry keys — so access remains after the initial foothold.",

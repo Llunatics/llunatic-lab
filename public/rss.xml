@@ -4,7 +4,11 @@
 <title>llunatic-lab (en)</title><link>https://lab.llunaticsys.web.id/</link>
 <description>Security notes from the dark side of the internet</description>
 <language>en</language>
-<item><title>The Empty Token That Logged Attackers In as Admin: Xen Orchestra CVE-2026-133469</title>
+<item><title>Audit Your WordPress Fleet for WP Rocket CVE-2026-125812 Before the Bots Do</title>
+            <link>https://lab.llunaticsys.web.id/artikel/wp-rocket-cve-2026-125812-fleet-audit/</link>
+            <description>On November 25, attackers started turning WP Rocket — the caching plugin on millions of WordPress sites — into a free file uploader for their own PHP shells. The fix is six days old, the exploitation is automated, and checking whether you are exposed takes about ten minutes per site. Here is the audit.</description>
+            <pubDate>Wed, 02 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/artikel/wp-rocket-cve-2026-125812-fleet-audit/</guid></item><item><title>The Empty Token That Logged Attackers In as Admin: Xen Orchestra CVE-2026-133469</title>
             <link>https://lab.llunaticsys.web.id/artikel/xen-orchestra-empty-token-admin/</link>
             <description>On November 10, Vates disclosed a critical flaw in Xen Orchestra: a single crafted cookie carrying an empty JSON object — {} — could log an attacker in as administrator, no password required. It is actively exploited, it leaves no trace in the auth logs, and CISA gave federal agencies three days to fix it.</description>
             <pubDate>Mon, 30 Nov 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/artikel/litellm-pth-stealer-audit/</link>
             <description>On October 21, 2026, a poisoned LiteLLM 1.107.0 release hid a credential stealer in a Python startup file — so it ran in every Python process on the host, even ones that never touched LiteLLM. Here is how to check whether it touched you, and how to clean it up properly.</description>
             <pubDate>Fri, 30 Oct 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/litellm-pth-stealer-audit/</guid></item><item><title>Patch by Exploitation, Not by Score: How CISA&#x27;s KEV Catalog Reorders Your Queue</title>
-            <link>https://lab.llunaticsys.web.id/artikel/kev-patch-by-exploitation-not-score/</link>
-            <description>A CVSS 10.0 flaw with no known exploitation and a CVSS 8.8 flaw attackers are already using — which do you patch first? October 2026 gave that question a very expensive answer, and CISA&#x27;s KEV catalog is how smart teams stop getting it wrong.</description>
-            <pubDate>Wed, 28 Oct 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/kev-patch-by-exploitation-not-score/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/artikel/litellm-pth-stealer-audit/</guid></item>
 </channel>
 </rss>

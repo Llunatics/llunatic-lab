@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math.random() Is Not a Secret: How Predictable Randomness Forged Admin Sessions — llunatic-lab</title>
+<meta name="description" content="Rejetto HFS built its session-cookie signing key from Math.random() and then handed outputs from the same generator to anyone who tried to log in. Attackers collected a few responses, rebuilt the generator&#x27;s state, and forged administrator sessions — a clean lesson in why &#x27;random-looking&#x27; is not the same as secret.">
+<meta property="og:title" content="Math.random() Is Not a Secret: How Predictable Randomness Forged Admin Sessions">
+<meta property="og:description" content="Rejetto HFS built its session-cookie signing key from Math.random() and then handed outputs from the same generator to anyone who tried to log in. Attackers collected a few responses, rebuilt the generator&#x27;s state, and forged administrator sessions — a clean lesson in why &#x27;random-looking&#x27; is not the same as secret.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/math-random-is-not-a-secret.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/math-random-is-not-a-secret/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/math-random-is-not-a-secret/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/arsip/">Archive</a>
+      <a href="/tentang/">About</a>
+      <a class="lang-toggle" href="/id/artikel/math-random-is-not-a-secret/">ID</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>article</div>
+              <h1>Math.random() Is Not a Secret: How Predictable Randomness Forged Admin Sessions</h1>
+              <div class="meta"><span>4 December 2026</span><span>·</span>
+              <span>8 min read</span><a class="tag" href="/tag/concept/">concept</a> <a class="tag" href="/tag/randomness/">randomness</a> <a class="tag" href="/tag/session-security/">session-security</a> <a class="tag" href="/tag/cve/">cve</a></div>
+              <img class="cover" src="/assets/covers/math-random-is-not-a-secret.jpg" alt="Math.random() Is Not a Secret: How Predictable Randomness Forged Admin Sessions">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>A random number can look perfectly unpredictable and still be a terrible secret. That distinction — between numbers that merely look scattered and numbers an attacker genuinely cannot reconstruct — is the whole story behind <span class="gterm" data-term="CVE" data-def="Common Vulnerabilities and Exposures — the official numbering system for published security vulnerabilities.">CVE</span>-2026-61500, a critical flaw in Rejetto HFS that <span class="gterm" data-term="CISA" data-def="The U.S. Cybersecurity and Infrastructure Security Agency, which runs the Known Exploited Vulnerabilities (KEV) catalog of flaws confirmed exploited in the wild.">CISA</span> added to its <span class="gterm" data-term="KEV" data-def="CISA&#x27;s Known Exploited Vulnerabilities catalog: a shortlist of flaws confirmed exploited in the wild. US federal agencies must remediate entries by a set deadline — practitioners treat every listing as &#x27;patch now&#x27;.">KEV</span> catalog on 30 November 2026 with a federal patch deadline of 3 December.</p>
+<p>HFS is a free, open-source web file server people self-host to share files. In versions 3.0.0 through 3.2.0, it derived the <span class="gterm" data-term="signing key" data-def="The secret key a server uses to sign cookies or tokens. Anyone who learns it can forge values the server will accept as genuine, so it must be generated with full entropy and kept secret.">signing key</span> for its <span class="gterm" data-term="session cookie" data-def="A cookie a server issues after login so the browser can prove it holds an authenticated session on later requests; servers usually sign it so tampering or forgery is detected.">session cookie</span>s from <span class="gterm" data-term="Math.random()" data-def="JavaScript&#x27;s built-in convenience random function. It is fast and fine for shuffling or jitter, but its generator is not cryptographically secure and its state can be reconstructed from observed outputs, so it must never produce secrets.">Math.random()</span>, JavaScript&#x27;s built-in convenience generator. Worse, its login flow disclosed outputs from that same generator to unauthenticated clients. Collect a small number of login responses, reconstruct the generator&#x27;s internal state, recover the signing key, forge a valid administrator session, and use the <code>server_code</code> configuration feature for <span class="gterm" data-term="remote code execution" data-def="An attacker running their own code on a victim system, usually the most severe outcome of a vulnerability.">remote code execution</span>. No password needed. The flaw scores 9.3 under <span class="gterm" data-term="CVSS" data-def="Common Vulnerability Scoring System: a 0.0-10.0 score for a flaw&#x27;s intrinsic severity (reachability, complexity, impact). It says nothing about whether anyone is actually exploiting the flaw.">CVSS</span> v4.0 (9.8 under v3.1), and it is not theoretical: GreyNoise observed a group it tracks as GT13 compromise an HFS server on 2 October 2026 and use it as an operational relay in attacks that compromised two dozen Check Point Security management servers across 22 organizations between 17 October and 2 November.</p>
+<p>The fix has existed since 13 July 2026, when Rejetto shipped HFS 3.2.1. So this is not really a story about a missing patch. It is a story about a category error that keeps recurring in real codebases — and one you can audit for in an afternoon.</p>
+<h2 id="random-looking-is-not-unpredictable"><span class="hnum">01</span>Random-looking is not unpredictable</h2>
+<p>Every <span class="gterm" data-term="PRNG" data-def="Pseudorandom number generator — an algorithm producing number sequences that look random but are fully determined by an internal state (seed). Non-cryptographic PRNGs must never be used for security secrets.">PRNG</span> — pseudo-random number generator — is a deterministic machine. It holds an internal state, and each output is computed from that state by a fixed algorithm. Feed two copies the same state and they produce the identical stream forever. That determinism is a feature for simulations, games, and shuffling a playlist: fast, reproducible, good enough.</p>
+<p>Security needs something stronger: a <span class="gterm" data-term="CSPRNG" data-def="Cryptographically secure pseudo-random number generator — a generator designed so that observing its outputs reveals nothing useful about its internal state or other outputs, making it safe for keys, tokens, and session identifiers.">CSPRNG</span>, a cryptographically secure generator, designed so that seeing any number of outputs tells you nothing useful about the state or about past and future outputs. The difference is not statistical quality. A weak generator can pass every &quot;does this look random?&quot; test while still being fully reversible by someone who knows the algorithm — and the algorithm is never secret.</p>
+<p><code>Math.random()</code> sits firmly on the convenience side. In V8, the JavaScript engine behind Node.js and Chrome, it is backed by <span class="gterm" data-term="xorshift128+" data-def="A fast, non-cryptographic PRNG algorithm used by the V8 JavaScript engine&#x27;s Math.random(). Its outputs are reversible, so observing enough values lets an attacker recover its internal state.">xorshift128+</span>, a fast non-cryptographic algorithm whose outputs can be run backwards. Observe enough values and the internal state falls out; once you have the state, every other value the generator produced — including ones produced earlier — becomes computable. The documentation has warned for years that <code>Math.random()</code> must not be used for anything security-related. HFS used it for the one value that most needed to stay secret.</p>
+<h2 id="two-mistakes-that-multiply"><span class="hnum">02</span>Two mistakes that multiply</h2>
+<p>A weak generator alone is bad. HFS paired it with a leak, and the combination is what made the attack practical.</p>
+<p><strong>Mistake one: the secret came from the weak generator.</strong> When no signing key was configured, HFS generated one with a helper built on <code>Math.random()</code>. A <span class="gterm" data-term="signing key" data-def="The secret key a server uses to sign cookies or tokens. Anyone who learns it can forge values the server will accept as genuine, so it must be generated with full entropy and kept secret.">signing key</span> is what lets a server trust its own cookies: the cookie&#x27;s contents are readable by the client, but the signature proves the server issued them. Whoever learns the key can mint cookies the server will accept as genuine — including one that says &quot;this visitor is an administrator.&quot; Signing is not encryption, and it was never meant to hide the contents; it only works while the key stays secret.</p>
+<p><strong>Mistake two: the same generator talked to strangers.</strong> During the unauthenticated login handshake, HFS handed clients numeric identifiers produced by that very same generator stream. Each login attempt therefore leaked a fresh sample of the machine that had produced the signing key. An attacker did not need to guess anything or brute-force a keyspace; they just asked the server for outputs, solved for the state, and wound the stream back to the key.</p>
+<p>Either mistake alone would have been survivable. A strong key with a leaky login page leaks harmless numbers. A weak generator whose outputs never leave the server is still wrong, but far harder to exploit. Together, they turned &quot;random&quot; into &quot;reconstructable,&quot; and reconstructable into admin access. That pattern — a weak primitive plus an oracle that exposes its outputs — is worth memorizing, because it shows up far beyond this one file server.</p>
+<h2 id="why-the-patch-gap-mattered-more-than-the-bug"><span class="hnum">03</span>Why the patch gap mattered more than the bug</h2>
+<p>Rejetto fixed the flaw in 3.2.1 on 13 July 2026, replacing the predictable key generation with cryptographically secure randomness. The current release line has moved on since — 3.4.2 shipped on 24 November. Yet VulnCheck&#x27;s honeypots saw probing for vulnerable servers in early October, GreyNoise watched GT13 take one over on 2 October, and Shadowserver still tracks over 900 HFS instances exposed online. CISA&#x27;s KEV entry, with its three-day federal deadline and a <span class="gterm" data-term="forensic triage" data-def="A required review of a system for signs of prior compromise — logs, accounts, keys, and configuration changes — rather than merely applying a patch and assuming the system is clean.">forensic triage</span> requirement, is essentially an official statement that unpatched servers should be assumed compromised until checked, not merely outdated.</p>
+<p>That is the uncomfortable arithmetic of self-hosted software: the patch existing and the patch being installed are different events, sometimes separated by months. A file server spun up for a weekend project quietly becomes permanent infrastructure, and nobody owns its update schedule. Attackers know this, which is why a compromised HFS box was valuable to GT13 not for the files on it, but as a relay — a clean-looking foothold for attacking other organizations.</p>
+<h2 id="audit-your-own-code-for-this-pattern"><span class="hnum">04</span>Audit your own code for this pattern</h2>
+<p>You do not need to run HFS to have this bug. Search your codebase for convenience randomness anywhere near a security decision:</p>
+<pre><code class="language-bash">grep -rn &quot;Math.random&quot; src/ --include=&quot;*.js&quot; --include=&quot;*.ts&quot;
+grep -rn &quot;random.random\|randint\|mt_rand\|rand()&quot; src/</code></pre>
+<p>Then ask one question of every hit: does this value need to stay secret or unguessable? Session identifiers, password-reset tokens, API keys, signing keys, one-time codes, and password salts all fail that test if they come from a non-cryptographic generator. So do &quot;unguessable&quot; URLs and invite links — unguessable is a security property, and it requires real <span class="gterm" data-term="entropy" data-def="A measure of how random a string looks. Secret scanners use entropy to flag high-randomness strings (like API keys) that do not match any known credential format.">entropy</span>.</p>
+<p>The replacements are boring, which is the point. In Node.js:</p>
+<pre><code class="language-javascript">import { randomBytes, randomUUID } from &quot;node:crypto&quot;;
+
+const signingKey = randomBytes(32);   // for secrets and keys
+const sessionId = randomUUID();       // for identifiers</code></pre>
+<p>In the browser, <code>crypto.getRandomValues()</code> and <code>crypto.randomUUID()</code> do the same job. In Python, the <code>secrets</code> module exists precisely so you never reach for <code>random</code> when minting a token. Every mainstream platform ships a CSPRNG; using it costs one different function name.</p>
+<p>Two more habits close the second half of the HFS pattern. First, never expose raw generator outputs — or anything derived reversibly from them — to unauthenticated clients; identifiers you hand out should come from the CSPRNG too, so a leak reveals nothing. Second, treat signing keys as rotatable secrets: generate them with full entropy, store them outside the codebase, and have a way to replace them that invalidates every outstanding session. If HFS operators had rotated keys on upgrade, forged cookies would have died with the patch.</p>
+<h2 id="if-you-run-hfs"><span class="hnum">05</span>If you run HFS</h2>
+<p>Upgrade to 3.2.1 or later — ideally the current release — and restart the service, then confirm the running version rather than trusting the download. Because exploitation predates the KEV listing by nearly two months, patching alone is not the end: rotate the administrator password and any secret the server could read, and look for the traces GreyNoise described, such as bursts of unauthenticated login requests followed by administrative actions, unfamiliar SSH keys, and unexpected <code>server_code</code> or middleware changes. An update closes the hole; it does not evict anyone already inside.</p>
+<h2 id="the-rule-to-keep"><span class="hnum">06</span>The rule to keep</h2>
+<p>Randomness has two jobs that look identical from the outside. One is variety: shuffle the playlist, jitter the retry timer, scatter the particles. The other is secrecy: keys, tokens, and sessions that an attacker must not be able to predict or rebuild. <code>Math.random()</code> was built for the first job and is quietly catastrophic at the second — not because its numbers look patterned, but because its state can be recovered from its outputs.</p>
+<p>So keep the rule simple enough to tape to a monitor: if guessing the number would hurt, generate it with a CSPRNG, and never let the generator that made your secrets talk to strangers. HFS learned that lesson in public, at a 9.3. Your codebase can learn it from a grep.</p>
+<h2 id="sources"><span class="hnum">07</span>Sources</h2>
+<ul>
+<li>BleepingComputer — &quot;CISA orders federal agencies to patch HFS servers by Thursday&quot; — https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/</li>
+<li>Ostorlab — &quot;Rejetto HFS Session Forgery to RCE, Exploited (CVE-2026-61500)&quot; — https://blog.ostorlab.co/rejetto-hfs-session-forgery-rce-cve-2026-61500.html</li>
+<li>SecurityAffairs — &quot;U.S. CISA adds Rejetto HTTP File Server and TYPO3 CMS flaws to its Known Exploited Vulnerabilities catalog&quot; — https://securityaffairs.com/204439/security/u-s-cisa-adds-rejetto-http-file-server-and-typo3-cms-flaws-to-its-known-exploited-vulnerabilities-catalog.html</li>
+<li>Beazley Security Labs — &quot;Critical Remote Code Execution Vulnerability in Rejetto HTTP File Server Under Active Exploitation (CVE-2026-61500)&quot; — https://labs.beazley.security/advisories/BSL-A1255</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/wp-rocket-cve-2026-125812-fleet-audit/"><span class="dir">← previous</span><span class="t">Audit Your WordPress Fleet for WP Rocket CVE-2026-125812 Before the Bots Do</span></a><span></span></div></div>
+                <aside class="toc"><h4>Contents</h4><ol><li style="margin-left:0px"><a href="#random-looking-is-not-unpredictable">Random-looking is not unpredictable</a></li><li style="margin-left:0px"><a href="#two-mistakes-that-multiply">Two mistakes that multiply</a></li><li style="margin-left:0px"><a href="#why-the-patch-gap-mattered-more-than-the-bug">Why the patch gap mattered more than the bug</a></li><li style="margin-left:0px"><a href="#audit-your-own-code-for-this-pattern">Audit your own code for this pattern</a></li><li style="margin-left:0px"><a href="#if-you-run-hfs">If you run HFS</a></li><li style="margin-left:0px"><a href="#the-rule-to-keep">The rule to keep</a></li><li style="margin-left:0px"><a href="#sources">Sources</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>security notes from the dark side of the internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="search articles…" aria-label="search">
+    <div class="search-hint">type at least 2 characters · esc to close · ctrl+k anywhere</div>
+    <div class="search-results" data-empty="nothing found — try another keyword."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

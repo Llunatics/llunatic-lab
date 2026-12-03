@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math.random() Bukan Rahasia: Bagaimana Randomness yang Bisa Ditebak Memalsukan Sesi Admin — llunatic-lab</title>
+<meta name="description" content="Rejetto HFS membangun signing key session cookie-nya dari Math.random(), lalu membagikan output dari generator yang sama ke siapa pun yang mencoba login. Penyerang mengumpulkan beberapa respons, membangun ulang state generatornya, dan memalsukan sesi administrator — pelajaran bersih tentang kenapa &#x27;terlihat acak&#x27; tidak sama dengan rahasia.">
+<meta property="og:title" content="Math.random() Bukan Rahasia: Bagaimana Randomness yang Bisa Ditebak Memalsukan Sesi Admin">
+<meta property="og:description" content="Rejetto HFS membangun signing key session cookie-nya dari Math.random(), lalu membagikan output dari generator yang sama ke siapa pun yang mencoba login. Penyerang mengumpulkan beberapa respons, membangun ulang state generatornya, dan memalsukan sesi administrator — pelajaran bersih tentang kenapa &#x27;terlihat acak&#x27; tidak sama dengan rahasia.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/math-random-is-not-a-secret.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/math-random-is-not-a-secret/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/math-random-is-not-a-secret/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/id/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/id/arsip/">Arsip</a>
+      <a href="/id/tentang/">Tentang</a>
+      <a class="lang-toggle" href="/artikel/math-random-is-not-a-secret/">EN</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>artikel</div>
+              <h1>Math.random() Bukan Rahasia: Bagaimana Randomness yang Bisa Ditebak Memalsukan Sesi Admin</h1>
+              <div class="meta"><span>4 Desember 2026</span><span>·</span>
+              <span>7 mnt baca</span><a class="tag" href="/id/tag/concept/">concept</a> <a class="tag" href="/id/tag/randomness/">randomness</a> <a class="tag" href="/id/tag/session-security/">session-security</a> <a class="tag" href="/id/tag/cve/">cve</a></div>
+              <img class="cover" src="/assets/covers/math-random-is-not-a-secret.jpg" alt="Math.random() Bukan Rahasia: Bagaimana Randomness yang Bisa Ditebak Memalsukan Sesi Admin">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Sebuah angka acak bisa terlihat sama sekali tidak bisa ditebak, tapi tetap menjadi rahasia yang buruk. Perbedaan itu — antara angka yang hanya terlihat berserakan dan angka yang benar-benar tidak bisa dibangun ulang oleh penyerang — adalah inti cerita di balik <span class="gterm" data-term="CVE" data-def="Common Vulnerabilities and Exposures — the official numbering system for published security vulnerabilities.">CVE</span>-2026-61500, celah kritis di Rejetto HFS yang dimasukkan <span class="gterm" data-term="CISA" data-def="Cybersecurity and Infrastructure Security Agency AS, yang mengelola katalog Known Exploited Vulnerabilities (KEV) berisi celah yang terkonfirmasi dieksploitasi di lapangan.">CISA</span> ke katalog <span class="gterm" data-term="KEV" data-def="Katalog Known Exploited Vulnerabilities milik CISA: daftar singkat celah yang terbukti dieksploitasi di lapangan. Instansi federal AS wajib memperbaikinya sebelum tenggat tertentu — praktisi memperlakukan setiap entri sebagai &#x27;patch sekarang&#x27;.">KEV</span> pada 30 November 2026 dengan tenggat patch federal 3 Desember.</p>
+<p>HFS adalah web file server gratis dan open-source yang di-self-host orang untuk berbagi file. Pada versi 3.0.0 sampai 3.2.0, ia menurunkan <span class="gterm" data-term="signing key" data-def="Secret key yang dipakai server untuk menandatangani cookie atau token. Siapa pun yang mengetahuinya bisa memalsukan nilai yang akan diterima server sebagai asli, sehingga ia harus dihasilkan dengan entropy penuh dan dijaga rahasia.">signing key</span> untuk <span class="gterm" data-term="session cookie" data-def="Cookie yang diterbitkan server setelah login agar browser bisa membuktikan ia memegang sesi terautentikasi pada request berikutnya; server biasanya menandatanganinya agar pemalsuan terdeteksi.">session cookie</span>-nya dari <span class="gterm" data-term="Math.random()" data-def="Fungsi acak praktis bawaan JavaScript. Ia cepat dan cukup untuk mengacak atau jitter, tapi generatornya tidak aman secara kriptografis dan state-nya bisa dibangun ulang dari output yang diamati, sehingga tidak boleh menghasilkan secret.">Math.random()</span>, generator praktis bawaan JavaScript. Lebih buruk lagi, alur login-nya membocorkan output dari generator yang sama ke client yang belum terautentikasi. Kumpulkan sejumlah kecil respons login, bangun ulang state internal generatornya, pulihkan signing key-nya, palsukan sesi administrator yang valid, lalu gunakan fitur konfigurasi <code>server_code</code> untuk <span class="gterm" data-term="remote code execution" data-def="Penyerang menjalankan kodenya sendiri di sistem korban, biasanya dampak paling berat dari sebuah kerentanan.">remote code execution</span>. Tanpa password sama sekali. Celah ini berskor 9,3 pada <span class="gterm" data-term="CVSS" data-def="Common Vulnerability Scoring System: skor 0.0-10.0 untuk tingkat keparahan intrinsik sebuah celah (keterjangkauan, kompleksitas, dampak). Skor ini tidak mengatakan apa-apa tentang apakah ada yang benar-benar mengeksploitasi celah tersebut.">CVSS</span> v4.0 (9,8 pada v3.1), dan bukan teori: GreyNoise mengamati kelompok yang mereka lacak sebagai GT13 mengompromikan sebuah server HFS pada 2 Oktober 2026 dan memakainya sebagai relay operasional dalam serangan yang mengompromikan dua lusin server manajemen Check Point Security di 22 organisasi antara 17 Oktober dan 2 November.</p>
+<p>Perbaikannya sudah ada sejak 13 Juli 2026, ketika Rejetto merilis HFS 3.2.1. Jadi ini sebenarnya bukan cerita tentang patch yang belum ada. Ini cerita tentang kesalahan kategori yang terus berulang di codebase nyata — dan yang bisa kamu audit dalam satu sore.</p>
+<h2 id="terlihat-acak-bukan-berarti-tidak-bisa-ditebak"><span class="hnum">01</span>Terlihat acak bukan berarti tidak bisa ditebak</h2>
+<p>Setiap <span class="gterm" data-term="PRNG" data-def="Pseudorandom number generator — algoritma yang menghasilkan deretan angka yang terlihat acak tetapi sepenuhnya ditentukan oleh state internal (seed). PRNG non-kriptografis tidak boleh dipakai untuk rahasia keamanan.">PRNG</span> — pseudo-random number generator — adalah mesin deterministik. Ia memegang state internal, dan setiap output dihitung dari state itu dengan algoritma tetap. Beri dua salinan state yang sama, dan keduanya menghasilkan aliran yang identik selamanya. Determinisme itu adalah fitur untuk simulasi, game, dan mengacak playlist: cepat, bisa direproduksi, cukup bagus.</p>
+<p>Keamanan butuh sesuatu yang lebih kuat: <span class="gterm" data-term="CSPRNG" data-def="Generator angka pseudo-acak yang aman secara kriptografis — generator yang dirancang agar mengamati output-nya tidak mengungkap apa pun yang berguna tentang state internal atau output lainnya, sehingga aman untuk key, token, dan session identifier.">CSPRNG</span>, generator yang aman secara kriptografis, dirancang agar melihat berapa pun output tidak memberi tahu apa pun yang berguna tentang state atau tentang output sebelum dan sesudahnya. Bedanya bukan kualitas statistik. Generator yang lemah bisa lolos semua tes &quot;apakah ini terlihat acak?&quot; sambil tetap bisa dibalik sepenuhnya oleh orang yang tahu algoritmanya — dan algoritmanya tidak pernah rahasia.</p>
+<p><code>Math.random()</code> jelas berada di sisi kepraktisan. Di V8, engine JavaScript di balik Node.js dan Chrome, ia ditopang <span class="gterm" data-term="xorshift128+" data-def="Algoritma PRNG non-kriptografis yang cepat, dipakai Math.random() pada engine JavaScript V8. Output-nya bisa dibalik, sehingga pengamat yang melihat cukup banyak nilai dapat memulihkan state internal-nya.">xorshift128+</span>, algoritma non-kriptografis cepat yang output-nya bisa dijalankan mundur. Amati cukup banyak nilai dan state internalnya terbongkar; begitu state didapat, setiap nilai lain yang pernah dihasilkan generator itu — termasuk yang dihasilkan lebih awal — menjadi bisa dihitung. Dokumentasinya sudah bertahun-tahun memperingatkan bahwa <code>Math.random()</code> tidak boleh dipakai untuk apa pun yang berkaitan dengan keamanan. HFS memakainya untuk satu nilai yang paling perlu tetap rahasia.</p>
+<h2 id="dua-kesalahan-yang-saling-mengalikan"><span class="hnum">02</span>Dua kesalahan yang saling mengalikan</h2>
+<p>Generator lemah saja sudah buruk. HFS memasangkannya dengan kebocoran, dan kombinasinya yang membuat serangan ini praktis.</p>
+<p><strong>Kesalahan pertama: rahasianya berasal dari generator lemah.</strong> Ketika tidak ada signing key yang dikonfigurasi, HFS membuatnya dengan helper yang dibangun di atas <code>Math.random()</code>. <span class="gterm" data-term="signing key" data-def="Secret key yang dipakai server untuk menandatangani cookie atau token. Siapa pun yang mengetahuinya bisa memalsukan nilai yang akan diterima server sebagai asli, sehingga ia harus dihasilkan dengan entropy penuh dan dijaga rahasia.">signing key</span> adalah yang membuat server bisa memercayai cookie-nya sendiri: isi cookie bisa dibaca client, tapi tanda tangannya membuktikan server yang menerbitkannya. Siapa pun yang mengetahui key-nya bisa mencetak cookie yang akan diterima server sebagai asli — termasuk cookie yang menyatakan &quot;pengunjung ini administrator.&quot; Signing bukan enkripsi, dan memang tidak pernah dimaksudkan menyembunyikan isi; ia hanya bekerja selama key-nya tetap rahasia.</p>
+<p><strong>Kesalahan kedua: generator yang sama berbicara ke orang asing.</strong> Selama handshake login yang belum terautentikasi, HFS memberikan identifier numerik yang dihasilkan aliran generator yang sama persis itu ke client. Setiap percobaan login dengan demikian membocorkan sampel segar dari mesin yang telah menghasilkan signing key. Penyerang tidak perlu menebak apa pun atau mem-brute-force keyspace; mereka cukup meminta output ke server, menyelesaikan state-nya, lalu memutar aliran itu mundur sampai ke key-nya.</p>
+<p>Salah satu kesalahan saja masih bisa selamat. Key yang kuat dengan halaman login yang bocor hanya membocorkan angka tak berbahaya. Generator lemah yang output-nya tidak pernah keluar server tetap salah, tapi jauh lebih sulit dieksploitasi. Bersama-sama, keduanya mengubah &quot;acak&quot; menjadi &quot;bisa dibangun ulang&quot;, dan bisa dibangun ulang menjadi akses admin. Pola itu — primitif lemah plus oracle yang mengekspos output-nya — layak dihafal, karena ia muncul jauh melampaui satu file server ini.</p>
+<h2 id="kenapa-celah-patch-lebih-penting-daripada-bug-nya"><span class="hnum">03</span>Kenapa celah patch lebih penting daripada bug-nya</h2>
+<p>Rejetto memperbaiki celah ini di 3.2.1 pada 13 Juli 2026, mengganti pembuatan key yang bisa ditebak dengan randomness yang aman secara kriptografis. Lini rilis saat ini sudah bergerak sejak itu — 3.4.2 dirilis 24 November. Namun honeypot VulnCheck melihat probing ke server rentan di awal Oktober, GreyNoise menyaksikan GT13 mengambil alih satu server pada 2 Oktober, dan Shadowserver masih melacak lebih dari 900 instance HFS terekspos online. Entri KEV CISA, dengan tenggat federal tiga hari dan kewajiban <span class="gterm" data-term="forensic triage" data-def="Peninjauan wajib atas sebuah sistem untuk mencari tanda kompromi sebelumnya — log, akun, key, dan perubahan konfigurasi — alih-alih hanya memasang patch dan menganggap sistem bersih.">forensic triage</span>, pada dasarnya adalah pernyataan resmi bahwa server yang belum di-patch harus diasumsikan sudah dikompromikan sampai diperiksa, bukan sekadar ketinggalan versi.</p>
+<p>Itulah aritmetika tidak nyaman dari software self-hosted: patch yang sudah ada dan patch yang sudah terpasang adalah dua peristiwa berbeda, kadang terpisah berbulan-bulan. File server yang dinyalakan untuk proyek akhir pekan diam-diam menjadi infrastruktur permanen, dan tidak ada yang memiliki jadwal update-nya. Penyerang tahu ini, itulah kenapa box HFS yang dikompromikan berharga bagi GT13 bukan karena file di dalamnya, melainkan sebagai relay — pijakan yang terlihat bersih untuk menyerang organisasi lain.</p>
+<h2 id="audit-kode-mu-sendiri-untuk-pola-ini"><span class="hnum">04</span>Audit kode-mu sendiri untuk pola ini</h2>
+<p>Kamu tidak perlu menjalankan HFS untuk punya bug ini. Cari di codebase-mu randomness praktis di mana pun dekat keputusan keamanan:</p>
+<pre><code class="language-bash">grep -rn &quot;Math.random&quot; src/ --include=&quot;*.js&quot; --include=&quot;*.ts&quot;
+grep -rn &quot;random.random\|randint\|mt_rand\|rand()&quot; src/</code></pre>
+<p>Lalu ajukan satu pertanyaan ke setiap hasil: apakah nilai ini perlu tetap rahasia atau tidak bisa ditebak? Session identifier, token reset password, API key, signing key, kode sekali pakai, dan salt password semuanya gagal tes itu jika berasal dari generator non-kriptografis. Begitu juga URL &quot;tidak bisa ditebak&quot; dan link undangan — tidak bisa ditebak adalah properti keamanan, dan ia membutuhkan <span class="gterm" data-term="entropy" data-def="Ukuran seberapa acak sebuah string terlihat. Secret scanner memakai entropi untuk menandai string berkeacakan tinggi (seperti API key) yang tidak cocok dengan format kredensial yang dikenal.">entropy</span> sungguhan.</p>
+<p>Penggantinya membosankan, dan memang itu intinya. Di Node.js:</p>
+<pre><code class="language-javascript">import { randomBytes, randomUUID } from &quot;node:crypto&quot;;
+
+const signingKey = randomBytes(32);   // untuk secret dan key
+const sessionId = randomUUID();       // untuk identifier</code></pre>
+<p>Di browser, <code>crypto.getRandomValues()</code> dan <code>crypto.randomUUID()</code> melakukan tugas yang sama. Di Python, modul <code>secrets</code> ada persis agar kamu tidak pernah meraih <code>random</code> saat mencetak token. Setiap platform mainstream menyediakan CSPRNG; memakainya hanya butuh satu nama fungsi yang berbeda.</p>
+<p>Dua kebiasaan lagi menutup separuh kedua pola HFS. Pertama, jangan pernah mengekspos output generator mentah — atau apa pun yang diturunkan secara reversibel darinya — ke client yang belum terautentikasi; identifier yang kamu bagikan juga harus berasal dari CSPRNG, agar kebocoran tidak mengungkap apa pun. Kedua, perlakukan signing key sebagai secret yang bisa dirotasi: hasilkan dengan entropy penuh, simpan di luar codebase, dan siapkan cara menggantinya yang membatalkan setiap sesi yang masih berlaku. Jika operator HFS merotasi key saat upgrade, cookie palsu akan mati bersama patch-nya.</p>
+<h2 id="jika-kamu-menjalankan-hfs"><span class="hnum">05</span>Jika kamu menjalankan HFS</h2>
+<p>Upgrade ke 3.2.1 atau lebih baru — idealnya rilis saat ini — dan restart service-nya, lalu konfirmasi versi yang berjalan alih-alih memercayai file unduhannya. Karena eksploitasi mendahului pencantuman KEV hampir dua bulan, patch saja bukan akhir: rotasi password administrator dan secret apa pun yang bisa dibaca server, dan cari jejak yang digambarkan GreyNoise, seperti ledakan request login tanpa autentikasi yang diikuti aksi administratif, SSH key yang tidak dikenal, serta perubahan <code>server_code</code> atau middleware yang tidak diharapkan. Update menutup lubangnya; ia tidak mengusir siapa pun yang sudah di dalam.</p>
+<h2 id="aturan-yang-perlu-dipegang"><span class="hnum">06</span>Aturan yang perlu dipegang</h2>
+<p>Randomness punya dua tugas yang terlihat identik dari luar. Satu adalah variasi: acak playlist, beri jitter pada timer retry, sebarkan partikel. Satunya lagi adalah kerahasiaan: key, token, dan sesi yang tidak boleh bisa diprediksi atau dibangun ulang penyerang. <code>Math.random()</code> dibuat untuk tugas pertama dan diam-diam bencana untuk tugas kedua — bukan karena angkanya terlihat berpola, tapi karena state-nya bisa dipulihkan dari output-nya.</p>
+<p>Jadi pegang aturan yang cukup sederhana untuk ditempel di monitor: jika menebak angkanya akan menyakitkan, hasilkan dengan CSPRNG, dan jangan pernah biarkan generator yang membuat secret-mu berbicara ke orang asing. HFS mempelajari pelajaran itu di depan publik, pada skor 9,3. Codebase-mu bisa mempelajarinya dari sebuah grep.</p>
+<h2 id="sumber"><span class="hnum">07</span>Sumber</h2>
+<ul>
+<li>BleepingComputer — &quot;CISA orders federal agencies to patch HFS servers by Thursday&quot; — https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/</li>
+<li>Ostorlab — &quot;Rejetto HFS Session Forgery to RCE, Exploited (CVE-2026-61500)&quot; — https://blog.ostorlab.co/rejetto-hfs-session-forgery-rce-cve-2026-61500.html</li>
+<li>SecurityAffairs — &quot;U.S. CISA adds Rejetto HTTP File Server and TYPO3 CMS flaws to its Known Exploited Vulnerabilities catalog&quot; — https://securityaffairs.com/204439/security/u-s-cisa-adds-rejetto-http-file-server-and-typo3-cms-flaws-to-its-known-exploited-vulnerabilities-catalog.html</li>
+<li>Beazley Security Labs — &quot;Critical Remote Code Execution Vulnerability in Rejetto HTTP File Server Under Active Exploitation (CVE-2026-61500)&quot; — https://labs.beazley.security/advisories/BSL-A1255</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/wp-rocket-cve-2026-125812-fleet-audit/"><span class="dir">← sebelumnya</span><span class="t">Audit Armada WordPress-mu untuk CVE-2026-125812 WP Rocket Sebelum Bot yang Melakukannya</span></a><span></span></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#terlihat-acak-bukan-berarti-tidak-bisa-ditebak">Terlihat acak bukan berarti tidak bisa ditebak</a></li><li style="margin-left:0px"><a href="#dua-kesalahan-yang-saling-mengalikan">Dua kesalahan yang saling mengalikan</a></li><li style="margin-left:0px"><a href="#kenapa-celah-patch-lebih-penting-daripada-bug-nya">Kenapa celah patch lebih penting daripada bug-nya</a></li><li style="margin-left:0px"><a href="#audit-kode-mu-sendiri-untuk-pola-ini">Audit kode-mu sendiri untuk pola ini</a></li><li style="margin-left:0px"><a href="#jika-kamu-menjalankan-hfs">Jika kamu menjalankan HFS</a></li><li style="margin-left:0px"><a href="#aturan-yang-perlu-dipegang">Aturan yang perlu dipegang</a></li><li style="margin-left:0px"><a href="#sumber">Sumber</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>catatan keamanan dari sisi gelap internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="cari artikel…" aria-label="search">
+    <div class="search-hint">ketik minimal 2 huruf · esc untuk tutup · ctrl+k dari mana saja</div>
+    <div class="search-results" data-empty="nggak ketemu — coba kata kunci lain."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>safe-anything: The Scanner That Also Checks What Your AI Agent May Do — llunatic-lab</title>
+<meta name="description" content="Most scanners read your code and ignore the files that tell your AI agent what it is allowed to run. safe-anything, a new Rust scanner by erKam Yaman, checks both — code, secrets, config, dependencies, and the agent setup itself — in a single pass.">
+<meta property="og:title" content="safe-anything: The Scanner That Also Checks What Your AI Agent May Do">
+<meta property="og:description" content="Most scanners read your code and ignore the files that tell your AI agent what it is allowed to run. safe-anything, a new Rust scanner by erKam Yaman, checks both — code, secrets, config, dependencies, and the agent setup itself — in a single pass.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/safe-anything-agent-config-scanner.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/safe-anything-agent-config-scanner/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/safe-anything-agent-config-scanner/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/arsip/">Archive</a>
+      <a href="/tentang/">About</a>
+      <a class="lang-toggle" href="/id/artikel/safe-anything-agent-config-scanner/">ID</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>article</div>
+              <h1>safe-anything: The Scanner That Also Checks What Your AI Agent May Do</h1>
+              <div class="meta"><span>6 December 2026</span><span>·</span>
+              <span>6 min read</span><a class="tag" href="/tag/tools/">tools</a> <a class="tag" href="/tag/ai-security/">ai-security</a> <a class="tag" href="/tag/scanner/">scanner</a> <a class="tag" href="/tag/agent-security/">agent-security</a></div>
+              <img class="cover" src="/assets/covers/safe-anything-agent-config-scanner.jpg" alt="safe-anything: The Scanner That Also Checks What Your AI Agent May Do">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Your repository now contains two kinds of instructions. The first kind is your code: routes, queries, templates, the things scanners have read for decades. The second kind is newer and quieter — the configuration that tells an AI coding agent which tools it may call, which commands are pre-approved, and which external servers it should trust. That second kind runs with your permissions, on your machine, often before you have read a line of it. Until recently, almost no general-purpose scanner looked at it.</p>
+<p>That is the gap <strong>safe-anything</strong> was built to close. Created on 22 November 2026 by erKam Yaman and released under the MIT license, the Rust scanner reached roughly 700 GitHub stars within three days — a small number in absolute terms, but a telling one. Developers were not excited about another pattern matcher. They were excited that someone finally treated agent configuration as part of the <span class="gterm" data-term="attack surface" data-def="The sum of all points (servers, apps, APIs, subdomains) that can be attacked from the outside.">attack surface</span>.</p>
+<h2 id="one-pass-five-families-of-problems"><span class="hnum">01</span>One pass, five families of problems</h2>
+<p>safe-anything walks a repository in parallel, reads each file once, and runs the applicable rules as compiled <span class="gterm" data-term="regular expression" data-def="A pattern language for matching text (regex). When a pattern comes from untrusted input and is compiled by a buggy engine, it can become a code-execution vector.">regular expression</span> patterns. Where a pattern cannot tell right from wrong, it parses instead: <span class="gterm" data-term="MCP" data-def="Model Context Protocol — Anthropic&#x27;s open standard (November 2024) letting AI assistants call external tools such as filesystems, APIs, databases, and developer utilities. MCP servers execute real system actions on the model&#x27;s behalf.">MCP</span> configurations as JSON with comments, Dockerfile stages, and dependency lockfiles. It never executes the code it scans.</p>
+<p>As documented in late November, it shipped 92 rules, each mapped to a <span class="gterm" data-term="CWE" data-def="Common Weakness Enumeration — a community-developed catalog of software and hardware weakness types, e.g. CWE-394 for unexpected status codes.">CWE</span> identifier and an <span class="gterm" data-term="OWASP" data-def="The Open Worldwide Application Security Project, a nonprofit that publishes widely used web and application security guidance, categories, and testing resources.">OWASP</span> category, with a link to the explanation. The families are familiar until the last one:</p>
+<ul>
+<li><strong>Code</strong> — <span class="gterm" data-term="SQL injection" data-def="An attack where crafted input is interpreted as a database query instead of data, letting an attacker read, alter, or control data the application was not supposed to expose.">SQL injection</span>, command injection, cross-site scripting patterns, <code>eval</code>, SSRF, <span class="gterm" data-term="path traversal" data-def="A flaw where an application fails to sanitize file paths, letting an attacker use ../ sequences to escape the intended directory and read or write files elsewhere on the server.">path traversal</span>, unsafe deserialization, JWT <code>none</code>, and weak hashes such as MD5 and <span class="gterm" data-term="SHA-1" data-def="An older cryptographic hash function, now considered broken for security use because collisions can be forged and because it is fast enough for large-scale password guessing; modern systems use slow hashes like bcrypt or Argon2.">SHA-1</span>.</li>
+<li><strong>Secrets</strong> — cloud and AI provider keys, committed <code>.env</code> files, real values left in <code>.env.example</code>, and <span class="gterm" data-term="hardcoded secret" data-def="A credential such as an API key, token, or password written directly into source code or configuration files instead of being loaded from a secret manager or environment variable.">hardcoded secret</span> values hidden behind public prefixes such as <code>NEXT_PUBLIC_</code> or <code>VITE_</code>, which ship to the browser by design.</li>
+<li><strong>Config</strong> — Dockerfiles running as root, GitHub Actions using <code>pull_request_target</code> or unpinned <code>@main</code>, privileged containers, and Terraform with open ingress.</li>
+<li><strong>Dependencies</strong> — versions from 14 <span class="gterm" data-term="lockfile" data-def="A file that records the exact resolved version of every dependency, so installs are reproducible and the precise versions in use can be checked for known vulnerabilities.">lockfile</span> formats checked against OSV.dev. This is the tool&#x27;s only network call, and <code>--offline</code> skips it.</li>
+<li><strong>Agents</strong> — <code>bypassPermissions</code>, <code>--dangerously-skip-permissions</code>, MCP servers launched through unpinned <code>npx</code>, plain-text tokens in MCP configuration, and hooks or skills that pipe <code>curl</code> into <code>sh</code>.</li>
+</ul>
+<p>That last family is the point. A skill file that reads <code>~/.ssh</code>, a hook that downloads and executes a script, or an MCP server fetched fresh from a registry on every start is not documentation. It is code with a trust decision attached, and the decision is usually made by whoever wrote the file, not by you.</p>
+<h2 id="running-it-without-adopting-it"><span class="hnum">02</span>Running it without adopting it</h2>
+<p>The quick start needs no account and no configuration file:</p>
+<pre><code class="language-bash">cargo install safe-anything
+safe-anything .</code></pre>
+<p>It exits with code 1 when it finds anything high or critical, so it works as a pre-commit check or a <span class="gterm" data-term="CI/CD" data-def="Continuous Integration / Continuous Delivery: the automated pipeline that builds, tests, and deploys code on every change — and a high-value target, because it runs with broad repository and infrastructure access.">CI/CD</span> step as-is. For machine-readable output there are <code>--json</code> and <span class="gterm" data-term="SARIF" data-def="Static Analysis Results Interchange Format: a standard JSON format for reporting static-analysis findings, so scanners, CI systems, and code-hosting platforms can exchange results.">SARIF</span> modes, the latter feeding GitHub code scanning. On a repository with existing debt, a <span class="gterm" data-term="baseline" data-def="A recorded list of already-known scanner findings, so a tool can fail only on new problems instead of blocking work over existing debt.">baseline</span> keeps the tool from blocking everything on day one:</p>
+<pre><code class="language-bash">safe-anything . --write-baseline .safe-anything-baseline.json
+safe-anything . --baseline .safe-anything-baseline.json</code></pre>
+<p>The baseline stores the rule, the path, and a SHA-256 hash of the offending line — not the line itself — so it is safe to commit. New findings still fail; old ones are acknowledged rather than silently ignored. There is also a GitHub Action, an MCP server mode (<code>safe-anything mcp</code>) so an agent can scan before it commits, and a Claude Code plugin whose triage guidance includes the reminder that a leaked secret must be rotated, not merely deleted.</p>
+<p>One installation note matters for a security tool: <code>npx safe-anything .</code> downloads and runs an npm package from a very young project. If that makes you uneasy — and for a scanner, a little unease is healthy — install from source with Cargo or use the release binaries, which are easier to audit before they touch your code.</p>
+<h2 id="honest-numbers-stated-limits"><span class="hnum">03</span>Honest numbers, stated limits</h2>
+<p>The README publishes hand-checked results from the author&#x27;s own runs on an Apple M4. On OWASP Juice Shop, an intentionally vulnerable application, it scanned 1,195 files in 0.03 seconds and reported 67 findings with two or three <span class="gterm" data-term="false positive" data-def="A finding reported as a vulnerability that turns out not to be one — the main source of noise in security scanners, and the reason validation and human review matter.">false positive</span> results. On Express it reported none; on Flask, two findings that were false positives in practice; on the MCP servers repository, one finding — a <code>pull_request_target</code> workflow worth a look. These are the author&#x27;s measurements, not an independent benchmark, and they should be read that way.</p>
+<p>The limits are stated just as plainly. safe-anything matches known patterns; it does not trace data through your program the way a deeper <span class="gterm" data-term="static analysis" data-def="Examining source code without running it to find bugs or security flaws; deeper engines trace how data flows through the program, while pattern-based tools only match known shapes.">static analysis</span> engine does. Its noisiest rule flags any HTML built from a variable as possible XSS. A clean scan therefore means none of its known problems showed up — not that the code is safe. It is also a single-author project that was days old when it trended, so running it in report-only mode (<code>--fail-on never</code>) for a few weeks before letting it block deploys is the sensible adoption path.</p>
+<h2 id="where-it-fits-next-to-semgrep-and-gitleaks"><span class="hnum">04</span>Where it fits next to Semgrep and Gitleaks</h2>
+<p>If you already run Semgrep with custom rules and <span class="gterm" data-term="Gitleaks" data-def="Open-source secret scanner (MIT) that finds hardcoded credentials in git repositories using regex rules and entropy analysis. Fast and offline, so it fits pre-commit hooks.">Gitleaks</span> in your pipeline, safe-anything does not replace them. Semgrep understands code structure and lets you write your own rules; Gitleaks has years of tuning behind its secret patterns. What neither targets is the layer safe-anything was built for: agent permissions, MCP wiring, hooks, skills, and <code>.env</code> mistakes. For a small team with nothing in place, one binary in CI in five minutes is a reasonable start. For a team with mature tooling, the value is narrower and still real — run it for the agent-configuration family alone, and treat the rest as a second opinion.</p>
+<p>That framing follows <span class="gterm" data-term="least privilege" data-def="The security principle that every account, process, or service should hold only the minimum access needed to do its job — nothing more.">least privilege</span> in both directions. Your agent should hold only the permissions its task needs, and your scanner should be trusted only for the class of problems it actually checks. safe-anything is explicit about both, which is rarer than it should be.</p>
+<h2 id="the-rule-to-keep"><span class="hnum">05</span>The rule to keep</h2>
+<p>Every file that can make your agent act is part of your security perimeter, whether it ends in <code>.py</code>, <code>.json</code>, or <code>.md</code>. Review agent configuration with the same suspicion you would give a shell script from a stranger — because functionally, that is what a hook, a skill, or an unpinned MCP server is. A scanner that reads those files will not make the decision for you, but it will at least make sure you know a decision is being made.</p>
+<h2 id="sources"><span class="hnum">06</span>Sources</h2>
+<ul>
+<li>Jorge Turbica — &quot;Repo of the day: safe-anything, a scanner that also checks what your agent may do&quot; — https://blog.jorgeturbica.dev/en/repo-of-the-day-safe-anything-a-scanner-that-also-checks-what-your-agent-may-do</li>
+<li>Hybrd Studio — &quot;safe-anything: scan your vibe-coded app before someone else does&quot; — https://www.hybrdstudio.com/blog/safe-anything</li>
+<li>ilpunto AI — &quot;safe-anything scans AI agent code, secrets and configurations&quot; — https://www.ilpunto-ai.it/en/news/safe-anything-scans-ai-agent-code-secrets-and-configurations</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/math-random-is-not-a-secret/"><span class="dir">← previous</span><span class="t">Math.random() Is Not a Secret: How Predictable Randomness Forged Admin Sessions</span></a><span></span></div></div>
+                <aside class="toc"><h4>Contents</h4><ol><li style="margin-left:0px"><a href="#one-pass-five-families-of-problems">One pass, five families of problems</a></li><li style="margin-left:0px"><a href="#running-it-without-adopting-it">Running it without adopting it</a></li><li style="margin-left:0px"><a href="#honest-numbers-stated-limits">Honest numbers, stated limits</a></li><li style="margin-left:0px"><a href="#where-it-fits-next-to-semgrep-and-gitleaks">Where it fits next to Semgrep and Gitleaks</a></li><li style="margin-left:0px"><a href="#the-rule-to-keep">The rule to keep</a></li><li style="margin-left:0px"><a href="#sources">Sources</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>security notes from the dark side of the internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="search articles…" aria-label="search">
+    <div class="search-hint">type at least 2 characters · esc to close · ctrl+k anywhere</div>
+    <div class="search-results" data-empty="nothing found — try another keyword."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

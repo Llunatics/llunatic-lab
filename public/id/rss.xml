@@ -4,7 +4,11 @@
 <title>llunatic-lab (id)</title><link>https://lab.llunaticsys.web.id/id/</link>
 <description>Catatan keamanan dari sisi gelap internet</description>
 <language>id</language>
-<item><title>Math.random() Bukan Rahasia: Bagaimana Randomness yang Bisa Ditebak Memalsukan Sesi Admin</title>
+<item><title>safe-anything: Scanner yang Juga Memeriksa Apa yang Boleh Dilakukan AI Agent Kamu</title>
+            <link>https://lab.llunaticsys.web.id/id/artikel/safe-anything-agent-config-scanner/</link>
+            <description>Kebanyakan scanner membaca kode kamu dan mengabaikan file yang memberi tahu AI agent perintah apa saja yang boleh dijalankan. safe-anything, scanner Rust baru dari erKam Yaman, memeriksa keduanya — kode, secret, config, dependency, dan setup agent itu sendiri — dalam satu kali jalan.</description>
+            <pubDate>Sun, 06 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/safe-anything-agent-config-scanner/</guid></item><item><title>Math.random() Bukan Rahasia: Bagaimana Randomness yang Bisa Ditebak Memalsukan Sesi Admin</title>
             <link>https://lab.llunaticsys.web.id/id/artikel/math-random-is-not-a-secret/</link>
             <description>Rejetto HFS membangun signing key session cookie-nya dari Math.random(), lalu membagikan output dari generator yang sama ke siapa pun yang mencoba login. Penyerang mengumpulkan beberapa respons, membangun ulang state generatornya, dan memalsukan sesi administrator — pelajaran bersih tentang kenapa &#x27;terlihat acak&#x27; tidak sama dengan rahasia.</description>
             <pubDate>Fri, 04 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/id/artikel/node2shell-brotli-patch-audit/</link>
             <description>Node.js memperbaiki Node2Shell pada 21 Oktober, tapi string versi berbohong, runtime bersembunyi di dalam container, dan npm update tidak berpengaruh apa-apa. Audit ini menunjukkan cara membuktikan — bukan sekadar mengasumsikan — bahwa setiap Node.js di estate kamu benar-benar sudah di-patch.</description>
             <pubDate>Mon, 02 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/node2shell-brotli-patch-audit/</guid></item><item><title>Sudah Di-patch, Sudah Di-upgrade — Masih Rentan: Celah GitLab yang Bersembunyi di Ruby</title>
-            <link>https://lab.llunaticsys.web.id/id/artikel/gitlab-cve-2026-97229-alpine-ruby-gap/</link>
-            <description>Alpine Linux meng-upgrade GitLab-nya dua kali dan tetap rentan, karena celah CVSS 10.0 CVE-2026-97229 tidak tinggal di kode GitLab, melainkan di interpreter Ruby di bawahnya. Ini linimasanya, jebakannya, dan cara memeriksa instance-mu sendiri.</description>
-            <pubDate>Sun, 01 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/gitlab-cve-2026-97229-alpine-ruby-gap/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/node2shell-brotli-patch-audit/</guid></item>
 </channel>
 </rss>

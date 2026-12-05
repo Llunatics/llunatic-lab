@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>safe-anything: Scanner yang Juga Memeriksa Apa yang Boleh Dilakukan AI Agent Kamu — llunatic-lab</title>
+<meta name="description" content="Kebanyakan scanner membaca kode kamu dan mengabaikan file yang memberi tahu AI agent perintah apa saja yang boleh dijalankan. safe-anything, scanner Rust baru dari erKam Yaman, memeriksa keduanya — kode, secret, config, dependency, dan setup agent itu sendiri — dalam satu kali jalan.">
+<meta property="og:title" content="safe-anything: Scanner yang Juga Memeriksa Apa yang Boleh Dilakukan AI Agent Kamu">
+<meta property="og:description" content="Kebanyakan scanner membaca kode kamu dan mengabaikan file yang memberi tahu AI agent perintah apa saja yang boleh dijalankan. safe-anything, scanner Rust baru dari erKam Yaman, memeriksa keduanya — kode, secret, config, dependency, dan setup agent itu sendiri — dalam satu kali jalan.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/safe-anything-agent-config-scanner.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/safe-anything-agent-config-scanner/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/safe-anything-agent-config-scanner/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/id/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/id/arsip/">Arsip</a>
+      <a href="/id/tentang/">Tentang</a>
+      <a class="lang-toggle" href="/artikel/safe-anything-agent-config-scanner/">EN</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>artikel</div>
+              <h1>safe-anything: Scanner yang Juga Memeriksa Apa yang Boleh Dilakukan AI Agent Kamu</h1>
+              <div class="meta"><span>6 Desember 2026</span><span>·</span>
+              <span>6 mnt baca</span><a class="tag" href="/id/tag/tools/">tools</a> <a class="tag" href="/id/tag/ai-security/">ai-security</a> <a class="tag" href="/id/tag/scanner/">scanner</a> <a class="tag" href="/id/tag/agent-security/">agent-security</a></div>
+              <img class="cover" src="/assets/covers/safe-anything-agent-config-scanner.jpg" alt="safe-anything: Scanner yang Juga Memeriksa Apa yang Boleh Dilakukan AI Agent Kamu">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Repository kamu sekarang berisi dua jenis instruksi. Jenis pertama adalah kode kamu: route, query, template, hal-hal yang sudah dibaca scanner selama puluhan tahun. Jenis kedua lebih baru dan lebih senyap — konfigurasi yang memberi tahu AI coding agent tool apa saja yang boleh dipanggil, perintah apa yang sudah disetujui di muka, dan server eksternal mana yang harus dipercaya. Jenis kedua itu berjalan dengan izin kamu, di mesin kamu, sering kali sebelum kamu membaca satu baris pun. Sampai baru-baru ini, hampir tidak ada scanner umum yang memeriksanya.</p>
+<p>Celah itulah yang ingin ditutup <strong>safe-anything</strong>. Dibuat pada 22 November 2026 oleh erKam Yaman dan dirilis dengan lisensi MIT, scanner Rust ini mencapai sekitar 700 bintang GitHub dalam tiga hari — angka kecil secara absolut, tetapi cukup bercerita. Developer tidak antusias karena ada pattern matcher baru. Mereka antusias karena akhirnya ada yang memperlakukan konfigurasi agent sebagai bagian dari <span class="gterm" data-term="attack surface" data-def="The sum of all points (servers, apps, APIs, subdomains) that can be attacked from the outside.">attack surface</span>.</p>
+<h2 id="satu-kali-jalan-lima-keluarga-masalah"><span class="hnum">01</span>Satu kali jalan, lima keluarga masalah</h2>
+<p>safe-anything menyusuri repository secara paralel, membaca tiap file satu kali, dan menjalankan rule yang relevan sebagai pola <span class="gterm" data-term="regular expression" data-def="Bahasa pola untuk mencocokkan teks (regex). Ketika pola berasal dari input yang tidak tepercaya dan di-compile oleh engine yang buggy, pola itu bisa menjadi vektor eksekusi kode.">regular expression</span> yang sudah dikompilasi. Di tempat pola tidak bisa membedakan benar dan salah, ia melakukan parsing: konfigurasi <span class="gterm" data-term="MCP" data-def="Model Context Protocol — standar terbuka dari Anthropic (November 2024) yang memungkinkan asisten AI memanggil tool eksternal seperti filesystem, API, database, dan utilitas developer. MCP server mengeksekusi aksi sistem yang nyata atas nama model.">MCP</span> sebagai JSON dengan komentar, stage Dockerfile, dan lockfile dependency. Ia tidak pernah mengeksekusi kode yang dipindainya.</p>
+<p>Sebagaimana terdokumentasi pada akhir November, ia membawa 92 rule, masing-masing dipetakan ke identifier <span class="gterm" data-term="CWE" data-def="Common Weakness Enumeration — katalog jenis kelemahan software dan hardware yang dikembangkan komunitas, contohnya CWE-394 untuk status code yang tidak terduga.">CWE</span> dan kategori <span class="gterm" data-term="OWASP" data-def="Open Worldwide Application Security Project, organisasi nirlaba yang menerbitkan panduan, kategori, dan sumber pengujian keamanan web dan aplikasi yang banyak dipakai.">OWASP</span>, lengkap dengan tautan ke penjelasannya. Keluarga-keluarganya terasa familiar sampai yang terakhir:</p>
+<ul>
+<li><strong>Code</strong> — <span class="gterm" data-term="SQL injection" data-def="Serangan di mana input yang dirancang khusus ditafsirkan sebagai query database, bukan data, sehingga penyerang bisa membaca, mengubah, atau mengendalikan data yang seharusnya tidak terekspos.">SQL injection</span>, command injection, pola cross-site scripting, <code>eval</code>, SSRF, <span class="gterm" data-term="path traversal" data-def="Celah ketika aplikasi gagal memvalidasi path file, sehingga penyerang bisa memakai rangkaian ../ untuk keluar dari direktori yang dimaksud dan membaca atau menulis file di tempat lain di server.">path traversal</span>, deserialization yang tidak aman, JWT <code>none</code>, dan hash lemah seperti MD5 dan <span class="gterm" data-term="SHA-1" data-def="Fungsi hash kriptografis lama, kini dianggap tidak aman karena collision bisa dipalsukan dan karena fungsinya cukup cepat untuk menebak password secara massal; sistem modern memakai hash lambat seperti bcrypt atau Argon2.">SHA-1</span>.</li>
+<li><strong>Secrets</strong> — key cloud dan provider AI, file <code>.env</code> yang ter-commit, nilai asli yang tertinggal di <code>.env.example</code>, dan <span class="gterm" data-term="hardcoded secret" data-def="Kredensial seperti API key, token, atau password yang ditulis langsung di kode sumber atau file konfigurasi, bukan dimuat dari secret manager atau environment variable.">hardcoded secret</span> yang disembunyikan di balik prefix publik seperti <code>NEXT_PUBLIC_</code> atau <code>VITE_</code>, yang memang terkirim ke browser secara desain.</li>
+<li><strong>Config</strong> — Dockerfile yang berjalan sebagai root, GitHub Actions yang memakai <code>pull_request_target</code> atau <code>@main</code> tanpa pin, container privileged, dan Terraform dengan ingress terbuka.</li>
+<li><strong>Dependencies</strong> — versi dari 14 format <span class="gterm" data-term="lockfile" data-def="File yang mencatat versi pasti setiap dependency yang terpilih, agar instalasi bisa direproduksi dan versi persis yang dipakai bisa diperiksa terhadap kerentanan yang dikenal.">lockfile</span> yang diperiksa ke OSV.dev. Ini satu-satunya panggilan jaringan tool ini, dan <code>--offline</code> melewatinya.</li>
+<li><strong>Agents</strong> — <code>bypassPermissions</code>, <code>--dangerously-skip-permissions</code>, MCP server yang dijalankan lewat <code>npx</code> tanpa pin, token plain-text di konfigurasi MCP, serta hook atau skill yang menyalurkan <code>curl</code> ke <code>sh</code>.</li>
+</ul>
+<p>Keluarga terakhir itulah intinya. File skill yang membaca <code>~/.ssh</code>, hook yang mengunduh lalu mengeksekusi script, atau MCP server yang diambil segar dari registry setiap kali start bukanlah dokumentasi. Itu kode dengan keputusan kepercayaan yang menempel padanya, dan keputusan itu biasanya dibuat oleh penulis filenya, bukan oleh kamu.</p>
+<h2 id="menjalankannya-tanpa-harus-mengadopsinya"><span class="hnum">02</span>Menjalankannya tanpa harus mengadopsinya</h2>
+<p>Quick start-nya tidak butuh akun dan tidak butuh file konfigurasi:</p>
+<pre><code class="language-bash">cargo install safe-anything
+safe-anything .</code></pre>
+<p>Ia keluar dengan kode 1 ketika menemukan sesuatu yang high atau critical, jadi ia bisa langsung dipakai sebagai pre-commit check atau langkah <span class="gterm" data-term="CI/CD" data-def="Continuous Integration / Continuous Delivery: pipeline otomatis yang membangun, menguji, dan men-deploy kode pada setiap perubahan — dan target bernilai tinggi, karena berjalan dengan akses repositori dan infrastruktur yang luas.">CI/CD</span>. Untuk output yang bisa dibaca mesin ada mode <code>--json</code> dan <span class="gterm" data-term="SARIF" data-def="Static Analysis Results Interchange Format: format JSON standar untuk melaporkan temuan static analysis, supaya scanner, sistem CI, dan platform code hosting bisa saling bertukar hasil.">SARIF</span>, yang terakhir untuk GitHub code scanning. Di repository yang sudah punya utang temuan, <span class="gterm" data-term="baseline" data-def="Daftar temuan scanner yang sudah diketahui dan dicatat, agar tool hanya menggagalkan masalah baru, bukan memblokir pekerjaan karena utang temuan lama.">baseline</span> mencegah tool ini memblokir segalanya di hari pertama:</p>
+<pre><code class="language-bash">safe-anything . --write-baseline .safe-anything-baseline.json
+safe-anything . --baseline .safe-anything-baseline.json</code></pre>
+<p>Baseline itu menyimpan rule, path, dan hash SHA-256 dari baris yang bermasalah — bukan barisnya sendiri — jadi aman untuk di-commit. Temuan baru tetap menggagalkan; temuan lama diakui, bukan diam-diam diabaikan. Ada juga GitHub Action, mode MCP server (<code>safe-anything mcp</code>) agar agent bisa memindai sebelum commit, dan plugin Claude Code yang panduan triage-nya mengingatkan bahwa secret yang bocor harus dirotasi, bukan sekadar dihapus.</p>
+<p>Satu catatan instalasi penting untuk sebuah security tool: <code>npx safe-anything .</code> mengunduh dan menjalankan paket npm dari proyek yang sangat muda. Kalau itu membuat kamu tidak nyaman — dan untuk sebuah scanner, sedikit rasa tidak nyaman itu sehat — install dari source dengan Cargo atau pakai binary rilisnya, yang lebih mudah diaudit sebelum menyentuh kode kamu.</p>
+<h2 id="angka-yang-jujur-batas-yang-dinyatakan"><span class="hnum">03</span>Angka yang jujur, batas yang dinyatakan</h2>
+<p>README-nya mempublikasikan hasil yang diperiksa manual dari run penulisnya sendiri di Apple M4. Di OWASP Juice Shop, aplikasi yang sengaja dibuat rentan, ia memindai 1.195 file dalam 0,03 detik dan melaporkan 67 temuan dengan dua atau tiga <span class="gterm" data-term="false positive" data-def="Temuan yang dilaporkan sebagai vulnerability padahal ternyata bukan — sumber utama noise pada security scanner, dan alasan validasi serta review manusia penting.">false positive</span>. Di Express ia melaporkan nol; di Flask, dua temuan yang dalam praktiknya false positive; di repository MCP servers, satu temuan — workflow <code>pull_request_target</code> yang layak dilihat. Ini pengukuran penulisnya, bukan benchmark independen, dan harus dibaca seperti itu.</p>
+<p>Batasnya dinyatakan sama jelasnya. safe-anything mencocokkan pola yang dikenal; ia tidak menelusuri data melewati program kamu seperti mesin <span class="gterm" data-term="static analysis" data-def="Memeriksa source code tanpa menjalankannya untuk menemukan bug atau celah keamanan; mesin yang lebih dalam menelusuri aliran data di program, sedangkan tool berbasis pola hanya mencocokkan bentuk yang dikenal.">static analysis</span> yang lebih dalam. Rule-nya yang paling berisik menandai HTML apa pun yang dibangun dari variabel sebagai kemungkinan XSS. Scan yang bersih berarti tidak ada masalah yang dikenalnya yang muncul — bukan berarti kodenya aman. Ia juga proyek satu penulis yang baru berumur beberapa hari ketika trending, jadi menjalankannya dalam mode report-only (<code>--fail-on never</code>) selama beberapa minggu sebelum membiarkannya memblokir deploy adalah jalur adopsi yang masuk akal.</p>
+<h2 id="posisinya-di-samping-semgrep-dan-gitleaks"><span class="hnum">04</span>Posisinya di samping Semgrep dan Gitleaks</h2>
+<p>Kalau kamu sudah menjalankan Semgrep dengan rule kustom dan <span class="gterm" data-term="Gitleaks" data-def="Secret scanner open-source (MIT) yang menemukan kredensial hardcoded di repositori git memakai aturan regex dan analisis entropi. Cepat dan offline, sehingga cocok untuk pre-commit hook.">Gitleaks</span> di pipeline, safe-anything tidak menggantikan keduanya. Semgrep memahami struktur kode dan membiarkan kamu menulis rule sendiri; Gitleaks punya penyetelan bertahun-tahun di balik pola secret-nya. Yang tidak disasar keduanya adalah lapisan yang menjadi alasan safe-anything dibuat: izin agent, wiring MCP, hook, skill, dan kesalahan <code>.env</code>. Untuk tim kecil yang belum punya apa-apa, satu binary di CI dalam lima menit adalah awal yang masuk akal. Untuk tim dengan tooling matang, nilainya lebih sempit tetapi tetap nyata — jalankan ia hanya untuk keluarga konfigurasi agent, dan perlakukan sisanya sebagai pendapat kedua.</p>
+<p>Pembingkaian itu mengikuti <span class="gterm" data-term="least privilege" data-def="Prinsip keamanan bahwa setiap akun, proses, atau layanan hanya boleh memegang akses minimum yang dibutuhkan untuk pekerjaannya — tidak lebih.">least privilege</span> ke dua arah. Agent kamu seharusnya hanya memegang izin yang dibutuhkan tugasnya, dan scanner kamu seharusnya hanya dipercaya untuk kelas masalah yang benar-benar diperiksanya. safe-anything eksplisit soal keduanya, dan itu lebih langka dari seharusnya.</p>
+<h2 id="aturan-yang-perlu-dipegang"><span class="hnum">05</span>Aturan yang perlu dipegang</h2>
+<p>Setiap file yang bisa membuat agent kamu bertindak adalah bagian dari perimeter keamanan kamu, entah berakhiran <code>.py</code>, <code>.json</code>, atau <code>.md</code>. Tinjau konfigurasi agent dengan kecurigaan yang sama seperti kamu memperlakukan shell script dari orang asing — karena secara fungsi, itulah hook, skill, atau MCP server tanpa pin. Scanner yang membaca file-file itu tidak akan membuatkan keputusan untukmu, tetapi setidaknya ia memastikan kamu tahu ada keputusan yang sedang dibuat.</p>
+<h2 id="sumber"><span class="hnum">06</span>Sumber</h2>
+<ul>
+<li>Jorge Turbica — &quot;Repo of the day: safe-anything, a scanner that also checks what your agent may do&quot; — https://blog.jorgeturbica.dev/en/repo-of-the-day-safe-anything-a-scanner-that-also-checks-what-your-agent-may-do</li>
+<li>Hybrd Studio — &quot;safe-anything: scan your vibe-coded app before someone else does&quot; — https://www.hybrdstudio.com/blog/safe-anything</li>
+<li>ilpunto AI — &quot;safe-anything scans AI agent code, secrets and configurations&quot; — https://www.ilpunto-ai.it/en/news/safe-anything-scans-ai-agent-code-secrets-and-configurations</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/math-random-is-not-a-secret/"><span class="dir">← sebelumnya</span><span class="t">Math.random() Bukan Rahasia: Bagaimana Randomness yang Bisa Ditebak Memalsukan Sesi Admin</span></a><span></span></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#satu-kali-jalan-lima-keluarga-masalah">Satu kali jalan, lima keluarga masalah</a></li><li style="margin-left:0px"><a href="#menjalankannya-tanpa-harus-mengadopsinya">Menjalankannya tanpa harus mengadopsinya</a></li><li style="margin-left:0px"><a href="#angka-yang-jujur-batas-yang-dinyatakan">Angka yang jujur, batas yang dinyatakan</a></li><li style="margin-left:0px"><a href="#posisinya-di-samping-semgrep-dan-gitleaks">Posisinya di samping Semgrep dan Gitleaks</a></li><li style="margin-left:0px"><a href="#aturan-yang-perlu-dipegang">Aturan yang perlu dipegang</a></li><li style="margin-left:0px"><a href="#sumber">Sumber</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>catatan keamanan dari sisi gelap internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="cari artikel…" aria-label="search">
+    <div class="search-hint">ketik minimal 2 huruf · esc untuk tutup · ctrl+k dari mana saja</div>
+    <div class="search-results" data-empty="nggak ketemu — coba kata kunci lain."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -705,5 +705,21 @@
   "forensic triage": {
     "en": "A required review of a system for signs of prior compromise — logs, accounts, keys, and configuration changes — rather than merely applying a patch and assuming the system is clean.",
     "id": "Peninjauan wajib atas sebuah sistem untuk mencari tanda kompromi sebelumnya — log, akun, key, dan perubahan konfigurasi — alih-alih hanya memasang patch dan menganggap sistem bersih."
+  },
+  "OWASP": {
+    "en": "The Open Worldwide Application Security Project, a nonprofit that publishes widely used web and application security guidance, categories, and testing resources.",
+    "id": "Open Worldwide Application Security Project, organisasi nirlaba yang menerbitkan panduan, kategori, dan sumber pengujian keamanan web dan aplikasi yang banyak dipakai."
+  },
+  "static analysis": {
+    "en": "Examining source code without running it to find bugs or security flaws; deeper engines trace how data flows through the program, while pattern-based tools only match known shapes.",
+    "id": "Memeriksa source code tanpa menjalankannya untuk menemukan bug atau celah keamanan; mesin yang lebih dalam menelusuri aliran data di program, sedangkan tool berbasis pola hanya mencocokkan bentuk yang dikenal."
+  },
+  "baseline": {
+    "en": "A recorded list of already-known scanner findings, so a tool can fail only on new problems instead of blocking work over existing debt.",
+    "id": "Daftar temuan scanner yang sudah diketahui dan dicatat, agar tool hanya menggagalkan masalah baru, bukan memblokir pekerjaan karena utang temuan lama."
+  },
+  "lockfile": {
+    "en": "A file that records the exact resolved version of every dependency, so installs are reproducible and the precise versions in use can be checked for known vulnerabilities.",
+    "id": "File yang mencatat versi pasti setiap dependency yang terpilih, agar instalasi bisa direproduksi dan versi persis yang dipakai bisa diperiksa terhadap kerentanan yang dikenal."
   }
 }

@@ -37,16 +37,27 @@
           <div class="kicker"><span class="dot"></span>security notes — from the dark side of the internet</div>
           <h1>Security <em>notes</em> for those who refuse to be the <em>next victim.</em></h1>
           <p class="lede">Threat intel, tutorials, and cybersecurity case breakdowns. Technical terms come with explanations: just <strong>hover</strong> over dotted-underlined words.</p>
-          <div class="hero-meta"><span><b>36</b> articles</span>
-          <span><b>78</b> topics</span><span>published 3–4× a week</span></div>
+          <div class="hero-meta"><span><b>37</b> articles</span>
+          <span><b>80</b> topics</span><span>published 3–4× a week</span></div>
         </div>
-        <div class="ticker"><div class="ticker-track"><span>Math.random() Is Not a Secret: How Predictable Randomness Forged Admin Sessions</span><span>Audit Your WordPress Fleet for WP Rocket CVE-2026-125812 Before the Bots Do</span><span>The Empty Token That Logged Attackers In as Admin: Xen Orchestra CVE-2026-133469</span><span>Todoist Breach: How One Stolen Credential Chained Its Way Into Production</span><span>Shirudo: OpenAI and Cisco&#x27;s eBPF Shield for the Patch Gap</span><span>Certificate Transparency: The Public Ledger That Catches Rogue Certificates</span><span>phpAfterShell: Audit Your PHP Fleet Before a Session Becomes a Shell</span><span>Java4Shell: The Base64 Bug That Turns a Decoder Into a Remote Shell</span></div></div>
+        <div class="ticker"><div class="ticker-track"><span>safe-anything: The Scanner That Also Checks What Your AI Agent May Do</span><span>Math.random() Is Not a Secret: How Predictable Randomness Forged Admin Sessions</span><span>Audit Your WordPress Fleet for WP Rocket CVE-2026-125812 Before the Bots Do</span><span>The Empty Token That Logged Attackers In as Admin: Xen Orchestra CVE-2026-133469</span><span>Todoist Breach: How One Stolen Credential Chained Its Way Into Production</span><span>Shirudo: OpenAI and Cisco&#x27;s eBPF Shield for the Patch Gap</span><span>Certificate Transparency: The Public Ledger That Catches Rogue Certificates</span><span>phpAfterShell: Audit Your PHP Fleet Before a Session Becomes a Shell</span></div></div>
         </section>
         <section><div class="wrap">
           <div class="sec-head"><h2><span class="idx">01</span>Latest writings</h2>
           <a class="more" href="/arsip/">full archive →</a></div>
           <ol class="index-list"><li class="index-row rv">
       <span class="num">/01</span>
+      <div>
+        <h3><a href="/artikel/safe-anything-agent-config-scanner/">safe-anything: The Scanner That Also Checks What Your AI Agent May Do</a></h3>
+        <p class="excerpt">Most scanners read your code and ignore the files that tell your AI agent what it is allowed to run. safe-anything, a new Rust scanner by erKam Yaman, checks both — code, secrets, config, dependencies, and the agent setup itself — in a single pass.</p>
+        <div class="meta"><span>6 December 2026</span><span>·</span>
+        <span>6 min read</span><a class="tag" href="/tag/tools/">tools</a> <a class="tag" href="/tag/ai-security/">ai-security</a> <a class="tag" href="/tag/scanner/">scanner</a> <a class="tag" href="/tag/agent-security/">agent-security</a></div>
+      </div>
+      <img class="thumb" src="/assets/covers/safe-anything-agent-config-scanner.jpg" alt="" loading="lazy">
+      <span class="arrow">→</span>
+    </li>
+<li class="index-row rv">
+      <span class="num">/02</span>
       <div>
         <h3><a href="/artikel/math-random-is-not-a-secret/">Math.random() Is Not a Secret: How Predictable Randomness Forged Admin Sessions</a></h3>
         <p class="excerpt">Rejetto HFS built its session-cookie signing key from Math.random() and then handed outputs from the same generator to anyone who tried to log in. Attackers collected a few responses, rebuilt the generator&#x27;s state, and forged administrator sessions — a clean lesson in why &#x27;random-looking&#x27; is not the same as secret.</p>
@@ -57,7 +68,7 @@
       <span class="arrow">→</span>
     </li>
 <li class="index-row rv">
-      <span class="num">/02</span>
+      <span class="num">/03</span>
       <div>
         <h3><a href="/artikel/wp-rocket-cve-2026-125812-fleet-audit/">Audit Your WordPress Fleet for WP Rocket CVE-2026-125812 Before the Bots Do</a></h3>
         <p class="excerpt">On November 25, attackers started turning WP Rocket — the caching plugin on millions of WordPress sites — into a free file uploader for their own PHP shells. The fix is six days old, the exploitation is automated, and checking whether you are exposed takes about ten minutes per site. Here is the audit.</p>
@@ -68,7 +79,7 @@
       <span class="arrow">→</span>
     </li>
 <li class="index-row rv">
-      <span class="num">/03</span>
+      <span class="num">/04</span>
       <div>
         <h3><a href="/artikel/xen-orchestra-empty-token-admin/">The Empty Token That Logged Attackers In as Admin: Xen Orchestra CVE-2026-133469</a></h3>
         <p class="excerpt">On November 10, Vates disclosed a critical flaw in Xen Orchestra: a single crafted cookie carrying an empty JSON object — {} — could log an attacker in as administrator, no password required. It is actively exploited, it leaves no trace in the auth logs, and CISA gave federal agencies three days to fix it.</p>
@@ -79,7 +90,7 @@
       <span class="arrow">→</span>
     </li>
 <li class="index-row rv">
-      <span class="num">/04</span>
+      <span class="num">/05</span>
       <div>
         <h3><a href="/artikel/todoist-breach-stolen-credential-chain/">Todoist Breach: How One Stolen Credential Chained Its Way Into Production</a></h3>
         <p class="excerpt">Between November 22 and 23, a single stolen developer credential let an attacker rewrite CI workflows, seize an employee sign-in system, and walk into Todoist&#x27;s production databases — exposing email addresses and decade-old password hashes for about 6% of users. The breach is a textbook case of credential chaining, and of technical debt that outlived its welcome.</p>
@@ -90,7 +101,7 @@
       <span class="arrow">→</span>
     </li>
 <li class="index-row rv">
-      <span class="num">/05</span>
+      <span class="num">/06</span>
       <div>
         <h3><a href="/artikel/shirudo-openai-cisco-ebpf-shields/">Shirudo: OpenAI and Cisco&#x27;s eBPF Shield for the Patch Gap</a></h3>
         <p class="excerpt">A critical vulnerability drops on a Friday. The patch lands weeks later. On November 23, 2026, OpenAI and Cisco open-sourced Shirudo — an eBPF runtime that lets an AI agent write a temporary shield for the flaw and load it onto live Linux systems, no reboot required.</p>
@@ -99,20 +110,9 @@
       </div>
       <img class="thumb" src="/assets/covers/shirudo-openai-cisco-ebpf-shields.jpg" alt="" loading="lazy">
       <span class="arrow">→</span>
-    </li>
-<li class="index-row rv">
-      <span class="num">/06</span>
-      <div>
-        <h3><a href="/artikel/certificate-transparency/">Certificate Transparency: The Public Ledger That Catches Rogue Certificates</a></h3>
-        <p class="excerpt">Every TLS certificate your browser trusts is written into a public, append-only log before it is issued. Certificate Transparency turns certificate issuance from a private handshake into a public record — and in 2026, the rules around it got stricter than ever.</p>
-        <div class="meta"><span>25 November 2026</span><span>·</span>
-        <span>7 min read</span><a class="tag" href="/tag/concept/">concept</a> <a class="tag" href="/tag/certificate-transparency/">certificate-transparency</a> <a class="tag" href="/tag/pki/">pki</a> <a class="tag" href="/tag/tls/">tls</a></div>
-      </div>
-      <img class="thumb" src="/assets/covers/certificate-transparency.jpg" alt="" loading="lazy">
-      <span class="arrow">→</span>
     </li></ol>
           <div class="sec-head"><h2><span class="idx">02</span>Browse topics</h2></div>
-          <div class="chips"><a class="chip" href="/tag/ai/">ai</a><a class="chip" href="/tag/ai-security/">ai-security</a><a class="chip" href="/tag/alpine/">alpine</a><a class="chip" href="/tag/apache/">apache</a><a class="chip" href="/tag/atlassian/">atlassian</a><a class="chip" href="/tag/attack-surface/">attack-surface</a><a class="chip" href="/tag/authentication/">authentication</a><a class="chip" href="/tag/authentication-bypass/">authentication-bypass</a><a class="chip" href="/tag/blue-team/">blue-team</a><a class="chip" href="/tag/case-breakdown/">case-breakdown</a><a class="chip" href="/tag/certificate-transparency/">certificate-transparency</a><a class="chip" href="/tag/cloud-security/">cloud-security</a><a class="chip" href="/tag/cloudflare/">cloudflare</a><a class="chip" href="/tag/code-audit/">code-audit</a><a class="chip" href="/tag/concept/">concept</a><a class="chip" href="/tag/credential-theft/">credential-theft</a><a class="chip" href="/tag/cryptojacking/">cryptojacking</a><a class="chip" href="/tag/cve/">cve</a><a class="chip" href="/tag/data-breach/">data-breach</a><a class="chip" href="/tag/easm/">easm</a><a class="chip" href="/tag/ebpf/">ebpf</a><a class="chip" href="/tag/edge-security/">edge-security</a><a class="chip" href="/tag/email-security/">email-security</a><a class="chip" href="/tag/extortion/">extortion</a><a class="chip" href="/tag/git-security/">git-security</a><a class="chip" href="/tag/gitlab/">gitlab</a><a class="chip" href="/tag/gitleaks/">gitleaks</a><a class="chip" href="/tag/hands-on/">hands-on</a><a class="chip" href="/tag/incident/">incident</a><a class="chip" href="/tag/incident-response/">incident-response</a><a class="chip" href="/tag/japan/">japan</a><a class="chip" href="/tag/java/">java</a><a class="chip" href="/tag/kev/">kev</a><a class="chip" href="/tag/mark-of-the-web/">mark-of-the-web</a><a class="chip" href="/tag/mcp/">mcp</a><a class="chip" href="/tag/n-central/">n-central</a><a class="chip" href="/tag/node-red/">node-red</a><a class="chip" href="/tag/nodejs/">nodejs</a><a class="chip" href="/tag/nuclei/">nuclei</a><a class="chip" href="/tag/openai/">openai</a><a class="chip" href="/tag/openssh/">openssh</a><a class="chip" href="/tag/optimizely/">optimizely</a><a class="chip" href="/tag/ot-security/">ot-security</a><a class="chip" href="/tag/passkeys/">passkeys</a><a class="chip" href="/tag/patch-management/">patch-management</a><a class="chip" href="/tag/patching/">patching</a><a class="chip" href="/tag/phishing/">phishing</a><a class="chip" href="/tag/php/">php</a><a class="chip" href="/tag/pki/">pki</a><a class="chip" href="/tag/privilege-escalation/">privilege-escalation</a><a class="chip" href="/tag/prompt-injection/">prompt-injection</a><a class="chip" href="/tag/python-security/">python-security</a><a class="chip" href="/tag/randomness/">randomness</a><a class="chip" href="/tag/ransomware/">ransomware</a><a class="chip" href="/tag/remote-code-execution/">remote-code-execution</a><a class="chip" href="/tag/rmm/">rmm</a><a class="chip" href="/tag/sd-wan/">sd-wan</a><a class="chip" href="/tag/secrets/">secrets</a><a class="chip" href="/tag/secrets-management/">secrets-management</a><a class="chip" href="/tag/session-security/">session-security</a><a class="chip" href="/tag/shirudo/">shirudo</a><a class="chip" href="/tag/supply-chain/">supply-chain</a><a class="chip" href="/tag/third-party-risk/">third-party-risk</a><a class="chip" href="/tag/threat-hunting/">threat-hunting</a><a class="chip" href="/tag/threat-intel/">threat-intel</a><a class="chip" href="/tag/tls/">tls</a><a class="chip" href="/tag/todoist/">todoist</a><a class="chip" href="/tag/tools/">tools</a><a class="chip" href="/tag/vulnerability/">vulnerability</a><a class="chip" href="/tag/vulnerability-management/">vulnerability-management</a><a class="chip" href="/tag/vulnerability-research/">vulnerability-research</a><a class="chip" href="/tag/vulnerability-scanning/">vulnerability-scanning</a><a class="chip" href="/tag/web-security/">web-security</a><a class="chip" href="/tag/windows-security/">windows-security</a><a class="chip" href="/tag/wordpress/">wordpress</a><a class="chip" href="/tag/wp-rocket/">wp-rocket</a><a class="chip" href="/tag/xen-orchestra/">xen-orchestra</a><a class="chip" href="/tag/zero-day/">zero-day</a></div>
+          <div class="chips"><a class="chip" href="/tag/agent-security/">agent-security</a><a class="chip" href="/tag/ai/">ai</a><a class="chip" href="/tag/ai-security/">ai-security</a><a class="chip" href="/tag/alpine/">alpine</a><a class="chip" href="/tag/apache/">apache</a><a class="chip" href="/tag/atlassian/">atlassian</a><a class="chip" href="/tag/attack-surface/">attack-surface</a><a class="chip" href="/tag/authentication/">authentication</a><a class="chip" href="/tag/authentication-bypass/">authentication-bypass</a><a class="chip" href="/tag/blue-team/">blue-team</a><a class="chip" href="/tag/case-breakdown/">case-breakdown</a><a class="chip" href="/tag/certificate-transparency/">certificate-transparency</a><a class="chip" href="/tag/cloud-security/">cloud-security</a><a class="chip" href="/tag/cloudflare/">cloudflare</a><a class="chip" href="/tag/code-audit/">code-audit</a><a class="chip" href="/tag/concept/">concept</a><a class="chip" href="/tag/credential-theft/">credential-theft</a><a class="chip" href="/tag/cryptojacking/">cryptojacking</a><a class="chip" href="/tag/cve/">cve</a><a class="chip" href="/tag/data-breach/">data-breach</a><a class="chip" href="/tag/easm/">easm</a><a class="chip" href="/tag/ebpf/">ebpf</a><a class="chip" href="/tag/edge-security/">edge-security</a><a class="chip" href="/tag/email-security/">email-security</a><a class="chip" href="/tag/extortion/">extortion</a><a class="chip" href="/tag/git-security/">git-security</a><a class="chip" href="/tag/gitlab/">gitlab</a><a class="chip" href="/tag/gitleaks/">gitleaks</a><a class="chip" href="/tag/hands-on/">hands-on</a><a class="chip" href="/tag/incident/">incident</a><a class="chip" href="/tag/incident-response/">incident-response</a><a class="chip" href="/tag/japan/">japan</a><a class="chip" href="/tag/java/">java</a><a class="chip" href="/tag/kev/">kev</a><a class="chip" href="/tag/mark-of-the-web/">mark-of-the-web</a><a class="chip" href="/tag/mcp/">mcp</a><a class="chip" href="/tag/n-central/">n-central</a><a class="chip" href="/tag/node-red/">node-red</a><a class="chip" href="/tag/nodejs/">nodejs</a><a class="chip" href="/tag/nuclei/">nuclei</a><a class="chip" href="/tag/openai/">openai</a><a class="chip" href="/tag/openssh/">openssh</a><a class="chip" href="/tag/optimizely/">optimizely</a><a class="chip" href="/tag/ot-security/">ot-security</a><a class="chip" href="/tag/passkeys/">passkeys</a><a class="chip" href="/tag/patch-management/">patch-management</a><a class="chip" href="/tag/patching/">patching</a><a class="chip" href="/tag/phishing/">phishing</a><a class="chip" href="/tag/php/">php</a><a class="chip" href="/tag/pki/">pki</a><a class="chip" href="/tag/privilege-escalation/">privilege-escalation</a><a class="chip" href="/tag/prompt-injection/">prompt-injection</a><a class="chip" href="/tag/python-security/">python-security</a><a class="chip" href="/tag/randomness/">randomness</a><a class="chip" href="/tag/ransomware/">ransomware</a><a class="chip" href="/tag/remote-code-execution/">remote-code-execution</a><a class="chip" href="/tag/rmm/">rmm</a><a class="chip" href="/tag/scanner/">scanner</a><a class="chip" href="/tag/sd-wan/">sd-wan</a><a class="chip" href="/tag/secrets/">secrets</a><a class="chip" href="/tag/secrets-management/">secrets-management</a><a class="chip" href="/tag/session-security/">session-security</a><a class="chip" href="/tag/shirudo/">shirudo</a><a class="chip" href="/tag/supply-chain/">supply-chain</a><a class="chip" href="/tag/third-party-risk/">third-party-risk</a><a class="chip" href="/tag/threat-hunting/">threat-hunting</a><a class="chip" href="/tag/threat-intel/">threat-intel</a><a class="chip" href="/tag/tls/">tls</a><a class="chip" href="/tag/todoist/">todoist</a><a class="chip" href="/tag/tools/">tools</a><a class="chip" href="/tag/vulnerability/">vulnerability</a><a class="chip" href="/tag/vulnerability-management/">vulnerability-management</a><a class="chip" href="/tag/vulnerability-research/">vulnerability-research</a><a class="chip" href="/tag/vulnerability-scanning/">vulnerability-scanning</a><a class="chip" href="/tag/web-security/">web-security</a><a class="chip" href="/tag/windows-security/">windows-security</a><a class="chip" href="/tag/wordpress/">wordpress</a><a class="chip" href="/tag/wp-rocket/">wp-rocket</a><a class="chip" href="/tag/xen-orchestra/">xen-orchestra</a><a class="chip" href="/tag/zero-day/">zero-day</a></div>
         </div></section>
 </main>
 

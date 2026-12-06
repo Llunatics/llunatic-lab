@@ -721,5 +721,13 @@
   "lockfile": {
     "en": "A file that records the exact resolved version of every dependency, so installs are reproducible and the precise versions in use can be checked for known vulnerabilities.",
     "id": "File yang mencatat versi pasti setiap dependency yang terpilih, agar instalasi bisa direproduksi dan versi persis yang dipakai bisa diperiksa terhadap kerentanan yang dikenal."
+  },
+  "social engineering": {
+    "en": "Manipulating people into revealing information or taking an unsafe action, usually by impersonating a trusted person or organisation.",
+    "id": "Memanipulasi orang agar mengungkap informasi atau melakukan tindakan tidak aman, biasanya dengan menyamar sebagai orang atau organisasi tepercaya."
+  },
+  "threat actor": {
+    "en": "The person or group behind a cyberattack, whether a criminal gang, a state-backed team, or an individual intruder.",
+    "id": "Orang atau kelompok di balik serangan siber, baik geng kriminal, tim yang didukung negara, maupun penyusup individu."
   }
 }

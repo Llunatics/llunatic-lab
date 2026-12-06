@@ -4,7 +4,11 @@
 <title>llunatic-lab (en)</title><link>https://lab.llunaticsys.web.id/</link>
 <description>Security notes from the dark side of the internet</description>
 <language>en</language>
-<item><title>safe-anything: The Scanner That Also Checks What Your AI Agent May Do</title>
+<item><title>DoorDash&#x27;s AI-Assisted Breach: Why &#x27;Only Contact Data&#x27; Is Still Dangerous</title>
+            <link>https://lab.llunaticsys.web.id/artikel/doordash-ai-assisted-breach-contact-data/</link>
+            <description>DoorDash says attackers used automated AI tools to probe its systems for over a month and steal names, phone numbers, and delivery addresses. No passwords or payment cards were taken — but a home address paired with a phone number is exactly the raw material convincing scams are built from.</description>
+            <pubDate>Mon, 07 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/artikel/doordash-ai-assisted-breach-contact-data/</guid></item><item><title>safe-anything: The Scanner That Also Checks What Your AI Agent May Do</title>
             <link>https://lab.llunaticsys.web.id/artikel/safe-anything-agent-config-scanner/</link>
             <description>Most scanners read your code and ignore the files that tell your AI agent what it is allowed to run. safe-anything, a new Rust scanner by erKam Yaman, checks both — code, secrets, config, dependencies, and the agent setup itself — in a single pass.</description>
             <pubDate>Sun, 06 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/artikel/when-the-editor-is-the-exploit/</link>
             <description>Node-RED&#x27;s editor lets anyone who can reach it write and run code — by design. When Siemens disclosed CVE-2026-58115 in August 2026, attackers needed no exploit chain, no stolen password, and no malware trick: the editor itself was the exploit, and by October 30 it was being used in the wild.</description>
             <pubDate>Wed, 04 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/when-the-editor-is-the-exploit/</guid></item><item><title>Patched on Paper, Vulnerable in Production: A Hands-On Node2Shell Audit</title>
-            <link>https://lab.llunaticsys.web.id/artikel/node2shell-brotli-patch-audit/</link>
-            <description>Node.js fixed Node2Shell on October 21, but the version string lies, the runtime hides in containers, and npm update does nothing. This audit walks you through proving — not assuming — that every Node.js in your estate is actually patched.</description>
-            <pubDate>Mon, 02 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/node2shell-brotli-patch-audit/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/artikel/when-the-editor-is-the-exploit/</guid></item>
 </channel>
 </rss>

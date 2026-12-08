@@ -729,5 +729,17 @@
   "threat actor": {
     "en": "The person or group behind a cyberattack, whether a criminal gang, a state-backed team, or an individual intruder.",
     "id": "Orang atau kelompok di balik serangan siber, baik geng kriminal, tim yang didukung negara, maupun penyusup individu."
+  },
+  "build agent": {
+    "en": "A worker machine in a CI/CD system that receives jobs from the server, checks out source code, runs builds and tests, and uploads the resulting artifacts — often with access to deployment secrets.",
+    "id": "Mesin worker dalam sistem CI/CD yang menerima job dari server, melakukan checkout source code, menjalankan build dan test, lalu mengunggah artifact hasilnya — sering dengan akses ke secret deployment."
+  },
+  "build artifact": {
+    "en": "A file produced by a build, such as a binary, package, or container image, that later stages test, deploy, or consume; its integrity is a claim about how it was built.",
+    "id": "File yang dihasilkan build, seperti binary, package, atau container image, yang kemudian diuji, di-deploy, atau dikonsumsi tahap berikutnya; integritasnya adalah klaim tentang bagaimana ia dibangun."
+  },
+  "authorization token": {
+    "en": "A secret value a client presents to prove it is the identity it claims to be; unlike an identifier, which only names the identity, the token is the proof.",
+    "id": "Nilai rahasia yang disodorkan klien untuk membuktikan ia adalah identitas yang diklaimnya; berbeda dari identifier yang hanya menamai identitas, token adalah buktinya."
   }
 }

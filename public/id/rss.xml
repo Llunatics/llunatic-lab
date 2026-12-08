@@ -4,7 +4,11 @@
 <title>llunatic-lab (id)</title><link>https://lab.llunaticsys.web.id/id/</link>
 <description>Catatan keamanan dari sisi gelap internet</description>
 <language>id</language>
-<item><title>Pelanggaran DoorDash Dibantu AI: Kenapa &#x27;Hanya Data Kontak&#x27; Tetap Berbahaya</title>
+<item><title>Pembajakan Agent TeamCity: Saat Build Worker Ternyata Penipu</title>
+            <link>https://lab.llunaticsys.web.id/id/artikel/teamcity-agent-hijack-cve-2026-136858/</link>
+            <description>CVE-2026-136858 memungkinkan penyerang tanpa autentikasi menyamar sebagai build agent TeamCity yang tepercaya, mencegat job dan secret-nya, lalu mengembalikan artifact yang sudah diubah. Percobaan eksploitasi terlihat sehari setelah disclosure.</description>
+            <pubDate>Wed, 09 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/teamcity-agent-hijack-cve-2026-136858/</guid></item><item><title>Pelanggaran DoorDash Dibantu AI: Kenapa &#x27;Hanya Data Kontak&#x27; Tetap Berbahaya</title>
             <link>https://lab.llunaticsys.web.id/id/artikel/doordash-ai-assisted-breach-contact-data/</link>
             <description>DoorDash mengatakan penyerang memakai automated AI tools untuk memindai sistemnya selama lebih dari sebulan dan mencuri nama, nomor telepon, serta alamat pengiriman. Tidak ada password atau kartu pembayaran yang diambil — tetapi alamat rumah yang dipasangkan dengan nomor telepon adalah bahan mentah yang persis dibutuhkan penipuan meyakinkan.</description>
             <pubDate>Mon, 07 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/id/artikel/cloudflare-security-audit-skill/</link>
             <description>Cloudflare membuka kode skill yang menjadi benih sistem penemuan kerentanan di seluruh armadanya: alur audit enam fase di mana agen baru mencoba membantah setiap temuan sebelum temuan itu dihitung. Begini cara kerjanya, biayanya, dan aturan sandbox yang tidak boleh dilewati.</description>
             <pubDate>Fri, 06 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/cloudflare-security-audit-skill/</guid></item><item><title>Ketika Editor Itu Sendiri Adalah Exploit: Kenapa Panel Admin Tanpa Autentikasi Sudah Berarti Remote Code Execution</title>
-            <link>https://lab.llunaticsys.web.id/id/artikel/when-the-editor-is-the-exploit/</link>
-            <description>Editor Node-RED memungkinkan siapa pun yang bisa menjangkaunya untuk menulis dan menjalankan kode — memang begitu desainnya. Saat Siemens mengungkapkan CVE-2026-58115 pada Agustus 2026, penyerang tidak butuh rangkaian exploit, password curian, atau trik malware: editor itu sendiri adalah exploit-nya, dan pada 30 Oktober ia sudah dipakai di lapangan.</description>
-            <pubDate>Wed, 04 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/when-the-editor-is-the-exploit/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/cloudflare-security-audit-skill/</guid></item>
 </channel>
 </rss>

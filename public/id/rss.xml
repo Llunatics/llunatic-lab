@@ -4,7 +4,11 @@
 <title>llunatic-lab (id)</title><link>https://lab.llunaticsys.web.id/id/</link>
 <description>Catatan keamanan dari sisi gelap internet</description>
 <language>id</language>
-<item><title>Pembajakan Agent TeamCity: Saat Build Worker Ternyata Penipu</title>
+<item><title>Dua Celah IIS dalam Tiga Hari: Audit, Patch, dan Berburu Sebelum Machine Key Kabur</title>
+            <link>https://lab.llunaticsys.web.id/id/artikel/iis-double-patch-audit-cve-2026-105519/</link>
+            <description>Microsoft merilis perbaikan darurat IIS pada 10 Desember, dua hari setelah NemesIIS. Kedua celah dieksploitasi aktif dan bisa membocorkan machine key ASP.NET — ini urutan audit yang benar-benar menutup lubangnya.</description>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/iis-double-patch-audit-cve-2026-105519/</guid></item><item><title>Pembajakan Agent TeamCity: Saat Build Worker Ternyata Penipu</title>
             <link>https://lab.llunaticsys.web.id/id/artikel/teamcity-agent-hijack-cve-2026-136858/</link>
             <description>CVE-2026-136858 memungkinkan penyerang tanpa autentikasi menyamar sebagai build agent TeamCity yang tepercaya, mencegat job dan secret-nya, lalu mengembalikan artifact yang sudah diubah. Percobaan eksploitasi terlihat sehari setelah disclosure.</description>
             <pubDate>Wed, 09 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/id/artikel/smbc-consumer-finance-breach/</link>
             <description>Kamu tidak pernah membuka rekening di SMBC Consumer Finance — tapi kalau kamu pernah mengambil pinjaman kartu dari salah satu dari 189 bank Jepang, nama, penghasilan, dan nomor SIM kamu mungkin tersimpan di sistem penjaminnya. Pada 2 November, seorang penyusup membawa pergi data hingga 320.118 orang.</description>
             <pubDate>Sun, 08 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/smbc-consumer-finance-breach/</guid></item><item><title>Ubah Agen Coding-mu Menjadi Auditor Keamanan: Mengenal Security-Audit Skill Open-Source dari Cloudflare</title>
-            <link>https://lab.llunaticsys.web.id/id/artikel/cloudflare-security-audit-skill/</link>
-            <description>Cloudflare membuka kode skill yang menjadi benih sistem penemuan kerentanan di seluruh armadanya: alur audit enam fase di mana agen baru mencoba membantah setiap temuan sebelum temuan itu dihitung. Begini cara kerjanya, biayanya, dan aturan sandbox yang tidak boleh dilewati.</description>
-            <pubDate>Fri, 06 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/cloudflare-security-audit-skill/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/smbc-consumer-finance-breach/</guid></item>
 </channel>
 </rss>

@@ -741,5 +741,33 @@
   "authorization token": {
     "en": "A secret value a client presents to prove it is the identity it claims to be; unlike an identifier, which only names the identity, the token is the proof.",
     "id": "Nilai rahasia yang disodorkan klien untuk membuktikan ia adalah identitas yang diklaimnya; berbeda dari identifier yang hanya menamai identitas, token adalah buktinya."
+  },
+  "IIS": {
+    "en": "Internet Information Services, Microsoft's web server built into Windows; it commonly hosts ASP.NET applications and supporting roles like Exchange, SharePoint, and RD Web Access.",
+    "id": "Internet Information Services, web server Microsoft yang terpasang di Windows; umumnya meng-host aplikasi ASP.NET dan peran pendukung seperti Exchange, SharePoint, dan RD Web Access."
+  },
+  "ASP.NET": {
+    "en": "Microsoft's web application framework. Classic ASP.NET runs on .NET Framework under IIS; ASP.NET Core on .NET 5+ is a separate, newer stack.",
+    "id": "Framework aplikasi web Microsoft. ASP.NET klasik berjalan di .NET Framework di bawah IIS; ASP.NET Core di .NET 5+ adalah stack terpisah yang lebih baru."
+  },
+  "Forms authentication": {
+    "en": "An ASP.NET authentication mode where the application itself checks credentials and issues a cookie; IIS admits requests as anonymous and access rules in web.config decide who may proceed.",
+    "id": "Mode autentikasi ASP.NET di mana aplikasi sendiri memeriksa kredensial dan menerbitkan cookie; IIS menerima request sebagai anonymous dan aturan akses di web.config menentukan siapa yang boleh lanjut."
+  },
+  "machine key": {
+    "en": "ASP.NET cryptographic keys used to protect authentication cookies and view state. A stolen machine key lets an attacker forge tokens and regain access even after the server is patched.",
+    "id": "Kunci kriptografi ASP.NET untuk melindungi cookie autentikasi dan view state. Machine key yang dicuri memungkinkan penyerang memalsukan token dan masuk lagi bahkan setelah server di-patch."
+  },
+  "out-of-band update": {
+    "en": "An emergency security update released outside the normal monthly patch cycle, usually because a flaw is already being exploited.",
+    "id": "Update keamanan darurat yang dirilis di luar siklus patch bulanan normal, biasanya karena celahnya sudah dieksploitasi."
+  },
+  "path equivalence": {
+    "en": "Different-looking URL paths that a server resolves to the same resource. If access rules check one form while the server serves another, protected endpoints can be reached without authentication.",
+    "id": "Path URL yang tampak berbeda tapi di-resolve server ke resource yang sama. Jika aturan akses memeriksa satu bentuk sementara server menyajikan bentuk lain, endpoint terlindungi bisa dicapai tanpa autentikasi."
+  },
+  "w3wp.exe": {
+    "en": "The IIS worker process that runs web applications under an application pool identity. It should almost never spawn shells or recon tools; when it does, treat it as a compromise indicator.",
+    "id": "Worker process IIS yang menjalankan aplikasi web dengan identitas application pool. Ia hampir tidak pernah boleh men-spawn shell atau tool recon; kalau melakukannya, anggap sebagai indikator kompromi."
   }
 }

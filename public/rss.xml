@@ -4,7 +4,11 @@
 <title>llunatic-lab (en)</title><link>https://lab.llunaticsys.web.id/</link>
 <description>Security notes from the dark side of the internet</description>
 <language>en</language>
-<item><title>Two IIS Flaws in Three Days: Audit, Patch, and Hunt Before the Machine Keys Walk</title>
+<item><title>Your Dev Server Is Not Local: Vite CVE-2026-140097 and the Havoc Loader</title>
+            <link>https://lab.llunaticsys.web.id/artikel/vite-dev-server-cve-2026-140097-havoc/</link>
+            <description>Attackers are exploiting a critical Vite dev-server flaw to steal AI and cloud credentials and drop a Havoc implant whose shellcode hides in fake battery-chemistry data. The bug is an escaping mistake — the real lesson is that a dev server bound to the network is a production server with none of the hardening.</description>
+            <pubDate>Sun, 13 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/artikel/vite-dev-server-cve-2026-140097-havoc/</guid></item><item><title>Two IIS Flaws in Three Days: Audit, Patch, and Hunt Before the Machine Keys Walk</title>
             <link>https://lab.llunaticsys.web.id/artikel/iis-double-patch-audit-cve-2026-105519/</link>
             <description>Microsoft shipped an emergency IIS fix on 10 December, two days after NemesIIS. Both flaws are exploited, both can expose ASP.NET machine keys — here is the audit order that actually closes the hole.</description>
             <pubDate>Fri, 11 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/artikel/sshole-openssh-alpine-auth-bypass/</link>
             <description>On November 5, OpenSSH shipped an emergency fix for CVE-2026-123158 — a logic bug that lets anyone log into a passwordless account on Alpine Linux with a password nobody set. The first exploitation attempts arrived within nine hours.</description>
             <pubDate>Mon, 09 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/sshole-openssh-alpine-auth-bypass/</guid></item><item><title>One Guarantor, 189 Banks: The SMBC Consumer Finance Breach</title>
-            <link>https://lab.llunaticsys.web.id/artikel/smbc-consumer-finance-breach/</link>
-            <description>You never opened an account with SMBC Consumer Finance — but if you took a card loan from one of 189 Japanese banks, your name, income, and driver&#x27;s license number may have sat in its guarantee system. On November 2, an intruder walked out with records on up to 320,118 people.</description>
-            <pubDate>Sun, 08 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/smbc-consumer-finance-breach/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/artikel/sshole-openssh-alpine-auth-bypass/</guid></item>
 </channel>
 </rss>

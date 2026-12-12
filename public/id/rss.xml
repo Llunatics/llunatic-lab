@@ -4,7 +4,11 @@
 <title>llunatic-lab (id)</title><link>https://lab.llunaticsys.web.id/id/</link>
 <description>Catatan keamanan dari sisi gelap internet</description>
 <language>id</language>
-<item><title>Dua Celah IIS dalam Tiga Hari: Audit, Patch, dan Berburu Sebelum Machine Key Kabur</title>
+<item><title>Dev Server Kamu Bukan Lokal: Vite CVE-2026-140097 dan Loader Havoc</title>
+            <link>https://lab.llunaticsys.web.id/id/artikel/vite-dev-server-cve-2026-140097-havoc/</link>
+            <description>Penyerang mengeksploitasi celah kritis dev server Vite untuk mencuri kredensial AI dan cloud serta menjatuhkan implant Havoc yang shellcode-nya bersembunyi di data kimia baterai palsu. Bug-nya adalah kesalahan escaping — pelajaran sebenarnya adalah dev server yang terikat ke jaringan adalah server production tanpa hardening apa pun.</description>
+            <pubDate>Sun, 13 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/vite-dev-server-cve-2026-140097-havoc/</guid></item><item><title>Dua Celah IIS dalam Tiga Hari: Audit, Patch, dan Berburu Sebelum Machine Key Kabur</title>
             <link>https://lab.llunaticsys.web.id/id/artikel/iis-double-patch-audit-cve-2026-105519/</link>
             <description>Microsoft merilis perbaikan darurat IIS pada 10 Desember, dua hari setelah NemesIIS. Kedua celah dieksploitasi aktif dan bisa membocorkan machine key ASP.NET — ini urutan audit yang benar-benar menutup lubangnya.</description>
             <pubDate>Fri, 11 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/id/artikel/sshole-openssh-alpine-auth-bypass/</link>
             <description>Pada 5 November, OpenSSH merilis perbaikan darurat untuk CVE-2026-123158 — bug logika yang memungkinkan siapa pun login ke akun tanpa password di Alpine Linux dengan password yang tidak pernah diatur. Upaya eksploitasi pertama muncul kurang dari sembilan jam kemudian.</description>
             <pubDate>Mon, 09 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/sshole-openssh-alpine-auth-bypass/</guid></item><item><title>Satu Penjamin, 189 Bank: Pembobolan SMBC Consumer Finance</title>
-            <link>https://lab.llunaticsys.web.id/id/artikel/smbc-consumer-finance-breach/</link>
-            <description>Kamu tidak pernah membuka rekening di SMBC Consumer Finance — tapi kalau kamu pernah mengambil pinjaman kartu dari salah satu dari 189 bank Jepang, nama, penghasilan, dan nomor SIM kamu mungkin tersimpan di sistem penjaminnya. Pada 2 November, seorang penyusup membawa pergi data hingga 320.118 orang.</description>
-            <pubDate>Sun, 08 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/smbc-consumer-finance-breach/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/sshole-openssh-alpine-auth-bypass/</guid></item>
 </channel>
 </rss>

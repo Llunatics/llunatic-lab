@@ -769,5 +769,49 @@
   "w3wp.exe": {
     "en": "The IIS worker process that runs web applications under an application pool identity. It should almost never spawn shells or recon tools; when it does, treat it as a compromise indicator.",
     "id": "Worker process IIS yang menjalankan aplikasi web dengan identitas application pool. Ia hampir tidak pernah boleh men-spawn shell atau tool recon; kalau melakukannya, anggap sebagai indikator kompromi."
+  },
+  "dev server": {
+    "en": "The local server a build tool runs while you develop, serving unbundled modules with hot reload. It usually has no authentication and runs with your full user privileges, which makes network exposure dangerous.",
+    "id": "Server lokal yang dijalankan build tool saat kamu mengembangkan, menyajikan module tanpa bundle dengan hot reload. Biasanya tanpa autentikasi dan berjalan dengan privilege pengguna penuhmu, sehingga eksposur ke jaringan berbahaya."
+  },
+  "virtual module": {
+    "en": "A synthetic module a bundler generates on the fly instead of reading from a file, used to stub or transform imports. Because the tool generates it, its contents are treated as trusted code.",
+    "id": "Module sintetis yang dibuat bundler secara langsung alih-alih dibaca dari file, dipakai untuk men-stub atau mentransformasi import. Karena tool yang membuatnya, isinya diperlakukan sebagai kode tepercaya."
+  },
+  "allow list": {
+    "en": "A list of explicitly permitted items; everything not on the list is denied. Vite's server.fs allow list restricts which files the dev server may serve.",
+    "id": "Daftar item yang secara eksplisit diizinkan; semua yang tidak ada di daftar ditolak. Allow list server.fs Vite membatasi file mana yang boleh disajikan dev server."
+  },
+  "command and control": {
+    "en": "The channel malware uses to receive instructions from its operator and send back stolen data, often disguised as legitimate traffic. Shortened to C2.",
+    "id": "Kanal yang dipakai malware untuk menerima instruksi dari operatornya dan mengirim balik data curian, sering disamarkan sebagai traffic sah. Disingkat C2."
+  },
+  "Havoc": {
+    "en": "An open-source post-exploitation command-and-control framework; its implant is called Havoc Demon. Red teams use it legitimately, and attackers reuse it the same way.",
+    "id": "Framework command-and-control post-exploitation open-source; implant-nya disebut Havoc Demon. Red team memakainya secara sah, dan penyerang memakainya ulang dengan cara yang sama."
+  },
+  "shellcode": {
+    "en": "Small, position-independent machine code an exploit or loader executes directly in memory, usually to download or launch the next stage of an attack.",
+    "id": "Kode mesin kecil yang tidak bergantung posisi dan dieksekusi exploit atau loader langsung di memori, biasanya untuk mengunduh atau meluncurkan tahap serangan berikutnya."
+  },
+  "steganography": {
+    "en": "Hiding data inside other, innocent-looking data — for example shellcode embedded in a fake dataset — so the carrier file looks harmless to casual inspection.",
+    "id": "Menyembunyikan data di dalam data lain yang terlihat polos — misalnya shellcode tertanam di dataset palsu — sehingga file pembawanya terlihat tidak berbahaya saat diperiksa sekilas."
+  },
+  "environment variable": {
+    "en": "A named value passed to a process by its environment, commonly used to hold API keys and other secrets — which makes them a prime target for credential theft.",
+    "id": "Nilai bernama yang diteruskan ke proses oleh lingkungannya, umum dipakai menyimpan API key dan secret lain — sehingga menjadi target utama pencurian kredensial."
+  },
+  "escaping": {
+    "en": "Encoding special characters so they are treated as data rather than syntax. Missing escaping is how attacker-controlled text breaks out of a string and becomes code.",
+    "id": "Meng-encode karakter khusus agar diperlakukan sebagai data, bukan sintaks. Escaping yang hilang adalah cara teks kendali penyerang keluar dari string dan menjadi kode."
+  },
+  "code injection": {
+    "en": "An attack where untrusted input is executed as code by the application, because data and code were not kept separate.",
+    "id": "Serangan di mana input tak tepercaya dieksekusi sebagai kode oleh aplikasi, karena data dan kode tidak dipisahkan."
+  },
+  "loopback": {
+    "en": "The local-only network interface (127.0.0.1 / ::1). A server bound to loopback can only be reached from the same machine.",
+    "id": "Antarmuka jaringan lokal saja (127.0.0.1 / ::1). Server yang terikat ke loopback hanya bisa dijangkau dari mesin yang sama."
   }
 }

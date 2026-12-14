@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrus Scanner: The Network Sweep That Finds the AI Services Nobody Approved — llunatic-lab</title>
+<meta name="description" content="Someone on your network is probably running an Ollama instance, an MCP server, or an LLM gateway with no authentication — and nobody filed a ticket for it. Agrus Scanner, whose detection catalog grew to 136 probes on 13 December 2026, sweeps a subnet and names every AI service it finds.">
+<meta property="og:title" content="Agrus Scanner: The Network Sweep That Finds the AI Services Nobody Approved">
+<meta property="og:description" content="Someone on your network is probably running an Ollama instance, an MCP server, or an LLM gateway with no authentication — and nobody filed a ticket for it. Agrus Scanner, whose detection catalog grew to 136 probes on 13 December 2026, sweeps a subnet and names every AI service it finds.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/agrus-scanner-shadow-ai-discovery.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/agrus-scanner-shadow-ai-discovery/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/agrus-scanner-shadow-ai-discovery/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/arsip/">Archive</a>
+      <a href="/tentang/">About</a>
+      <a class="lang-toggle" href="/id/artikel/agrus-scanner-shadow-ai-discovery/">ID</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>article</div>
+              <h1>Agrus Scanner: The Network Sweep That Finds the AI Services Nobody Approved</h1>
+              <div class="meta"><span>14 December 2026</span><span>·</span>
+              <span>7 min read</span><a class="tag" href="/tag/tools/">tools</a> <a class="tag" href="/tag/shadow-ai/">shadow-ai</a> <a class="tag" href="/tag/network-scanning/">network-scanning</a> <a class="tag" href="/tag/mcp/">mcp</a></div>
+              <img class="cover" src="/assets/covers/agrus-scanner-shadow-ai-discovery.jpg" alt="Agrus Scanner: The Network Sweep That Finds the AI Services Nobody Approved">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Ask a security team what AI is running inside the company and you will get a list: the approved chatbot, the sanctioned coding assistant, maybe an internal gateway. Then walk the office subnet and you will find the rest — an <span class="gterm" data-term="Ollama" data-def="A popular tool for running large language models locally; it serves models over a local HTTP API, by default on port 11434, with no authentication.">Ollama</span> instance on a developer&#x27;s workstation, a <span class="gterm" data-term="vector database" data-def="A database that stores embeddings — numeric representations of text or images — and searches them by similarity; the storage layer behind most RAG systems.">vector database</span> full of support tickets, an <span class="gterm" data-term="MCP" data-def="Model Context Protocol — Anthropic&#x27;s open standard (November 2024) letting AI assistants call external tools such as filesystems, APIs, databases, and developer utilities. MCP servers execute real system actions on the model&#x27;s behalf.">MCP</span> server bridging an agent to a file share, an <span class="gterm" data-term="LLM" data-def="Large Language Model: a machine-learning model trained on massive text corpora that can generate, summarize, and reason about text and code — the engine behind AI coding assistants and AI security scanners.">LLM</span> gateway holding production API keys. None of it was approved. None of it is monitored. That gap has a name now: <span class="gterm" data-term="shadow AI" data-def="AI tools, models, accounts, or services used at work without IT or security approval, licensing, or monitoring — from a personal chatbot account to a self-hosted model server on the office LAN.">shadow AI</span>.</p>
+<p>The numbers say this is not a fringe habit. In PagerDuty&#x27;s June 2026 survey of 1,250 office professionals at organizations with at least $500 million in revenue, 66% said they had used AI tools or services at work even though they believed company policy did not allow it. Most of that use lives in a browser, where a network scanner cannot see it. But a growing share has moved onto the LAN itself, because self-hosting got easy: one container command and a model server is listening on the office network, often with no authentication at all.</p>
+<p>That is the slice <strong>Agrus Scanner</strong> was built to find. It is a Windows network scanner by NYBaywatch, released under the MIT license, whose detection catalog reached 136 probe definitions with the signature update of 13 December 2026 — the newest addition being Bifrost, a self-hosted LLM gateway that ships with no built-in authentication by default and was being identified by its web UI title on port 8080. That single entry captures the whole problem: a gateway designed to hold provider keys, reachable by anyone who can route to it, protected by nothing.</p>
+<h2 id="from-open-ports-to-named-services"><span class="hnum">01</span>From open ports to named services</h2>
+<p>A conventional <span class="gterm" data-term="port scanning" data-def="Probing a host&#x27;s TCP or UDP ports to find which ones accept connections, revealing what services it exposes to the network.">port scanning</span> tool tells you that something listens on port 11434. Agrus goes one step further and asks the service what it is. A scan starts with a <span class="gterm" data-term="ping sweep" data-def="Sending ICMP echo requests across a range of IP addresses to discover which hosts are alive, usually the first step of network reconnaissance.">ping sweep</span> — ICMP discovery at up to 256 concurrent hosts — then TCP connect scans using preset profiles: Quick (6 ports), Common (22), Extended (58), AI Scan (49 AI-specific ports with service probing), or Deep AI Scan (all 65,535 ports, slow but complete). For each open service, the prober sends AI-specific API requests and pulls back model names, versions, GPU details, and container information, so a result reads like <code>[LLM] Ollama :11434 (llama3, mistral)</code> instead of a bare port number.</p>
+<p>The catalog covers more than 100 services across a dozen categories: LLM runtimes (Ollama, vLLM, llama.cpp, LM Studio, LiteLLM, Bifrost), image and voice generation (ComfyUI, Stable Diffusion, whisper.cpp), ML platforms (MLflow, Ray Serve, Triton), AI front ends (Open WebUI, LibreChat, Dify, n8n), agent platforms (Langflow, OpenHands, AutoGen Studio), <span class="gterm" data-term="RAG" data-def="Retrieval-augmented generation: an LLM application pattern that retrieves relevant documents from a store (often a vector database) and feeds them into the prompt so answers cite real data.">RAG</span> stacks (RAGFlow, Onyx, Khoj), vector databases (Qdrant, ChromaDB, Weaviate, Milvus), GPU exporters, and AI containers enumerated through an exposed <span class="gterm" data-term="Docker API" data-def="The HTTP API of the Docker daemon. If exposed on the network without authentication, anyone can start containers with host mounts — effectively root on that machine.">Docker API</span> with more than 70 image-pattern matches. The MCP detection is the most modern piece: it recognizes MCP servers over Streamable HTTP and legacy HTTP+SSE, and reports the server&#x27;s name, version, and its tools, resources, and prompts — the exact inventory you need before deciding whether an agent should be allowed anywhere near it.</p>
+<p>Two safety choices matter here. The probes are bounded and read-only: POST requests are limited to MCP <code>initialize</code>, <code>server/discover</code>, and <code>ping</code>, sessions opened during detection are closed immediately, and no MCP tool is ever invoked. And the scanner is honest about being observable — ICMP sweeps and connect scans are exactly the traffic a defender&#x27;s monitoring should notice, which makes Agrus a tool for networks you own or are explicitly authorized to assess, not a stealth instrument.</p>
+<h2 id="signatures-that-cannot-become-code"><span class="hnum">02</span>Signatures that cannot become code</h2>
+<p>The design decision worth stealing is how detection updates work. Since version 1.0, what Agrus can detect is separate from the app itself, the way an antivirus separates its engine from its definitions. Every probe lives in one catalog; a baseline copy ships inside each release so the app works fully offline, and new signatures arrive through a signed feed, typically weekly. Packages are ECDSA P-256 signed in CI, verified against a public key embedded in the app, and rejected if they fail verification, are older than the active set, or fail structural checks.</p>
+<p>The constraint that makes this trustworthy: a signature package can only add or refine detection. It cannot add code, cannot expand which ports are scanned beyond the AI preset, and cannot make the scanner send anything beyond its fixed set of read-only discovery requests. A compromised feed therefore degrades to &quot;the scanner labels things wrong,&quot; not &quot;the scanner runs attacker code on a security admin&#x27;s machine.&quot; For a tool whose whole job is touching untrusted services, that is the right failure mode. The installer itself is Authenticode-signed, and the two optional outbound requests — an app update check and the signature feed check — can both be switched off; scan traffic goes only to the IP range you enter.</p>
+<p>Agrus also exposes itself as an MCP server, so an agent such as Claude Code can call <code>scan_network</code>, <code>probe_host</code>, <code>export_results</code>, and <code>list_presets</code> directly. The desktop mode binds to <code>localhost:8999</code> only and validates Host headers against <span class="gterm" data-term="DNS rebinding" data-def="An attack where a malicious domain first resolves to a public IP, then to a local address like 127.0.0.1, tricking a browser into sending requests to services on the victim&#x27;s own machine.">DNS rebinding</span>; the headless cross-platform build refuses a non-loopback listener unless a bearer token is configured. That detail is the tool practicing what it preaches — the irony of a shadow-AI finder becoming an unauthenticated network service itself would be hard to live down.</p>
+<h2 id="running-a-sweep-that-means-something"><span class="hnum">03</span>Running a sweep that means something</h2>
+<p>The GUI flow is deliberately plain: enter a <span class="gterm" data-term="CIDR" data-def="Classless Inter-Domain Routing notation for an IP range, such as 192.168.1.0/24 for the 256 addresses from 192.168.1.0 to 192.168.1.255.">CIDR</span> range, pick the AI Scan preset, start, export to CSV or TXT. The useful work happens after the export:</p>
+<ol>
+<li><strong>Classify every finding by owner.</strong> A service with no owner is the finding. Everything else is a conversation.</li>
+<li><strong>Check the bind address and auth first.</strong> A model server on <span class="gterm" data-term="loopback" data-def="The local-only network interface (127.0.0.1 / ::1). A server bound to loopback can only be reached from the same machine.">loopback</span> is a personal tool; the same server on <code>0.0.0.0</code> with no authentication is an internal API anyone on the segment can call — and, for gateways like Bifrost or LiteLLM, potentially spend your provider budget or read your keys&#x27; traffic.</li>
+<li><strong>Close the dangerous doors.</strong> An exposed Docker API is effectively root on that host. An MCP server with file or shell tools is remote code execution with extra steps. These two outrank everything else on the list.</li>
+<li><strong>Segment what survives.</strong> Approved AI services belong behind authentication and <span class="gterm" data-term="network segmentation" data-def="Splitting a network into zones with firewall rules between them, so a compromise or an exposed service in one zone cannot freely reach everything else.">network segmentation</span>, reachable by the teams that need them — not by every printer and guest laptop on the flat LAN.</li>
+<li><strong>Re-scan on a schedule.</strong> Shadow AI is not a one-time cleanup; it regrows at the speed of <code>docker run</code>. A weekly sweep with a diff against last week&#x27;s export turns discovery into inventory.</li>
+</ol>
+<h2 id="honest-limits"><span class="hnum">04</span>Honest limits</h2>
+<p>Agrus sees only what the network can reach. It will not find the personal chatbot account in a browser tab, the AI feature quietly enabled inside a SaaS tool, or a model server bound to loopback and tunneled out — which, to be fair, is most of shadow AI by volume. The GUI is Windows 10/11 only (the headless MCP build is cross-platform), authentication-protected services may reveal little beyond an open port, and the Deep AI preset across a large subnet is slow and noisy enough that you should warn whoever watches the IDS. It is also a small, young project; treat its catalog as a strong starting inventory, not ground truth.</p>
+<p>None of that undercuts the point. You cannot govern AI services you cannot name, and right now most organizations cannot name theirs. A scanner that turns &quot;something is listening on 8080&quot; into &quot;an unauthenticated LLM gateway, owned by nobody, holding keys&quot; is the difference between a policy document and an inventory. Run the sweep on your own network before someone less friendly runs theirs.</p>
+<h2 id="sources"><span class="hnum">05</span>Sources</h2>
+<ul>
+<li>NYBaywatch — AgrusScanner repository and README (signature update 13 December 2026) — https://github.com/NYBaywatch/AgrusScanner</li>
+<li>PagerDuty / Wakefield Research — Shadow AI survey, June 2026 — https://cdn.pagerduty.com/wp-content/uploads/2026/06/FINAL-PagerDuty-Shadow-AI-Report-June-11-2026-1.pdf</li>
+<li>TrustedTech / Censuswide — Shadow AI in the Workplace, March 2026 — https://storage.pardot.com/1073191/177852515937c8gWj3/Shadow_AI_in_the_Workplace.pdf</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/vite-dev-server-cve-2026-140097-havoc/"><span class="dir">← previous</span><span class="t">Your Dev Server Is Not Local: Vite CVE-2026-140097 and the Havoc Loader</span></a><span></span></div></div>
+                <aside class="toc"><h4>Contents</h4><ol><li style="margin-left:0px"><a href="#from-open-ports-to-named-services">From open ports to named services</a></li><li style="margin-left:0px"><a href="#signatures-that-cannot-become-code">Signatures that cannot become code</a></li><li style="margin-left:0px"><a href="#running-a-sweep-that-means-something">Running a sweep that means something</a></li><li style="margin-left:0px"><a href="#honest-limits">Honest limits</a></li><li style="margin-left:0px"><a href="#sources">Sources</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>security notes from the dark side of the internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="search articles…" aria-label="search">
+    <div class="search-hint">type at least 2 characters · esc to close · ctrl+k anywhere</div>
+    <div class="search-results" data-empty="nothing found — try another keyword."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

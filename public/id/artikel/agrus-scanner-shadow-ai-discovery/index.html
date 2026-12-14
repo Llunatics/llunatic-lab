@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrus Scanner: Sapuan Jaringan yang Menemukan Layanan AI Tanpa Persetujuan — llunatic-lab</title>
+<meta name="description" content="Seseorang di jaringanmu hampir pasti menjalankan instance Ollama, server MCP, atau LLM gateway tanpa authentication — dan tidak ada yang membuat tiket untuk itu. Agrus Scanner, yang katalog deteksinya tumbuh jadi 136 probe pada 13 Desember 2026, menyapu subnet dan menyebutkan nama setiap layanan AI yang ia temukan.">
+<meta property="og:title" content="Agrus Scanner: Sapuan Jaringan yang Menemukan Layanan AI Tanpa Persetujuan">
+<meta property="og:description" content="Seseorang di jaringanmu hampir pasti menjalankan instance Ollama, server MCP, atau LLM gateway tanpa authentication — dan tidak ada yang membuat tiket untuk itu. Agrus Scanner, yang katalog deteksinya tumbuh jadi 136 probe pada 13 Desember 2026, menyapu subnet dan menyebutkan nama setiap layanan AI yang ia temukan.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/agrus-scanner-shadow-ai-discovery.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/agrus-scanner-shadow-ai-discovery/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/agrus-scanner-shadow-ai-discovery/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/id/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/id/arsip/">Arsip</a>
+      <a href="/id/tentang/">Tentang</a>
+      <a class="lang-toggle" href="/artikel/agrus-scanner-shadow-ai-discovery/">EN</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>artikel</div>
+              <h1>Agrus Scanner: Sapuan Jaringan yang Menemukan Layanan AI Tanpa Persetujuan</h1>
+              <div class="meta"><span>14 Desember 2026</span><span>·</span>
+              <span>6 mnt baca</span><a class="tag" href="/id/tag/tools/">tools</a> <a class="tag" href="/id/tag/shadow-ai/">shadow-ai</a> <a class="tag" href="/id/tag/network-scanning/">network-scanning</a> <a class="tag" href="/id/tag/mcp/">mcp</a></div>
+              <img class="cover" src="/assets/covers/agrus-scanner-shadow-ai-discovery.jpg" alt="Agrus Scanner: Sapuan Jaringan yang Menemukan Layanan AI Tanpa Persetujuan">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Tanya tim security AI apa saja yang berjalan di perusahaan dan kamu akan dapat daftar resmi: chatbot yang disetujui, coding assistant yang disahkan, mungkin gateway internal. Lalu jalan-jalanlah di subnet kantor dan kamu akan menemukan sisanya — instance <span class="gterm" data-term="Ollama" data-def="Tool populer untuk menjalankan large language model secara lokal; ia menyajikan model lewat API HTTP lokal, secara default di port 11434, tanpa authentication.">Ollama</span> di workstation developer, <span class="gterm" data-term="vector database" data-def="Database yang menyimpan embedding — representasi numerik teks atau gambar — dan mencarinya berdasarkan kemiripan; lapisan penyimpanan di balik kebanyakan sistem RAG.">vector database</span> berisi tiket support, server <span class="gterm" data-term="MCP" data-def="Model Context Protocol — standar terbuka dari Anthropic (November 2024) yang memungkinkan asisten AI memanggil tool eksternal seperti filesystem, API, database, dan utilitas developer. MCP server mengeksekusi aksi sistem yang nyata atas nama model.">MCP</span> yang menjembatani agent ke file share, <span class="gterm" data-term="LLM" data-def="Large Language Model: model machine learning yang dilatih pada korpus teks raksasa dan mampu menghasilkan, meringkas, serta menalar teks dan kode — mesin di balik AI coding assistant dan AI security scanner.">LLM</span> gateway yang memegang API key production. Tidak ada yang disetujui. Tidak ada yang dimonitor. Celah itu sekarang punya nama: <span class="gterm" data-term="shadow AI" data-def="Tool, model, akun, atau layanan AI yang dipakai di tempat kerja tanpa persetujuan, lisensi, atau monitoring IT/security — dari akun chatbot pribadi sampai model server self-hosted di LAN kantor.">shadow AI</span>.</p>
+<p>Angkanya menunjukkan ini bukan kebiasaan pinggiran. Dalam survei PagerDuty pada Juni 2026 terhadap 1.250 profesional kantor di organisasi berpendapatan minimal 500 juta dolar AS, 66% mengaku pernah memakai tool atau layanan AI di tempat kerja meski mereka percaya kebijakan perusahaan tidak mengizinkannya. Sebagian besar pemakaian itu hidup di browser, tempat network scanner tidak bisa melihatnya. Tapi porsi yang terus tumbuh sudah pindah ke LAN itu sendiri, karena self-hosting jadi gampang: satu perintah container dan model server sudah mendengarkan di jaringan kantor, sering tanpa authentication sama sekali.</p>
+<p>Potongan itulah yang ingin ditemukan <strong>Agrus Scanner</strong>. Ini network scanner Windows buatan NYBaywatch, dirilis dengan lisensi MIT, yang katalog deteksinya mencapai 136 definisi probe lewat update signature 13 Desember 2026 — tambahan terbarunya Bifrost, LLM gateway self-hosted yang secara default tidak punya authentication bawaan dan dikenali dari judul web UI-nya di port 8080. Satu entri itu merangkum seluruh masalahnya: gateway yang dirancang memegang provider key, bisa dijangkau siapa pun yang bisa routing ke sana, dan tidak dilindungi apa pun.</p>
+<h2 id="dari-port-terbuka-ke-layanan-bernama"><span class="hnum">01</span>Dari port terbuka ke layanan bernama</h2>
+<p>Tool <span class="gterm" data-term="port scanning" data-def="Memprobe port TCP atau UDP sebuah host untuk menemukan mana yang menerima koneksi, mengungkap layanan apa yang ia ekspos ke jaringan.">port scanning</span> konvensional memberitahumu ada sesuatu yang mendengarkan di port 11434. Agrus melangkah lebih jauh dan bertanya ke layanannya: kamu ini apa. Scan dimulai dengan <span class="gterm" data-term="ping sweep" data-def="Mengirim request ICMP echo ke rentang alamat IP untuk menemukan host mana yang hidup, biasanya langkah pertama reconnaissance jaringan.">ping sweep</span> — discovery ICMP hingga 256 host bersamaan — lalu TCP connect scan dengan preset: Quick (6 port), Common (22), Extended (58), AI Scan (49 port khusus AI dengan probing layanan), atau Deep AI Scan (seluruh 65.535 port, lambat tapi tuntas). Untuk tiap layanan terbuka, prober mengirim request API khusus AI dan menarik nama model, versi, detail GPU, dan info container, sehingga hasil terbaca seperti <code>[LLM] Ollama :11434 (llama3, mistral)</code>, bukan sekadar nomor port telanjang.</p>
+<p>Katalognya mencakup lebih dari 100 layanan dalam belasan kategori: runtime LLM (Ollama, vLLM, llama.cpp, LM Studio, LiteLLM, Bifrost), generasi gambar dan suara (ComfyUI, Stable Diffusion, whisper.cpp), platform ML (MLflow, Ray Serve, Triton), front end AI (Open WebUI, LibreChat, Dify, n8n), platform agent (Langflow, OpenHands, AutoGen Studio), stack <span class="gterm" data-term="RAG" data-def="Retrieval-augmented generation: pola aplikasi LLM yang mengambil dokumen relevan dari penyimpanan (sering vector database) dan memasukkannya ke prompt agar jawaban mengacu data nyata.">RAG</span> (RAGFlow, Onyx, Khoj), vector database (Qdrant, ChromaDB, Weaviate, Milvus), GPU exporter, dan container AI yang dienumerasi lewat <span class="gterm" data-term="Docker API" data-def="API HTTP milik daemon Docker. Jika terekspos di jaringan tanpa authentication, siapa pun bisa menjalankan container dengan mount host — pada praktiknya root di mesin itu.">Docker API</span> yang terekspos dengan lebih dari 70 pola image. Deteksi MCP adalah bagian paling modernnya: ia mengenali server MCP lewat Streamable HTTP dan legacy HTTP+SSE, lalu melaporkan nama server, versi, serta tools, resources, dan prompts-nya — persis inventaris yang kamu butuhkan sebelum memutuskan apakah agent boleh mendekatinya.</p>
+<p>Dua pilihan keamanan penting di sini. Probe-nya terbatas dan read-only: request POST hanya untuk MCP <code>initialize</code>, <code>server/discover</code>, dan <code>ping</code>, sesi yang dibuka saat deteksi langsung ditutup, dan tidak ada tool MCP yang pernah dipanggil. Scanner ini juga jujur soal sifatnya yang mudah terlihat — ICMP sweep dan connect scan adalah persis traffic yang seharusnya disadari monitoring defender, sehingga Agrus adalah tool untuk jaringan yang kamu miliki atau yang secara eksplisit kamu diizinkan menilainya, bukan instrumen siluman.</p>
+<h2 id="signature-yang-tidak-bisa-berubah-jadi-code"><span class="hnum">02</span>Signature yang tidak bisa berubah jadi code</h2>
+<p>Keputusan desain yang layak dicuri adalah cara update deteksinya bekerja. Sejak versi 1.0, apa yang bisa dideteksi Agrus terpisah dari aplikasinya sendiri, seperti antivirus memisahkan engine dari definisinya. Setiap probe hidup di satu katalog; salinan baseline ikut di tiap rilis sehingga aplikasi bekerja penuh secara offline, dan signature baru datang lewat feed bertanda tangan, biasanya mingguan. Paket ditandatangani ECDSA P-256 di CI, diverifikasi terhadap public key yang tertanam di aplikasi, dan ditolak jika gagal verifikasi, lebih tua dari set aktif, atau gagal pemeriksaan struktural.</p>
+<p>Batasan yang membuatnya bisa dipercaya: paket signature hanya boleh menambah atau menyempurnakan deteksi. Ia tidak bisa menambah code, tidak bisa memperluas port yang di-scan di luar preset AI, dan tidak bisa membuat scanner mengirim apa pun di luar set tetap request discovery read-only-nya. Feed yang terkompromi dengan begitu merosot jadi &quot;scanner salah memberi label&quot;, bukan &quot;scanner menjalankan code penyerang di mesin admin security&quot;. Untuk tool yang tugasnya menyentuh layanan tak tepercaya, itu mode kegagalan yang benar. Installer-nya sendiri bertanda tangan Authenticode, dan dua request keluar yang opsional — cek update aplikasi dan cek feed signature — bisa dimatikan; traffic scan hanya pergi ke rentang IP yang kamu masukkan.</p>
+<p>Agrus juga mengekspos dirinya sebagai server MCP, sehingga agent seperti Claude Code bisa memanggil <code>scan_network</code>, <code>probe_host</code>, <code>export_results</code>, dan <code>list_presets</code> langsung. Mode desktop hanya bind ke <code>localhost:8999</code> dan memvalidasi header Host melawan <span class="gterm" data-term="DNS rebinding" data-def="Serangan di mana domain jahat awalnya resolve ke IP publik, lalu ke alamat lokal seperti 127.0.0.1, menipu browser agar mengirim request ke layanan di mesin korban sendiri.">DNS rebinding</span>; build headless lintas platform menolak listener non-loopback kecuali bearer token dikonfigurasi. Detail itu adalah tool yang mempraktikkan khotbahnya sendiri — ironi finder shadow AI yang berubah jadi layanan jaringan tanpa authentication akan sulit dilupakan.</p>
+<h2 id="menjalankan-sapuan-yang-berarti"><span class="hnum">03</span>Menjalankan sapuan yang berarti</h2>
+<p>Alur GUI-nya sengaja polos: masukkan rentang <span class="gterm" data-term="CIDR" data-def="Notasi Classless Inter-Domain Routing untuk rentang IP, misalnya 192.168.1.0/24 untuk 256 alamat dari 192.168.1.0 sampai 192.168.1.255.">CIDR</span>, pilih preset AI Scan, mulai, ekspor ke CSV atau TXT. Pekerjaan berguna terjadi setelah ekspor:</p>
+<ol>
+<li><strong>Klasifikasikan tiap temuan berdasarkan pemilik.</strong> Layanan tanpa pemilik adalah temuannya. Sisanya adalah percakapan.</li>
+<li><strong>Periksa bind address dan auth dulu.</strong> Model server di <span class="gterm" data-term="loopback" data-def="Antarmuka jaringan lokal saja (127.0.0.1 / ::1). Server yang terikat ke loopback hanya bisa dijangkau dari mesin yang sama.">loopback</span> adalah tool pribadi; server yang sama di <code>0.0.0.0</code> tanpa authentication adalah API internal yang bisa dipanggil siapa pun di segmen itu — dan untuk gateway seperti Bifrost atau LiteLLM, berpotensi menghabiskan anggaran provider-mu atau membaca traffic key-mu.</li>
+<li><strong>Tutup pintu berbahaya.</strong> Docker API yang terekspos pada praktiknya adalah root di host itu. Server MCP dengan tool file atau shell adalah remote code execution dengan langkah ekstra. Dua hal ini mengalahkan segalanya di daftar.</li>
+<li><strong>Segmentasikan yang bertahan.</strong> Layanan AI yang disetujui tempatnya di balik authentication dan <span class="gterm" data-term="network segmentation" data-def="Membagi jaringan menjadi zona-zona dengan aturan firewall di antaranya, sehingga kompromi atau layanan terekspos di satu zona tidak bisa bebas menjangkau semuanya.">network segmentation</span>, bisa dijangkau tim yang membutuhkannya — bukan setiap printer dan laptop tamu di LAN datar.</li>
+<li><strong>Scan ulang terjadwal.</strong> Shadow AI bukan bersih-bersih sekali jalan; ia tumbuh lagi secepat <code>docker run</code>. Sapuan mingguan dengan diff terhadap ekspor minggu lalu mengubah discovery jadi inventaris.</li>
+</ol>
+<h2 id="batasan-yang-jujur"><span class="hnum">04</span>Batasan yang jujur</h2>
+<p>Agrus hanya melihat apa yang bisa dijangkau jaringan. Ia tidak akan menemukan akun chatbot pribadi di tab browser, fitur AI yang diam-diam diaktifkan di dalam tool SaaS, atau model server yang bind ke loopback lalu di-tunnel keluar — yang, jujur saja, adalah sebagian besar shadow AI dari sisi volume. GUI-nya hanya Windows 10/11 (build MCP headless lintas platform), layanan yang dilindungi authentication mungkin hanya menunjukkan port terbuka, dan preset Deep AI di subnet besar cukup lambat dan berisik sehingga kamu sebaiknya memberi tahu siapa pun yang mengawasi IDS. Ini juga proyek kecil yang masih muda; perlakukan katalognya sebagai inventaris awal yang kuat, bukan kebenaran mutlak.</p>
+<p>Semua itu tidak mengurangi intinya. Kamu tidak bisa mengatur layanan AI yang tidak bisa kamu sebut namanya, dan saat ini kebanyakan organisasi tidak bisa menyebutkan milik mereka. Scanner yang mengubah &quot;ada sesuatu mendengarkan di 8080&quot; menjadi &quot;LLM gateway tanpa authentication, tidak dimiliki siapa pun, memegang key&quot; adalah perbedaan antara dokumen kebijakan dan inventaris. Jalankan sapuannya di jaringanmu sendiri sebelum pihak yang kurang ramah menjalankan milik mereka.</p>
+<h2 id="sumber"><span class="hnum">05</span>Sumber</h2>
+<ul>
+<li>NYBaywatch — repositori dan README AgrusScanner (update signature 13 Desember 2026) — https://github.com/NYBaywatch/AgrusScanner</li>
+<li>PagerDuty / Wakefield Research — survei Shadow AI, Juni 2026 — https://cdn.pagerduty.com/wp-content/uploads/2026/06/FINAL-PagerDuty-Shadow-AI-Report-June-11-2026-1.pdf</li>
+<li>TrustedTech / Censuswide — Shadow AI in the Workplace, Maret 2026 — https://storage.pardot.com/1073191/177852515937c8gWj3/Shadow_AI_in_the_Workplace.pdf</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/vite-dev-server-cve-2026-140097-havoc/"><span class="dir">← sebelumnya</span><span class="t">Dev Server Kamu Bukan Lokal: Vite CVE-2026-140097 dan Loader Havoc</span></a><span></span></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#dari-port-terbuka-ke-layanan-bernama">Dari port terbuka ke layanan bernama</a></li><li style="margin-left:0px"><a href="#signature-yang-tidak-bisa-berubah-jadi-code">Signature yang tidak bisa berubah jadi code</a></li><li style="margin-left:0px"><a href="#menjalankan-sapuan-yang-berarti">Menjalankan sapuan yang berarti</a></li><li style="margin-left:0px"><a href="#batasan-yang-jujur">Batasan yang jujur</a></li><li style="margin-left:0px"><a href="#sumber">Sumber</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>catatan keamanan dari sisi gelap internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="cari artikel…" aria-label="search">
+    <div class="search-hint">ketik minimal 2 huruf · esc untuk tutup · ctrl+k dari mana saja</div>
+    <div class="search-results" data-empty="nggak ketemu — coba kata kunci lain."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

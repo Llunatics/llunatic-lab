@@ -4,7 +4,11 @@
 <title>llunatic-lab (en)</title><link>https://lab.llunaticsys.web.id/</link>
 <description>Security notes from the dark side of the internet</description>
 <language>en</language>
-<item><title>Agrus Scanner: The Network Sweep That Finds the AI Services Nobody Approved</title>
+<item><title>Operation Dystopia: Police Took 300 of Akira&#x27;s Servers, Not Its Business</title>
+            <link>https://lab.llunaticsys.web.id/artikel/operation-dystopia-akira-ransomware-takedown/</link>
+            <description>On 9 December 2026, police in 13 countries seized or disrupted more than 300 servers behind the Akira ransomware group and arrested its suspected bulletproof hoster. It is a real blow to the gang&#x27;s plumbing — and a useful lesson in why a takedown is not the same as an ending.</description>
+            <pubDate>Wed, 16 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/artikel/operation-dystopia-akira-ransomware-takedown/</guid></item><item><title>Agrus Scanner: The Network Sweep That Finds the AI Services Nobody Approved</title>
             <link>https://lab.llunaticsys.web.id/artikel/agrus-scanner-shadow-ai-discovery/</link>
             <description>Someone on your network is probably running an Ollama instance, an MCP server, or an LLM gateway with no authentication — and nobody filed a ticket for it. Agrus Scanner, whose detection catalog grew to 136 probes on 13 December 2026, sweeps a subnet and names every AI service it finds.</description>
             <pubDate>Mon, 14 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/artikel/able2shell-n-central-33-zero-days/</link>
             <description>On a Sunday in November, one researcher published 33 zero-days in N-able&#x27;s N-central with working exploits. By Monday the platform was offline worldwide; by Thursday, cryptominers were running on patched servers. This is the anatomy of a disclosure that broke every rule — and the week that followed.</description>
             <pubDate>Fri, 13 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/able2shell-n-central-33-zero-days/</guid></item><item><title>Audit Your Own Repos for Leaked Secrets: A Hands-On Gitleaks and TruffleHog Walkthrough</title>
-            <link>https://lab.llunaticsys.web.id/artikel/audit-your-repos-for-leaked-secrets/</link>
-            <description>GitGuardian counted 28.65 million new hardcoded secrets on public GitHub in 2025, and attackers now go from a leaked key to a drained cloud vault in five minutes. This walkthrough sets up Gitleaks and TruffleHog on your own repos — scan the history, block the next leak at commit time, and know exactly what to rotate when one slips through.</description>
-            <pubDate>Wed, 11 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/audit-your-repos-for-leaked-secrets/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/artikel/able2shell-n-central-33-zero-days/</guid></item>
 </channel>
 </rss>

@@ -815,43 +815,67 @@
     "id": "Antarmuka jaringan lokal saja (127.0.0.1 / ::1). Server yang terikat ke loopback hanya bisa dijangkau dari mesin yang sama."
   },
   "shadow AI": {
-      "en": "AI tools, models, accounts, or services used at work without IT or security approval, licensing, or monitoring — from a personal chatbot account to a self-hosted model server on the office LAN.",
-      "id": "Tool, model, akun, atau layanan AI yang dipakai di tempat kerja tanpa persetujuan, lisensi, atau monitoring IT/security — dari akun chatbot pribadi sampai model server self-hosted di LAN kantor."
+    "en": "AI tools, models, accounts, or services used at work without IT or security approval, licensing, or monitoring — from a personal chatbot account to a self-hosted model server on the office LAN.",
+    "id": "Tool, model, akun, atau layanan AI yang dipakai di tempat kerja tanpa persetujuan, lisensi, atau monitoring IT/security — dari akun chatbot pribadi sampai model server self-hosted di LAN kantor."
   },
   "ping sweep": {
-      "en": "Sending ICMP echo requests across a range of IP addresses to discover which hosts are alive, usually the first step of network reconnaissance.",
-      "id": "Mengirim request ICMP echo ke rentang alamat IP untuk menemukan host mana yang hidup, biasanya langkah pertama reconnaissance jaringan."
+    "en": "Sending ICMP echo requests across a range of IP addresses to discover which hosts are alive, usually the first step of network reconnaissance.",
+    "id": "Mengirim request ICMP echo ke rentang alamat IP untuk menemukan host mana yang hidup, biasanya langkah pertama reconnaissance jaringan."
   },
   "port scanning": {
-      "en": "Probing a host's TCP or UDP ports to find which ones accept connections, revealing what services it exposes to the network.",
-      "id": "Memprobe port TCP atau UDP sebuah host untuk menemukan mana yang menerima koneksi, mengungkap layanan apa yang ia ekspos ke jaringan."
+    "en": "Probing a host's TCP or UDP ports to find which ones accept connections, revealing what services it exposes to the network.",
+    "id": "Memprobe port TCP atau UDP sebuah host untuk menemukan mana yang menerima koneksi, mengungkap layanan apa yang ia ekspos ke jaringan."
   },
   "Ollama": {
-      "en": "A popular tool for running large language models locally; it serves models over a local HTTP API, by default on port 11434, with no authentication.",
-      "id": "Tool populer untuk menjalankan large language model secara lokal; ia menyajikan model lewat API HTTP lokal, secara default di port 11434, tanpa authentication."
+    "en": "A popular tool for running large language models locally; it serves models over a local HTTP API, by default on port 11434, with no authentication.",
+    "id": "Tool populer untuk menjalankan large language model secara lokal; ia menyajikan model lewat API HTTP lokal, secara default di port 11434, tanpa authentication."
   },
   "vector database": {
-      "en": "A database that stores embeddings — numeric representations of text or images — and searches them by similarity; the storage layer behind most RAG systems.",
-      "id": "Database yang menyimpan embedding — representasi numerik teks atau gambar — dan mencarinya berdasarkan kemiripan; lapisan penyimpanan di balik kebanyakan sistem RAG."
+    "en": "A database that stores embeddings — numeric representations of text or images — and searches them by similarity; the storage layer behind most RAG systems.",
+    "id": "Database yang menyimpan embedding — representasi numerik teks atau gambar — dan mencarinya berdasarkan kemiripan; lapisan penyimpanan di balik kebanyakan sistem RAG."
   },
   "RAG": {
-      "en": "Retrieval-augmented generation: an LLM application pattern that retrieves relevant documents from a store (often a vector database) and feeds them into the prompt so answers cite real data.",
-      "id": "Retrieval-augmented generation: pola aplikasi LLM yang mengambil dokumen relevan dari penyimpanan (sering vector database) dan memasukkannya ke prompt agar jawaban mengacu data nyata."
+    "en": "Retrieval-augmented generation: an LLM application pattern that retrieves relevant documents from a store (often a vector database) and feeds them into the prompt so answers cite real data.",
+    "id": "Retrieval-augmented generation: pola aplikasi LLM yang mengambil dokumen relevan dari penyimpanan (sering vector database) dan memasukkannya ke prompt agar jawaban mengacu data nyata."
   },
   "Docker API": {
-      "en": "The HTTP API of the Docker daemon. If exposed on the network without authentication, anyone can start containers with host mounts — effectively root on that machine.",
-      "id": "API HTTP milik daemon Docker. Jika terekspos di jaringan tanpa authentication, siapa pun bisa menjalankan container dengan mount host — pada praktiknya root di mesin itu."
+    "en": "The HTTP API of the Docker daemon. If exposed on the network without authentication, anyone can start containers with host mounts — effectively root on that machine.",
+    "id": "API HTTP milik daemon Docker. Jika terekspos di jaringan tanpa authentication, siapa pun bisa menjalankan container dengan mount host — pada praktiknya root di mesin itu."
   },
   "DNS rebinding": {
-      "en": "An attack where a malicious domain first resolves to a public IP, then to a local address like 127.0.0.1, tricking a browser into sending requests to services on the victim's own machine.",
-      "id": "Serangan di mana domain jahat awalnya resolve ke IP publik, lalu ke alamat lokal seperti 127.0.0.1, menipu browser agar mengirim request ke layanan di mesin korban sendiri."
+    "en": "An attack where a malicious domain first resolves to a public IP, then to a local address like 127.0.0.1, tricking a browser into sending requests to services on the victim's own machine.",
+    "id": "Serangan di mana domain jahat awalnya resolve ke IP publik, lalu ke alamat lokal seperti 127.0.0.1, menipu browser agar mengirim request ke layanan di mesin korban sendiri."
   },
   "CIDR": {
-      "en": "Classless Inter-Domain Routing notation for an IP range, such as 192.168.1.0/24 for the 256 addresses from 192.168.1.0 to 192.168.1.255.",
-      "id": "Notasi Classless Inter-Domain Routing untuk rentang IP, misalnya 192.168.1.0/24 untuk 256 alamat dari 192.168.1.0 sampai 192.168.1.255."
+    "en": "Classless Inter-Domain Routing notation for an IP range, such as 192.168.1.0/24 for the 256 addresses from 192.168.1.0 to 192.168.1.255.",
+    "id": "Notasi Classless Inter-Domain Routing untuk rentang IP, misalnya 192.168.1.0/24 untuk 256 alamat dari 192.168.1.0 sampai 192.168.1.255."
   },
   "network segmentation": {
-      "en": "Splitting a network into zones with firewall rules between them, so a compromise or an exposed service in one zone cannot freely reach everything else.",
-      "id": "Membagi jaringan menjadi zona-zona dengan aturan firewall di antaranya, sehingga kompromi atau layanan terekspos di satu zona tidak bisa bebas menjangkau semuanya."
+    "en": "Splitting a network into zones with firewall rules between them, so a compromise or an exposed service in one zone cannot freely reach everything else.",
+    "id": "Membagi jaringan menjadi zona-zona dengan aturan firewall di antaranya, sehingga kompromi atau layanan terekspos di satu zona tidak bisa bebas menjangkau semuanya."
+  },
+  "bulletproof hosting": {
+    "en": "Hosting sold on the promise of ignoring abuse complaints and takedown requests, letting criminal sites and servers stay online.",
+    "id": "Hosting yang dijual dengan janji mengabaikan laporan penyalahgunaan dan permintaan takedown, sehingga situs dan server kriminal tetap online."
+  },
+  "data-leak site": {
+    "en": "A site, usually on the dark web, where ransomware groups publish or threaten to publish data stolen from victims who refuse to pay.",
+    "id": "Situs, biasanya di dark web, tempat grup ransomware mempublikasikan atau mengancam mempublikasikan data curian dari korban yang menolak membayar."
+  },
+  "immutable backup": {
+    "en": "A backup copy that cannot be altered or deleted for a set retention period, even by an attacker with admin access.",
+    "id": "Salinan backup yang tidak bisa diubah atau dihapus selama masa retensi tertentu, bahkan oleh penyerang dengan akses admin."
+  },
+  "ransomware-as-a-service": {
+    "en": "A business model where a ransomware group leases its encryptor and infrastructure to affiliates in exchange for a share of ransom payments.",
+    "id": "Model bisnis di mana grup ransomware menyewakan encryptor dan infrastrukturnya ke affiliate dengan imbalan potongan pembayaran tebusan."
+  },
+  "USDT": {
+    "en": "Tether, a stablecoin cryptocurrency pegged to the US dollar and widely used to move ransom payments.",
+    "id": "Tether, cryptocurrency stablecoin yang dipatok ke dolar AS dan banyak dipakai memindahkan pembayaran tebusan."
+  },
+  "VPN": {
+    "en": "Virtual private network — an encrypted tunnel for remote access into a network; its gateway appliances are a favorite ransomware entry point.",
+    "id": "Virtual private network — terowongan terenkripsi untuk akses jarak jauh ke jaringan; appliance gateway-nya adalah titik masuk favorit ransomware."
   }
 }

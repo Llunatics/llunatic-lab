@@ -4,7 +4,11 @@
 <title>llunatic-lab (id)</title><link>https://lab.llunaticsys.web.id/id/</link>
 <description>Catatan keamanan dari sisi gelap internet</description>
 <language>id</language>
-<item><title>Agrus Scanner: Sapuan Jaringan yang Menemukan Layanan AI Tanpa Persetujuan</title>
+<item><title>Operation Dystopia: Polisi Mengambil 300 Server Akira, Bukan Bisnisnya</title>
+            <link>https://lab.llunaticsys.web.id/id/artikel/operation-dystopia-akira-ransomware-takedown/</link>
+            <description>Pada 9 Desember 2026, polisi di 13 negara menyita atau mengganggu lebih dari 300 server di balik grup ransomware Akira dan menangkap terduga penyedia bulletproof hosting-nya. Ini pukulan nyata ke infrastruktur geng tersebut — sekaligus pelajaran berguna kenapa takedown tidak sama dengan akhir cerita.</description>
+            <pubDate>Wed, 16 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/operation-dystopia-akira-ransomware-takedown/</guid></item><item><title>Agrus Scanner: Sapuan Jaringan yang Menemukan Layanan AI Tanpa Persetujuan</title>
             <link>https://lab.llunaticsys.web.id/id/artikel/agrus-scanner-shadow-ai-discovery/</link>
             <description>Seseorang di jaringanmu hampir pasti menjalankan instance Ollama, server MCP, atau LLM gateway tanpa authentication — dan tidak ada yang membuat tiket untuk itu. Agrus Scanner, yang katalog deteksinya tumbuh jadi 136 probe pada 13 Desember 2026, menyapu subnet dan menyebutkan nama setiap layanan AI yang ia temukan.</description>
             <pubDate>Mon, 14 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/id/artikel/able2shell-n-central-33-zero-days/</link>
             <description>Di hari Minggu bulan November, seorang peneliti mempublikasikan 33 zero-day di N-able N-central beserta exploit yang bisa langsung dipakai. Senin platform itu offline di seluruh dunia; Kamis, cryptominer sudah berjalan di server yang sudah di-patch. Inilah anatomi disclosure yang melanggar semua aturan — dan minggu yang mengikutinya.</description>
             <pubDate>Fri, 13 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/able2shell-n-central-33-zero-days/</guid></item><item><title>Audit Repo Sendiri dari Secret yang Bocor: Panduan Praktis Gitleaks dan TruffleHog</title>
-            <link>https://lab.llunaticsys.web.id/id/artikel/audit-your-repos-for-leaked-secrets/</link>
-            <description>GitGuardian menghitung 28,65 juta secret hardcoded baru di GitHub publik sepanjang 2025, dan penyerang kini hanya butuh lima menit dari kunci yang bocor sampai menguras cloud vault. Panduan ini memasang Gitleaks dan TruffleHog di repo sendiri — memindai history, memblokir kebocoran berikutnya saat commit, dan tahu persis apa yang harus di-rotate saat satu secret lolos.</description>
-            <pubDate>Wed, 11 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/audit-your-repos-for-leaked-secrets/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/able2shell-n-central-33-zero-days/</guid></item>
 </channel>
 </rss>

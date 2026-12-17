@@ -4,7 +4,11 @@
 <title>llunatic-lab (id)</title><link>https://lab.llunaticsys.web.id/id/</link>
 <description>Catatan keamanan dari sisi gelap internet</description>
 <language>id</language>
-<item><title>Operation Dystopia: Polisi Mengambil 300 Server Akira, Bukan Bisnisnya</title>
+<item><title>Diperbaiki September, Dieksploitasi November: Celah VPN ASA/FTD Cisco yang Diam-Diam Ditambal</title>
+            <link>https://lab.llunaticsys.web.id/id/artikel/cisco-asa-ftd-cve-2026-131524-silent-fix/</link>
+            <description>Pada 16 Desember 2026, Cisco mengumumkan CVE-2026-131524 — celah CVSS 10.0 di VPN web server firewall ASA dan FTD-nya yang memungkinkan penyerang tanpa autentikasi menjalankan kode sebagai root. Bagian yang paling menggelisahkan adalah urutan waktunya: perbaikannya diam-diam rilis September, penyerang sudah memakainya pada November, dan tidak ada orang di luar Cisco yang tahu harus memeriksa.</description>
+            <pubDate>Fri, 18 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/cisco-asa-ftd-cve-2026-131524-silent-fix/</guid></item><item><title>Operation Dystopia: Polisi Mengambil 300 Server Akira, Bukan Bisnisnya</title>
             <link>https://lab.llunaticsys.web.id/id/artikel/operation-dystopia-akira-ransomware-takedown/</link>
             <description>Pada 9 Desember 2026, polisi di 13 negara menyita atau mengganggu lebih dari 300 server di balik grup ransomware Akira dan menangkap terduga penyedia bulletproof hosting-nya. Ini pukulan nyata ke infrastruktur geng tersebut — sekaligus pelajaran berguna kenapa takedown tidak sama dengan akhir cerita.</description>
             <pubDate>Wed, 16 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/id/artikel/apache-mod-http2-cve-2026-119618/</link>
             <description>Apache 2.4.71 memperbaiki cacat heap corruption kritis di mod_http2 yang bisa berujung pada remote code execution tanpa autentikasi — dan Wiz menemukan 64% cloud environment terekspos. Panduan ini menunjukkan cara memeriksa apakah servermu terdampak, menonaktifkan HTTP/2 sebagai langkah darurat, dan melakukan patch dengan benar.</description>
             <pubDate>Sun, 15 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/apache-mod-http2-cve-2026-119618/</guid></item><item><title>Able2Shell: Bagaimana 33 Zero-Day Melumpuhkan N-central — dan Patch yang Tak Bertahan</title>
-            <link>https://lab.llunaticsys.web.id/id/artikel/able2shell-n-central-33-zero-days/</link>
-            <description>Di hari Minggu bulan November, seorang peneliti mempublikasikan 33 zero-day di N-able N-central beserta exploit yang bisa langsung dipakai. Senin platform itu offline di seluruh dunia; Kamis, cryptominer sudah berjalan di server yang sudah di-patch. Inilah anatomi disclosure yang melanggar semua aturan — dan minggu yang mengikutinya.</description>
-            <pubDate>Fri, 13 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/able2shell-n-central-33-zero-days/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/apache-mod-http2-cve-2026-119618/</guid></item>
 </channel>
 </rss>

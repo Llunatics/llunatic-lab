@@ -877,5 +877,13 @@
   "VPN": {
     "en": "Virtual private network — an encrypted tunnel for remote access into a network; its gateway appliances are a favorite ransomware entry point.",
     "id": "Virtual private network — terowongan terenkripsi untuk akses jarak jauh ke jaringan; appliance gateway-nya adalah titik masuk favorit ransomware."
+  },
+  "heap-based buffer overflow": {
+    "en": "A memory bug where a program writes past the end of a heap-allocated buffer, corrupting adjacent memory. With crafted input, an attacker can turn that corruption into a crash or arbitrary code execution.",
+    "id": "Bug memori ketika program menulis melewati akhir buffer yang dialokasikan di heap, merusak memori di sebelahnya. Dengan input yang direkayasa, penyerang bisa mengubah kerusakan itu menjadi crash atau eksekusi kode arbitrer."
+  },
+  "SSL VPN": {
+    "en": "Remote-access VPN delivered over TLS (the same encryption as HTTPS), usually through a web portal or lightweight client. Because it must answer anyone on the internet, its web server is a prime target on edge firewalls.",
+    "id": "VPN remote-access yang berjalan di atas TLS (enkripsi yang sama dengan HTTPS), biasanya lewat web portal atau client ringan. Karena harus menjawab siapa pun di internet, web server-nya adalah target utama di firewall edge."
   }
 }

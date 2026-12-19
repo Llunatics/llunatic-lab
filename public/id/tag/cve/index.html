@@ -35,6 +35,17 @@
 <div class="page-head"><div class="wrap"><div class="kicker"><span class="dot"></span>topik</div><h1>#cve</h1></div></div><div class="wrap"><ol class="index-list"><li class="index-row rv">
       <span class="num">/01</span>
       <div>
+        <h3><a href="/id/artikel/nextjs-middleware-bypass-cve-2025-29927-audit/">Satu Header Melewati Gerbang Login: Audit Hands-On Bypass Middleware Next.js</a></h3>
+        <p class="excerpt">CVE-2025-29927 memungkinkan request tanpa autentikasi melewati middleware Next.js hanya dengan mengirim satu header internal. Perbaikannya sudah rilis Maret 2025, tetapi pada 16 Desember 2026 CISA memasukkan celah ini ke katalog KEV setelah melihatnya dipakai dalam kampanye serangan berbantuan AI. Berikut cara mengaudit aplikasimu sendiri dalam sekali duduk.</p>
+        <div class="meta"><span>20 Desember 2026</span><span>·</span>
+        <span>6 mnt baca</span><a class="tag" href="/id/tag/hands-on/">hands-on</a> <a class="tag" href="/id/tag/nextjs/">nextjs</a> <a class="tag" href="/id/tag/middleware/">middleware</a> <a class="tag" href="/id/tag/cve/">cve</a></div>
+      </div>
+      <img class="thumb" src="/assets/covers/nextjs-middleware-bypass-cve-2025-29927-audit.jpg" alt="" loading="lazy">
+      <span class="arrow">→</span>
+    </li>
+<li class="index-row rv">
+      <span class="num">/02</span>
+      <div>
         <h3><a href="/id/artikel/cisco-asa-ftd-cve-2026-131524-silent-fix/">Diperbaiki September, Dieksploitasi November: Celah VPN ASA/FTD Cisco yang Diam-Diam Ditambal</a></h3>
         <p class="excerpt">Pada 16 Desember 2026, Cisco mengumumkan CVE-2026-131524 — celah CVSS 10.0 di VPN web server firewall ASA dan FTD-nya yang memungkinkan penyerang tanpa autentikasi menjalankan kode sebagai root. Bagian yang paling menggelisahkan adalah urutan waktunya: perbaikannya diam-diam rilis September, penyerang sudah memakainya pada November, dan tidak ada orang di luar Cisco yang tahu harus memeriksa.</p>
         <div class="meta"><span>18 Desember 2026</span><span>·</span>
@@ -44,7 +55,7 @@
       <span class="arrow">→</span>
     </li>
 <li class="index-row rv">
-      <span class="num">/02</span>
+      <span class="num">/03</span>
       <div>
         <h3><a href="/id/artikel/vite-dev-server-cve-2026-140097-havoc/">Dev Server Kamu Bukan Lokal: Vite CVE-2026-140097 dan Loader Havoc</a></h3>
         <p class="excerpt">Penyerang mengeksploitasi celah kritis dev server Vite untuk mencuri kredensial AI dan cloud serta menjatuhkan implant Havoc yang shellcode-nya bersembunyi di data kimia baterai palsu. Bug-nya adalah kesalahan escaping — pelajaran sebenarnya adalah dev server yang terikat ke jaringan adalah server production tanpa hardening apa pun.</p>
@@ -55,7 +66,7 @@
       <span class="arrow">→</span>
     </li>
 <li class="index-row rv">
-      <span class="num">/03</span>
+      <span class="num">/04</span>
       <div>
         <h3><a href="/id/artikel/iis-double-patch-audit-cve-2026-105519/">Dua Celah IIS dalam Tiga Hari: Audit, Patch, dan Berburu Sebelum Machine Key Kabur</a></h3>
         <p class="excerpt">Microsoft merilis perbaikan darurat IIS pada 10 Desember, dua hari setelah NemesIIS. Kedua celah dieksploitasi aktif dan bisa membocorkan machine key ASP.NET — ini urutan audit yang benar-benar menutup lubangnya.</p>
@@ -66,7 +77,7 @@
       <span class="arrow">→</span>
     </li>
 <li class="index-row rv">
-      <span class="num">/04</span>
+      <span class="num">/05</span>
       <div>
         <h3><a href="/id/artikel/math-random-is-not-a-secret/">Math.random() Bukan Rahasia: Bagaimana Randomness yang Bisa Ditebak Memalsukan Sesi Admin</a></h3>
         <p class="excerpt">Rejetto HFS membangun signing key session cookie-nya dari Math.random(), lalu membagikan output dari generator yang sama ke siapa pun yang mencoba login. Penyerang mengumpulkan beberapa respons, membangun ulang state generatornya, dan memalsukan sesi administrator — pelajaran bersih tentang kenapa &#x27;terlihat acak&#x27; tidak sama dengan rahasia.</p>
@@ -77,7 +88,7 @@
       <span class="arrow">→</span>
     </li>
 <li class="index-row rv">
-      <span class="num">/05</span>
+      <span class="num">/06</span>
       <div>
         <h3><a href="/id/artikel/wp-rocket-cve-2026-125812-fleet-audit/">Audit Armada WordPress-mu untuk CVE-2026-125812 WP Rocket Sebelum Bot yang Melakukannya</a></h3>
         <p class="excerpt">Pada 25 November, penyerang mulai mengubah WP Rocket — plugin caching di jutaan situs WordPress — menjadi pengunggah file gratis untuk shell PHP mereka. Patch-nya sudah berumur enam hari, eksploitasinya sudah otomatis, dan mengecek apakah kamu terekspos cuma butuh sekitar sepuluh menit per situs. Ini auditnya.</p>
@@ -88,7 +99,7 @@
       <span class="arrow">→</span>
     </li>
 <li class="index-row rv">
-      <span class="num">/06</span>
+      <span class="num">/07</span>
       <div>
         <h3><a href="/id/artikel/xen-orchestra-empty-token-admin/">Token Kosong yang Membuat Penyerang Login Sebagai Admin: Xen Orchestra CVE-2026-133469</a></h3>
         <p class="excerpt">Pada 10 November, Vates mengungkapkan celah kritis di Xen Orchestra: satu cookie yang dibuat khusus dan berisi objek JSON kosong — {} — bisa membuat penyerang login sebagai administrator, tanpa password. Celah ini sedang aktif dieksploitasi, tidak meninggalkan jejak di log autentikasi, dan CISA memberi instansi federal tiga hari untuk memperbaikinya.</p>
@@ -99,7 +110,7 @@
       <span class="arrow">→</span>
     </li>
 <li class="index-row rv">
-      <span class="num">/07</span>
+      <span class="num">/08</span>
       <div>
         <h3><a href="/id/artikel/java4shell-cve-2026-114938/">Java4Shell: Bug Base64 yang Mengubah Decoder Menjadi Remote Shell</a></h3>
         <p class="excerpt">Pada 17 November 2026, sebuah input satu karakter — 64 huruf A dan satu &#x27;=&#x27; — terbukti mampu merusak memori runtime yang paling banyak dipakai di dunia. Java4Shell (CVE-2026-114938) bersembunyi di decoder Base64 milik JVM, dan yang ia butuhkan hanyalah sebuah server yang mendekode teks dari penyerang.</p>

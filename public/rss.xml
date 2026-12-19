@@ -4,7 +4,11 @@
 <title>llunatic-lab (en)</title><link>https://lab.llunaticsys.web.id/</link>
 <description>Security notes from the dark side of the internet</description>
 <language>en</language>
-<item><title>Fixed in September, Exploited in November: Cisco&#x27;s Silent ASA/FTD VPN Flaw</title>
+<item><title>One Header Skips Your Login Gate: A Hands-On Audit for the Next.js Middleware Bypass</title>
+            <link>https://lab.llunaticsys.web.id/artikel/nextjs-middleware-bypass-cve-2025-29927-audit/</link>
+            <description>CVE-2025-29927 lets an unauthenticated request skip Next.js middleware by sending one internal header. The fix shipped in March 2025, but on 16 December 2026 CISA added the flaw to its KEV catalog after spotting it in AI-assisted attack campaigns. Here is how to audit your own apps in one sitting.</description>
+            <pubDate>Sun, 20 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/artikel/nextjs-middleware-bypass-cve-2025-29927-audit/</guid></item><item><title>Fixed in September, Exploited in November: Cisco&#x27;s Silent ASA/FTD VPN Flaw</title>
             <link>https://lab.llunaticsys.web.id/artikel/cisco-asa-ftd-cve-2026-131524-silent-fix/</link>
             <description>On 16 December 2026, Cisco disclosed CVE-2026-131524 — a CVSS 10.0 flaw in the VPN web server of its ASA and FTD firewalls that lets an unauthenticated attacker run code as root. The unsettling part is the timeline: the fix shipped quietly in September, attackers were using the flaw by November, and nobody outside Cisco knew to look.</description>
             <pubDate>Fri, 18 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/artikel/passkeys-the-credential-that-cant-be-phished/</link>
             <description>Passwords are a shared secret, so they can be phished, guessed, and leaked. Passkeys replace them with a private key that never leaves your device — and in November 2026, Microsoft made them the first step of sign-in, not an optional extra.</description>
             <pubDate>Mon, 16 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/passkeys-the-credential-that-cant-be-phished/</guid></item><item><title>Apache mod_http2 RCE (CVE-2026-119618): Check Your Server, Kill HTTP/2, Patch to 2.4.71</title>
-            <link>https://lab.llunaticsys.web.id/artikel/apache-mod-http2-cve-2026-119618/</link>
-            <description>Apache 2.4.71 fixes a critical heap-corruption flaw in mod_http2 that can lead to unauthenticated remote code execution — and Wiz found 64% of cloud environments exposed. This walkthrough shows you how to check whether your server is affected, disable HTTP/2 as a stopgap, and patch properly.</description>
-            <pubDate>Sun, 15 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/apache-mod-http2-cve-2026-119618/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/artikel/passkeys-the-credential-that-cant-be-phished/</guid></item>
 </channel>
 </rss>

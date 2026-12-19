@@ -4,7 +4,11 @@
 <title>llunatic-lab (id)</title><link>https://lab.llunaticsys.web.id/id/</link>
 <description>Catatan keamanan dari sisi gelap internet</description>
 <language>id</language>
-<item><title>Diperbaiki September, Dieksploitasi November: Celah VPN ASA/FTD Cisco yang Diam-Diam Ditambal</title>
+<item><title>Satu Header Melewati Gerbang Login: Audit Hands-On Bypass Middleware Next.js</title>
+            <link>https://lab.llunaticsys.web.id/id/artikel/nextjs-middleware-bypass-cve-2025-29927-audit/</link>
+            <description>CVE-2025-29927 memungkinkan request tanpa autentikasi melewati middleware Next.js hanya dengan mengirim satu header internal. Perbaikannya sudah rilis Maret 2025, tetapi pada 16 Desember 2026 CISA memasukkan celah ini ke katalog KEV setelah melihatnya dipakai dalam kampanye serangan berbantuan AI. Berikut cara mengaudit aplikasimu sendiri dalam sekali duduk.</description>
+            <pubDate>Sun, 20 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/nextjs-middleware-bypass-cve-2025-29927-audit/</guid></item><item><title>Diperbaiki September, Dieksploitasi November: Celah VPN ASA/FTD Cisco yang Diam-Diam Ditambal</title>
             <link>https://lab.llunaticsys.web.id/id/artikel/cisco-asa-ftd-cve-2026-131524-silent-fix/</link>
             <description>Pada 16 Desember 2026, Cisco mengumumkan CVE-2026-131524 — celah CVSS 10.0 di VPN web server firewall ASA dan FTD-nya yang memungkinkan penyerang tanpa autentikasi menjalankan kode sebagai root. Bagian yang paling menggelisahkan adalah urutan waktunya: perbaikannya diam-diam rilis September, penyerang sudah memakainya pada November, dan tidak ada orang di luar Cisco yang tahu harus memeriksa.</description>
             <pubDate>Fri, 18 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/id/artikel/passkeys-the-credential-that-cant-be-phished/</link>
             <description>Password adalah rahasia bersama, jadi ia bisa di-phishing, ditebak, dan bocor. Passkey menggantinya dengan private key yang tak pernah meninggalkan perangkatmu — dan pada November 2026, Microsoft menjadikannya langkah pertama saat sign-in, bukan lagi opsi tambahan.</description>
             <pubDate>Mon, 16 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/passkeys-the-credential-that-cant-be-phished/</guid></item><item><title>RCE mod_http2 Apache (CVE-2026-119618): Periksa Servermu, Matikan HTTP/2, Patch ke 2.4.71</title>
-            <link>https://lab.llunaticsys.web.id/id/artikel/apache-mod-http2-cve-2026-119618/</link>
-            <description>Apache 2.4.71 memperbaiki cacat heap corruption kritis di mod_http2 yang bisa berujung pada remote code execution tanpa autentikasi — dan Wiz menemukan 64% cloud environment terekspos. Panduan ini menunjukkan cara memeriksa apakah servermu terdampak, menonaktifkan HTTP/2 sebagai langkah darurat, dan melakukan patch dengan benar.</description>
-            <pubDate>Sun, 15 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/apache-mod-http2-cve-2026-119618/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/passkeys-the-credential-that-cant-be-phished/</guid></item>
 </channel>
 </rss>

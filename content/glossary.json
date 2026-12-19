@@ -885,5 +885,25 @@
   "SSL VPN": {
     "en": "Remote-access VPN delivered over TLS (the same encryption as HTTPS), usually through a web portal or lightweight client. Because it must answer anyone on the internet, its web server is a prime target on edge firewalls.",
     "id": "VPN remote-access yang berjalan di atas TLS (enkripsi yang sama dengan HTTPS), biasanya lewat web portal atau client ringan. Karena harus menjawab siapa pun di internet, web server-nya adalah target utama di firewall edge."
+  },
+  "middleware": {
+    "en": "Code that runs before a request reaches a page or route, often used to redirect, rewrite, or check whether a visitor is logged in. In Next.js it lives in a middleware.ts or middleware.js file.",
+    "id": "Kode yang berjalan sebelum request mencapai page atau route, sering dipakai untuk redirect, rewrite, atau memeriksa apakah pengunjung sudah login. Di Next.js ia hidup di file middleware.ts atau middleware.js."
+  },
+  "authorization": {
+    "en": "Deciding what an identified user is allowed to access or do, as opposed to authentication, which only proves who they are. Skipping an authorization check can expose protected pages to anyone.",
+    "id": "Menentukan apa yang boleh diakses atau dilakukan pengguna yang sudah teridentifikasi, berbeda dari authentication yang hanya membuktikan siapa dia. Melewati pemeriksaan authorization bisa membuka page terlindungi untuk siapa pun."
+  },
+  "HTTP header": {
+    "en": "A name-value pair sent with an HTTP request or response carrying metadata such as cookies, content type, or internal routing signals. Headers from outside callers should never be trusted as proof of internal processing.",
+    "id": "Pasangan nama-nilai yang dikirim bersama request atau response HTTP berisi metadata seperti cookie, content type, atau sinyal routing internal. Header dari pemanggil luar tidak boleh dipercaya sebagai bukti pemrosesan internal."
+  },
+  "self-hosted": {
+    "en": "Software you run on infrastructure you control, such as a VPS or Docker container, rather than on a managed platform. You own the patching, configuration, and exposure that a platform would otherwise handle.",
+    "id": "Software yang kamu jalankan di infrastruktur yang kamu kendalikan sendiri, misalnya VPS atau container Docker, bukan di platform terkelola. Patching, konfigurasi, dan eksposur yang biasanya ditangani platform menjadi tanggung jawabmu."
+  },
+  "defense in depth": {
+    "en": "Layering multiple independent security controls so that if one fails or is bypassed, another still protects the asset, for example checking authorization both in middleware and again next to the data.",
+    "id": "Melapis beberapa kontrol keamanan independen sehingga jika satu gagal atau ditembus, yang lain tetap melindungi aset, misalnya memeriksa authorization di middleware dan sekali lagi di samping datanya."
   }
 }

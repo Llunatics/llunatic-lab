@@ -905,5 +905,13 @@
   "defense in depth": {
     "en": "Layering multiple independent security controls so that if one fails or is bypassed, another still protects the asset, for example checking authorization both in middleware and again next to the data.",
     "id": "Melapis beberapa kontrol keamanan independen sehingga jika satu gagal atau ditembus, yang lain tetap melindungi aset, misalnya memeriksa authorization di middleware dan sekali lagi di samping datanya."
+  },
+  "backdoor": {
+    "en": "A hidden way back into a system that bypasses normal authentication, planted by an attacker (or left by a developer) so access survives password changes and cleanup.",
+    "id": "Jalan masuk tersembunyi ke sebuah sistem yang melewati autentikasi normal, ditanam penyerang (atau ditinggalkan developer) agar akses tetap ada melewati pergantian password dan pembersihan."
+  },
+  "transient": {
+    "en": "In WordPress, a temporary cached value stored with an expiration time, often in the database options table, so fetched data does not have to be requested again on every page load.",
+    "id": "Di WordPress, nilai cache sementara yang disimpan dengan waktu kedaluwarsa, sering di tabel options database, agar data yang sudah diambil tidak perlu diminta lagi di setiap page load."
   }
 }

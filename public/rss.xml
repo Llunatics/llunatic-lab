@@ -4,7 +4,11 @@
 <title>llunatic-lab (en)</title><link>https://lab.llunaticsys.web.id/</link>
 <description>Security notes from the dark side of the internet</description>
 <language>en</language>
-<item><title>One Header Skips Your Login Gate: A Hands-On Audit for the Next.js Middleware Bypass</title>
+<item><title>Do Not Open wp-admin: Popup Maker&#x27;s Poisoned Notice Feed Installed Backdoors</title>
+            <link>https://lab.llunaticsys.web.id/artikel/popup-maker-poisoned-notice-feed/</link>
+            <description>Attackers poisoned the official notification feed of Popup Maker, a WordPress plugin with over 600,000 installs, so a dashboard notice ran JavaScript in an admin&#x27;s browser and installed a backdoor plugin. The fix is version 1.25.0, and the catch is that you must install it without opening wp-admin.</description>
+            <pubDate>Mon, 21 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/artikel/popup-maker-poisoned-notice-feed/</guid></item><item><title>One Header Skips Your Login Gate: A Hands-On Audit for the Next.js Middleware Bypass</title>
             <link>https://lab.llunaticsys.web.id/artikel/nextjs-middleware-bypass-cve-2025-29927-audit/</link>
             <description>CVE-2025-29927 lets an unauthenticated request skip Next.js middleware by sending one internal header. The fix shipped in March 2025, but on 16 December 2026 CISA added the flaw to its KEV catalog after spotting it in AI-assisted attack campaigns. Here is how to audit your own apps in one sitting.</description>
             <pubDate>Sun, 20 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/artikel/codex-security-cli/</link>
             <description>OpenAI&#x27;s codex-security CLI scans your repo, argues with its own findings until only the real ones survive, then drafts the patch and re-checks it. Version 0.10.0 just made it resumable, budget-capped, and CI-ready — here&#x27;s how to run it, and the two catches nobody should skip.</description>
             <pubDate>Wed, 18 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/codex-security-cli/</guid></item><item><title>Passkeys: The Credential That Can&#x27;t Be Phished — and Why November 2026 Is the Tipping Point</title>
-            <link>https://lab.llunaticsys.web.id/artikel/passkeys-the-credential-that-cant-be-phished/</link>
-            <description>Passwords are a shared secret, so they can be phished, guessed, and leaked. Passkeys replace them with a private key that never leaves your device — and in November 2026, Microsoft made them the first step of sign-in, not an optional extra.</description>
-            <pubDate>Mon, 16 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/passkeys-the-credential-that-cant-be-phished/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/artikel/codex-security-cli/</guid></item>
 </channel>
 </rss>

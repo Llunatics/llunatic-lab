@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Not Open wp-admin: Popup Maker&#x27;s Poisoned Notice Feed Installed Backdoors — llunatic-lab</title>
+<meta name="description" content="Attackers poisoned the official notification feed of Popup Maker, a WordPress plugin with over 600,000 installs, so a dashboard notice ran JavaScript in an admin&#x27;s browser and installed a backdoor plugin. The fix is version 1.25.0, and the catch is that you must install it without opening wp-admin.">
+<meta property="og:title" content="Do Not Open wp-admin: Popup Maker&#x27;s Poisoned Notice Feed Installed Backdoors">
+<meta property="og:description" content="Attackers poisoned the official notification feed of Popup Maker, a WordPress plugin with over 600,000 installs, so a dashboard notice ran JavaScript in an admin&#x27;s browser and installed a backdoor plugin. The fix is version 1.25.0, and the catch is that you must install it without opening wp-admin.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/popup-maker-poisoned-notice-feed.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/popup-maker-poisoned-notice-feed/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/popup-maker-poisoned-notice-feed/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/arsip/">Archive</a>
+      <a href="/tentang/">About</a>
+      <a class="lang-toggle" href="/id/artikel/popup-maker-poisoned-notice-feed/">ID</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>article</div>
+              <h1>Do Not Open wp-admin: Popup Maker&#x27;s Poisoned Notice Feed Installed Backdoors</h1>
+              <div class="meta"><span>21 December 2026</span><span>·</span>
+              <span>6 min read</span><a class="tag" href="/tag/concept/">concept</a> <a class="tag" href="/tag/wordpress/">wordpress</a> <a class="tag" href="/tag/supply-chain/">supply-chain</a> <a class="tag" href="/tag/popup-maker/">popup-maker</a></div>
+              <img class="cover" src="/assets/covers/popup-maker-poisoned-notice-feed.jpg" alt="Do Not Open wp-admin: Popup Maker&#x27;s Poisoned Notice Feed Installed Backdoors">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Here is a sentence no site owner wants to read: the safest way to patch your site is to not log in to it. That was the advice for Popup Maker last week. Attackers poisoned the plugin&#x27;s official notification feed, the little channel that shows &quot;community notices&quot; inside the <span class="gterm" data-term="WordPress" data-def="The world&#x27;s most widely used content management system (CMS) — the software that powers a large share of all websites, including blogs, shops, and company pages.">WordPress</span> dashboard, and turned a routine admin visit into a <span class="gterm" data-term="backdoor" data-def="A hidden way back into a system that bypasses normal authentication, planted by an attacker (or left by a developer) so access survives password changes and cleanup.">backdoor</span> installation. No clicking a suspicious link. No downloading anything. Opening any wp-admin page while logged in as an administrator was the trigger.</p>
+<p>Popup Maker builds the pop-up windows sites use for newsletter signups and announcements, and it has more than 600,000 active installs. According to Wordfence, the <span class="gterm" data-term="supply chain attack" data-def="An attack that reaches its target through a trusted supplier, vendor, or software update instead of attacking the target directly.">supply chain attack</span> affected Popup Maker Core versions 1.17.1 through 1.24.0. Roughly half of its users were still below version 1.25 when the story broke, which puts the exposed population in the neighborhood of 300,000 sites. Version 1.25.0, released back on 10 September 2026, is not affected, because it removed the remote-notice mechanism entirely.</p>
+<h2 id="a-notice-is-not-content-if-it-can-run-code"><span class="hnum">01</span>A notice is not content if it can run code</h2>
+<p>Older Popup Maker versions fetched notices from the vendor&#x27;s server and rendered them in wp-admin. The plugin did filter that content through WordPress&#x27;s <code>wp_kses()</code> sanitizer, but its custom allowlist permitted <code>&lt;script&gt;</code> tags. That single permission is the whole story. A notice that may contain a script is not an announcement anymore; it is remote code that a vendor server can deliver into the most privileged page of your site, running in the browser of whoever holds an admin <span class="gterm" data-term="session cookie" data-def="A cookie a server issues after login so the browser can prove it holds an authenticated session on later requests; servers usually sign it so tampering or forgery is detected.">session cookie</span>.</p>
+<p>Someone placed a malicious notice, ID 491648, in the official feed and marked it global, so it appeared on every admin page. Its inline script loaded a second-stage loader from <code>wpopupmakerr[.]com</code>, a look-alike of the real <code>wppopupmaker.com</code>. Wordfence&#x27;s analysis of a recovered loader shows what happened next, all using the admin&#x27;s own authenticated session: fetch WordPress&#x27;s plugin-upload security token, download an attacker-chosen ZIP, upload and activate it as a plugin, then send the attacker credentials and a passwordless login URL. With the right endpoint available, it could also write a PHP probe into <code>wp-content/uploads</code>.</p>
+<p>The case surfaced through Arne De Meulenaere of Blue Fox Marketing in Belgium, who was investigating a client site on Popup Maker 1.20.5. He found six plugin uploads, each three to eight seconds after an administrator opened a wp-admin page. The uploaded plugin called itself &quot;WP Uploads Manager&quot;. It created hidden administrator accounts for <span class="gterm" data-term="persistence" data-def="Techniques an attacker uses to survive reboots and cleanup — services, scheduled tasks, registry keys — so access remains after the initial foothold.">persistence</span>, gave the attacker passwordless login, a file manager, and PHP code execution, and could repair itself if removed. Tellingly, the Popup Maker files on affected sites matched the WordPress.org checksums. Nothing on the site was tampered with. The poison arrived through a trusted feed, exactly as designed.</p>
+<h2 id="the-timeline-and-why-the-window-matters"><span class="hnum">02</span>The timeline, and why the window matters</h2>
+<p>Wordfence logged the first reported malicious upload on 13 December 2026 at 23:02 UTC, and the feed was still serving notice 491648 when checked at 03:58 UTC on 14 December. Popup Maker&#x27;s founder, Daniel Iser, wrote in the vendor&#x27;s 16 December statement that the team took down the last known malicious notice at 18:27 UTC on 14 December and confirmed an empty feed a minute later. Core 1.24.0 caches notices for up to 12 hours, so a copy fetched just before the takedown could have lived until roughly 06:29 UTC on 15 December. The vendor has not yet established when the first malicious notice went live, or how the attacker got into the feed at all.</p>
+<p>For your own sites, the question is narrow: did anyone with admin access load a wp-admin page while an affected version was active, from 13 December until you updated? Public visitors never triggered the script. An admin who refreshed the dashboard to update some other plugin did. And this is the second incident of its kind this month: on 6 December Wordfence described the same poisoned-notice delivery against Kubio and seven other ExtendThemes plugins, also ending in hidden admins. Wordfence says it has no evidence linking the two to the same attacker, but the technique is clearly in circulation, because it works on a design habit half the plugin ecosystem shares.</p>
+<h2 id="what-to-do-in-order"><span class="hnum">03</span>What to do, in order</h2>
+<p><strong>1. Update from outside the dashboard.</strong> On an affected version, opening wp-admin can run the loader, so the update goes in first, through your hosting panel, or with <span class="gterm" data-term="WP-CLI" data-def="The command-line interface for WordPress — a tool that lets administrators manage sites, plugins, and settings from the terminal instead of the dashboard.">WP-CLI</span>:</p>
+<pre><code class="language-bash">wp --skip-plugins --skip-themes plugin update popup-maker --version=1.25.0</code></pre>
+<p>Version 1.25.0 needs WordPress 6.7 and PHP 7.4. If a site cannot meet those yet, deactivate Popup Maker from outside wp-admin, for example by renaming its folder over SFTP, until it can. Note that <code>--skip-plugins</code> does not skip must-use plugins, so a backdoor installed as an mu-plugin would still run; check <code>wp-content/mu-plugins</code> by hand.</p>
+<p><strong>2. Preserve, then clear, the cached notice.</strong> The plugin stores fetched notices in a <span class="gterm" data-term="transient" data-def="In WordPress, a temporary cached value stored with an expiration time, often in the database options table, so fetched data does not have to be requested again on every page load.">transient</span> named <code>pum_plugin_notices</code>. Look before you delete, because its contents are an <span class="gterm" data-term="indicator of compromise" data-def="A forensic artifact — a hash, IP, log line, or file — that shows a system was attacked or breached.">indicator of compromise</span>: a match for <code>491648</code> or the look-alike domain means the poisoned notice reached this site. Then delete it:</p>
+<pre><code class="language-bash">wp --skip-plugins --skip-themes transient delete pum_plugin_notices</code></pre>
+<p>Flush Redis or Memcached too if the site uses a persistent object cache. No match does not clear the site; the transient may simply have expired.</p>
+<p><strong>3. Hunt where the dashboard cannot see.</strong> The rogue plugin hides itself and its accounts, so the Users and Plugins screens are not reliable. Query the database directly for every administrator, check for a <code>wp-content/plugins/wp-uploads-manager</code> folder and stray PHP files in <code>wp-content/uploads</code>, and ask your host for access logs from 13 December onward, looking for plugin uploads seconds after an admin page load. Updating to 1.25.0 does not remove any of this; it only closes the delivery path.</p>
+<p><strong>4. If you find something, treat passwords as known.</strong> The loader sent credentials to the attacker. Snapshot first, then remove rogue users and files, reset every admin and hosting password from a clean device, log out all sessions, and regenerate the authentication keys and salts in <code>wp-config.php</code>. If the site takes payments or you have no clean baseline, hand it to your host or an incident responder.</p>
+<h2 id="the-lesson-underneath-the-feed"><span class="hnum">04</span>The lesson underneath the feed</h2>
+<p>Every plugin that renders remote vendor content inside wp-admin is asking you to trust that vendor&#x27;s server with your admin session. Notices, upsell banners, &quot;what&#x27;s new&quot; panels: if any of them can carry a script, your <span class="gterm" data-term="attack surface" data-def="The sum of all points (servers, apps, APIs, subdomains) that can be attacked from the outside.">attack surface</span> includes infrastructure you do not control and cannot audit, and the compromise of one marketing feed becomes a compromise of every customer who logs in that week. The fix Popup Maker shipped in September was not a better filter. It was removing the feed. That is the standard to hold other plugins to: a notice should be text, rendered inert, or it should not be fetched at all. Until then, the dashboard you open to check on your site deserves the same suspicion as any other page that runs someone else&#x27;s code.</p>
+<h2 id="sources"><span class="hnum">05</span>Sources</h2>
+<ul>
+<li>Wordfence - PSA: Supply Chain Compromise in Popup Maker via Poisoned Notification Feeds, December 2026 - https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/</li>
+<li>BleepingComputer - Hackers poison Popup Maker plugin feed to backdoor WordPress websites, 14 December 2026 - https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/</li>
+<li>WP in EU - Popup Maker Notice Feed Hijack: Update Outside wp-admin, December 2026 - https://wp.wpineu.com/popup-maker-notice-feed-hijack-update-outside-wp-admin/</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/nextjs-middleware-bypass-cve-2025-29927-audit/"><span class="dir">← previous</span><span class="t">One Header Skips Your Login Gate: A Hands-On Audit for the Next.js Middleware Bypass</span></a><span></span></div></div>
+                <aside class="toc"><h4>Contents</h4><ol><li style="margin-left:0px"><a href="#a-notice-is-not-content-if-it-can-run-code">A notice is not content if it can run code</a></li><li style="margin-left:0px"><a href="#the-timeline-and-why-the-window-matters">The timeline, and why the window matters</a></li><li style="margin-left:0px"><a href="#what-to-do-in-order">What to do, in order</a></li><li style="margin-left:0px"><a href="#the-lesson-underneath-the-feed">The lesson underneath the feed</a></li><li style="margin-left:0px"><a href="#sources">Sources</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>security notes from the dark side of the internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="search articles…" aria-label="search">
+    <div class="search-hint">type at least 2 characters · esc to close · ctrl+k anywhere</div>
+    <div class="search-results" data-empty="nothing found — try another keyword."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

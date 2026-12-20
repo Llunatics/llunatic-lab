@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jangan Buka wp-admin: Feed Notifikasi Popup Maker yang Diracuni Memasang Backdoor — llunatic-lab</title>
+<meta name="description" content="Penyerang meracuni feed notifikasi resmi Popup Maker, plugin WordPress dengan lebih dari 600.000 instalasi, sehingga sebuah notice di dashboard menjalankan JavaScript di browser admin dan memasang plugin backdoor. Perbaikannya adalah versi 1.25.0, dan jebakannya: kamu harus memasangnya tanpa membuka wp-admin.">
+<meta property="og:title" content="Jangan Buka wp-admin: Feed Notifikasi Popup Maker yang Diracuni Memasang Backdoor">
+<meta property="og:description" content="Penyerang meracuni feed notifikasi resmi Popup Maker, plugin WordPress dengan lebih dari 600.000 instalasi, sehingga sebuah notice di dashboard menjalankan JavaScript di browser admin dan memasang plugin backdoor. Perbaikannya adalah versi 1.25.0, dan jebakannya: kamu harus memasangnya tanpa membuka wp-admin.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/popup-maker-poisoned-notice-feed.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/popup-maker-poisoned-notice-feed/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/popup-maker-poisoned-notice-feed/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/id/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/id/arsip/">Arsip</a>
+      <a href="/id/tentang/">Tentang</a>
+      <a class="lang-toggle" href="/artikel/popup-maker-poisoned-notice-feed/">EN</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>artikel</div>
+              <h1>Jangan Buka wp-admin: Feed Notifikasi Popup Maker yang Diracuni Memasang Backdoor</h1>
+              <div class="meta"><span>21 Desember 2026</span><span>·</span>
+              <span>6 mnt baca</span><a class="tag" href="/id/tag/concept/">concept</a> <a class="tag" href="/id/tag/wordpress/">wordpress</a> <a class="tag" href="/id/tag/supply-chain/">supply-chain</a> <a class="tag" href="/id/tag/popup-maker/">popup-maker</a></div>
+              <img class="cover" src="/assets/covers/popup-maker-poisoned-notice-feed.jpg" alt="Jangan Buka wp-admin: Feed Notifikasi Popup Maker yang Diracuni Memasang Backdoor">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Ada kalimat yang tidak ingin dibaca pemilik situs mana pun: cara paling aman menambal situsmu adalah dengan tidak login ke situs itu. Itulah saran untuk Popup Maker minggu lalu. Penyerang meracuni feed notifikasi resmi plugin tersebut, saluran kecil yang menampilkan &quot;community notices&quot; di dalam dashboard <span class="gterm" data-term="WordPress" data-def="Content management system (CMS) paling banyak dipakai di dunia — perangkat lunak yang menjalankan sebagian besar website, termasuk blog, toko online, dan situs perusahaan.">WordPress</span>, dan mengubah kunjungan admin biasa menjadi pemasangan <span class="gterm" data-term="backdoor" data-def="Jalan masuk tersembunyi ke sebuah sistem yang melewati autentikasi normal, ditanam penyerang (atau ditinggalkan developer) agar akses tetap ada melewati pergantian password dan pembersihan.">backdoor</span>. Tanpa klik link mencurigakan. Tanpa download apa pun. Membuka halaman wp-admin mana pun sambil login sebagai administrator adalah pemicunya.</p>
+<p>Popup Maker membuat jendela pop-up yang dipakai situs untuk signup newsletter dan pengumuman, dan instalasi aktifnya lebih dari 600.000. Menurut Wordfence, <span class="gterm" data-term="supply chain attack" data-def="Serangan yang mencapai target lewat pemasok, vendor, atau update software tepercaya, alih-alih menyerang target secara langsung.">supply chain attack</span> ini mengenai Popup Maker Core versi 1.17.1 sampai 1.24.0. Kira-kira separuh penggunanya masih di bawah versi 1.25 saat berita ini pecah, jadi populasi yang terekspos ada di kisaran 300.000 situs. Versi 1.25.0, yang rilis sejak 10 September 2026, tidak terdampak, karena versi itu menghapus mekanisme remote notice sepenuhnya.</p>
+<h2 id="notice-bukan-konten-kalau-bisa-menjalankan-code"><span class="hnum">01</span>Notice bukan konten kalau bisa menjalankan code</h2>
+<p>Versi lama Popup Maker mengambil notice dari server vendor dan menampilkannya di wp-admin. Plugin itu memang memfilter kontennya lewat sanitizer <code>wp_kses()</code> milik WordPress, tetapi allowlist kustomnya mengizinkan tag <code>&lt;script&gt;</code>. Satu izin itulah seluruh ceritanya. Notice yang boleh berisi script bukan lagi pengumuman; itu remote code yang bisa dikirim server vendor ke halaman paling berhak istimewa di situsmu, berjalan di browser siapa pun yang memegang <span class="gterm" data-term="session cookie" data-def="Cookie yang diterbitkan server setelah login agar browser bisa membuktikan ia memegang sesi terautentikasi pada request berikutnya; server biasanya menandatanganinya agar pemalsuan terdeteksi.">session cookie</span> admin.</p>
+<p>Seseorang menaruh notice berbahaya, ID 491648, di feed resmi dan menandainya global, sehingga muncul di setiap halaman admin. Script inline-nya memuat loader tahap kedua dari <code>wpopupmakerr[.]com</code>, domain mirip-miripan dari <code>wppopupmaker.com</code> yang asli. Analisis Wordfence atas salinan loader yang berhasil dipulihkan menunjukkan apa yang terjadi berikutnya, semuanya memakai session terautentikasi milik admin sendiri: ambil security token plugin-upload WordPress, download ZIP pilihan penyerang, upload dan aktifkan sebagai plugin, lalu kirim kredensial dan URL login tanpa password ke penyerang. Dengan endpoint yang tepat, loader itu juga bisa menulis PHP probe ke <code>wp-content/uploads</code>.</p>
+<p>Kasus ini terungkap lewat Arne De Meulenaere dari Blue Fox Marketing di Belgia, yang sedang menyelidiki situs klien dengan Popup Maker 1.20.5. Ia menemukan enam upload plugin, masing-masing tiga sampai delapan detik setelah seorang administrator membuka halaman wp-admin. Plugin yang ter-upload menamakan dirinya &quot;WP Uploads Manager&quot;. Plugin itu membuat akun administrator tersembunyi untuk <span class="gterm" data-term="persistence" data-def="Teknik yang dipakai penyerang agar tetap bertahan melewati reboot dan pembersihan — service, scheduled task, registry key — sehingga akses tetap ada setelah pijakan awal.">persistence</span>, memberi penyerang login tanpa password, file manager, dan eksekusi code PHP, serta bisa memperbaiki dirinya sendiri kalau dihapus. Yang menarik, file Popup Maker di situs terdampak cocok dengan checksum WordPress.org. Tidak ada yang diutak-atik di situsnya. Racunnya datang lewat feed tepercaya, persis seperti desainnya.</p>
+<h2 id="timeline-dan-kenapa-jendela-waktunya-penting"><span class="hnum">02</span>Timeline, dan kenapa jendela waktunya penting</h2>
+<p>Wordfence mencatat upload berbahaya pertama yang dilaporkan pada 13 Desember 2026 pukul 23:02 UTC, dan feed masih menyajikan notice 491648 saat diperiksa pukul 03:58 UTC pada 14 Desember. Founder Popup Maker, Daniel Iser, menulis di pernyataan vendor 16 Desember bahwa timnya menurunkan notice berbahaya terakhir yang diketahui pukul 18:27 UTC pada 14 Desember dan mengonfirmasi feed kosong semenit kemudian. Core 1.24.0 meng-cache notice sampai 12 jam, jadi salinan yang diambil tepat sebelum takedown bisa hidup sampai kira-kira 06:29 UTC pada 15 Desember. Vendor belum memastikan kapan notice berbahaya pertama tayang, atau bagaimana penyerang masuk ke feed itu sama sekali.</p>
+<p>Untuk situsmu sendiri, pertanyaannya sempit: apakah ada orang dengan akses admin yang memuat halaman wp-admin saat versi terdampak aktif, dari 13 Desember sampai kamu update? Pengunjung publik tidak pernah memicu script-nya. Admin yang me-refresh dashboard untuk update plugin lain, iya. Dan ini insiden kedua sejenisnya bulan ini: pada 6 Desember Wordfence menjelaskan pengiriman lewat notice beracun yang sama terhadap Kubio dan tujuh plugin ExtendThemes lainnya, juga berujung admin tersembunyi. Wordfence bilang tidak ada bukti yang menghubungkan keduanya ke penyerang yang sama, tetapi tekniknya jelas sedang beredar, karena ia memanfaatkan kebiasaan desain yang dimiliki separuh ekosistem plugin.</p>
+<h2 id="yang-harus-dilakukan-berurutan"><span class="hnum">03</span>Yang harus dilakukan, berurutan</h2>
+<p><strong>1. Update dari luar dashboard.</strong> Di versi terdampak, membuka wp-admin bisa menjalankan loader, jadi update masuk duluan, lewat panel hosting, atau dengan <span class="gterm" data-term="WP-CLI" data-def="Antarmuka baris perintah untuk WordPress — tool yang memungkinkan administrator mengelola situs, plugin, dan pengaturan dari terminal, bukan dari dashboard.">WP-CLI</span>:</p>
+<pre><code class="language-bash">wp --skip-plugins --skip-themes plugin update popup-maker --version=1.25.0</code></pre>
+<p>Versi 1.25.0 butuh WordPress 6.7 dan PHP 7.4. Kalau sebuah situs belum bisa memenuhinya, nonaktifkan Popup Maker dari luar wp-admin, misalnya dengan me-rename foldernya lewat SFTP, sampai bisa. Catat bahwa <code>--skip-plugins</code> tidak melewati must-use plugin, jadi backdoor yang terpasang sebagai mu-plugin akan tetap jalan; periksa <code>wp-content/mu-plugins</code> secara manual.</p>
+<p><strong>2. Simpan dulu, baru hapus, notice yang ter-cache.</strong> Plugin menyimpan notice yang diambil di sebuah <span class="gterm" data-term="transient" data-def="Di WordPress, nilai cache sementara yang disimpan dengan waktu kedaluwarsa, sering di tabel options database, agar data yang sudah diambil tidak perlu diminta lagi di setiap page load.">transient</span> bernama <code>pum_plugin_notices</code>. Lihat dulu sebelum menghapus, karena isinya adalah <span class="gterm" data-term="indicator of compromise" data-def="Bukti forensik — hash, IP, baris log, atau file — yang menunjukkan sebuah sistem pernah diserang atau dibobol.">indicator of compromise</span>: kecocokan dengan <code>491648</code> atau domain mirip-miripan itu berarti notice beracun sampai ke situs ini. Lalu hapus:</p>
+<pre><code class="language-bash">wp --skip-plugins --skip-themes transient delete pum_plugin_notices</code></pre>
+<p>Flush juga Redis atau Memcached kalau situs memakai persistent object cache. Tidak ada kecocokan bukan berarti situs bersih; transient-nya mungkin sudah kedaluwarsa.</p>
+<p><strong>3. Berburu di tempat yang tidak bisa dilihat dashboard.</strong> Plugin jahat itu menyembunyikan dirinya dan akun-akunnya, jadi layar Users dan Plugins tidak bisa dipercaya. Query database langsung untuk semua administrator, periksa folder <code>wp-content/plugins/wp-uploads-manager</code> dan file PHP liar di <code>wp-content/uploads</code>, dan minta access log dari 13 Desember ke host kamu, cari upload plugin beberapa detik setelah halaman admin dimuat. Update ke 1.25.0 tidak menghapus semua itu; ia hanya menutup jalur pengirimannya.</p>
+<p><strong>4. Kalau menemukan sesuatu, anggap password sudah diketahui.</strong> Loader itu mengirim kredensial ke penyerang. Snapshot dulu, lalu hapus user dan file jahat, reset semua password admin dan hosting dari perangkat bersih, logout semua session, dan generate ulang authentication keys dan salts di <code>wp-config.php</code>. Kalau situs menerima pembayaran atau kamu tidak punya baseline bersih, serahkan ke host atau incident responder.</p>
+<h2 id="pelajaran-di-balik-feed-ini"><span class="hnum">04</span>Pelajaran di balik feed ini</h2>
+<p>Setiap plugin yang menampilkan konten remote vendor di dalam wp-admin memintamu mempercayakan session admin-mu ke server vendor itu. Notice, banner upsell, panel &quot;what&#x27;s new&quot;: kalau salah satunya bisa membawa script, <span class="gterm" data-term="attack surface" data-def="The sum of all points (servers, apps, APIs, subdomains) that can be attacked from the outside.">attack surface</span> kamu mencakup infrastruktur yang tidak kamu kendalikan dan tidak bisa kamu audit, dan kompromi satu feed marketing menjadi kompromi setiap pelanggan yang login minggu itu. Perbaikan yang dirilis Popup Maker di September bukanlah filter yang lebih baik. Perbaikannya adalah menghapus feed-nya. Itulah standar yang harus dituntut dari plugin lain: notice harus berupa teks, ditampilkan inert, atau tidak diambil sama sekali. Sampai saat itu, dashboard yang kamu buka untuk memeriksa situsmu layak dicurigai sama seperti halaman lain yang menjalankan code orang lain.</p>
+<h2 id="sumber"><span class="hnum">05</span>Sumber</h2>
+<ul>
+<li>Wordfence - PSA: Supply Chain Compromise in Popup Maker via Poisoned Notification Feeds, Desember 2026 - https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/</li>
+<li>BleepingComputer - Hackers poison Popup Maker plugin feed to backdoor WordPress websites, 14 Desember 2026 - https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/</li>
+<li>WP in EU - Popup Maker Notice Feed Hijack: Update Outside wp-admin, Desember 2026 - https://wp.wpineu.com/popup-maker-notice-feed-hijack-update-outside-wp-admin/</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/nextjs-middleware-bypass-cve-2025-29927-audit/"><span class="dir">← sebelumnya</span><span class="t">Satu Header Melewati Gerbang Login: Audit Hands-On Bypass Middleware Next.js</span></a><span></span></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#notice-bukan-konten-kalau-bisa-menjalankan-code">Notice bukan konten kalau bisa menjalankan code</a></li><li style="margin-left:0px"><a href="#timeline-dan-kenapa-jendela-waktunya-penting">Timeline, dan kenapa jendela waktunya penting</a></li><li style="margin-left:0px"><a href="#yang-harus-dilakukan-berurutan">Yang harus dilakukan, berurutan</a></li><li style="margin-left:0px"><a href="#pelajaran-di-balik-feed-ini">Pelajaran di balik feed ini</a></li><li style="margin-left:0px"><a href="#sumber">Sumber</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>catatan keamanan dari sisi gelap internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="cari artikel…" aria-label="search">
+    <div class="search-hint">ketik minimal 2 huruf · esc untuk tutup · ctrl+k dari mana saja</div>
+    <div class="search-results" data-empty="nggak ketemu — coba kata kunci lain."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -913,5 +913,25 @@
   "transient": {
     "en": "In WordPress, a temporary cached value stored with an expiration time, often in the database options table, so fetched data does not have to be requested again on every page load.",
     "id": "Di WordPress, nilai cache sementara yang disimpan dengan waktu kedaluwarsa, sering di tabel options database, agar data yang sudah diambil tidak perlu diminta lagi di setiap page load."
+  },
+  "AGPL-3.0": {
+    "en": "A copyleft open-source license: anyone may use and modify the software, but modified versions offered over a network must also be released under the same license with source available.",
+    "id": "Lisensi open-source copyleft: siapa pun boleh memakai dan memodifikasi software-nya, tetapi versi modifikasi yang ditawarkan lewat jaringan juga harus dirilis dengan lisensi yang sama dan source tersedia."
+  },
+  "AI agent": {
+    "en": "Software that uses an AI model to plan and carry out multi-step tasks with tools - browsing, running commands, sending requests - rather than only answering questions.",
+    "id": "Software yang memakai model AI untuk merencanakan dan menjalankan tugas multi-langkah dengan tools - browsing, menjalankan perintah, mengirim request - bukan hanya menjawab pertanyaan."
+  },
+  "API route": {
+    "en": "A specific URL path an application exposes for programmatic access, such as /api/users; mapping routes is how a tester learns what an app can be asked to do.",
+    "id": "Path URL spesifik yang diekspos aplikasi untuk akses programatik, misalnya /api/users; memetakan route adalah cara tester mempelajari apa yang bisa diminta dari sebuah app."
+  },
+  "black-box testing": {
+    "en": "Testing a system from the outside with no knowledge of its internals - for a web app, given only its URL, the way a real external attacker would start.",
+    "id": "Menguji sistem dari luar tanpa pengetahuan soal internalnya - untuk web app, hanya diberi URL-nya, seperti cara penyerang eksternal sungguhan memulai."
+  },
+  "egress proxy": {
+    "en": "A checkpoint all outbound traffic from a sandbox must pass through, so the operator can restrict which hosts the sandboxed process is allowed to reach.",
+    "id": "Titik pemeriksaan yang harus dilewati semua trafik keluar dari sandbox, sehingga operator bisa membatasi host mana saja yang boleh dijangkau proses di dalam sandbox."
   }
 }

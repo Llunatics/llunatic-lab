@@ -4,7 +4,11 @@
 <title>llunatic-lab (id)</title><link>https://lab.llunaticsys.web.id/id/</link>
 <description>Catatan keamanan dari sisi gelap internet</description>
 <language>id</language>
-<item><title>Jangan Buka wp-admin: Feed Notifikasi Popup Maker yang Diracuni Memasang Backdoor</title>
+<item><title>OpenHack 2.1: AI Pentester yang Harus Membuktikan Dua Kali</title>
+            <link>https://lab.llunaticsys.web.id/id/artikel/openhack-2-1-pentest-reproduction-gate/</link>
+            <description>OpenHack 2.1, dirilis 18 Desember 2026 dengan lisensi AGPL-3.0, menambah mode pentest yang menyerang web app yang sedang berjalan dari sandbox Docker - dan sebuah temuan hanya dihitung setelah agent kedua berhasil mereproduksinya dan script bukti mendemonstrasikannya. Keunggulan benchmark-nya adalah aritmetika nyata di test suite buatannya sendiri, dan justru karena itu layak dibaca dengan teliti.</description>
+            <pubDate>Wed, 23 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/openhack-2-1-pentest-reproduction-gate/</guid></item><item><title>Jangan Buka wp-admin: Feed Notifikasi Popup Maker yang Diracuni Memasang Backdoor</title>
             <link>https://lab.llunaticsys.web.id/id/artikel/popup-maker-poisoned-notice-feed/</link>
             <description>Penyerang meracuni feed notifikasi resmi Popup Maker, plugin WordPress dengan lebih dari 600.000 instalasi, sehingga sebuah notice di dashboard menjalankan JavaScript di browser admin dan memasang plugin backdoor. Perbaikannya adalah versi 1.25.0, dan jebakannya: kamu harus memasangnya tanpa membuka wp-admin.</description>
             <pubDate>Mon, 21 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/id/artikel/optimizely-supply-chain-attack-178-sites/</link>
             <description>Pada 16 November 2026, pengunjung Zoom, BBC, HSBC, IKEA, dan 174 situs besar lainnya disuguhi malware — bukan karena perusahaan-perusahaan itu diretas, melainkan karena satu tool A/B testing yang mereka semua percayai berhasil dibobol. Begini cara satu script beracun menjangkau jutaan browser dalam 19 jam.</description>
             <pubDate>Fri, 20 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/optimizely-supply-chain-attack-178-sites/</guid></item><item><title>Codex Security CLI: Pemindai Open-Source OpenAI yang Menemukan, Memvalidasi, dan Memperbaiki Bug</title>
-            <link>https://lab.llunaticsys.web.id/id/artikel/codex-security-cli/</link>
-            <description>Codex Security CLI dari OpenAI memindai repo kamu, memperdebatkan temuannya sendiri sampai hanya yang asli yang tersisa, lalu menyusun patch dan memeriksanya ulang. Versi 0.10.0 baru saja membuatnya bisa dilanjutkan, dibatasi biayanya, dan siap CI — begini cara menjalankannya, plus dua hal yang tidak boleh dilewatkan.</description>
-            <pubDate>Wed, 18 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/codex-security-cli/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/optimizely-supply-chain-attack-178-sites/</guid></item>
 </channel>
 </rss>

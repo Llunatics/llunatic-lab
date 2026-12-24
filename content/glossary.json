@@ -933,5 +933,41 @@
   "egress proxy": {
     "en": "A checkpoint all outbound traffic from a sandbox must pass through, so the operator can restrict which hosts the sandboxed process is allowed to reach.",
     "id": "Titik pemeriksaan yang harus dilewati semua trafik keluar dari sandbox, sehingga operator bisa membatasi host mana saja yang boleh dijangkau proses di dalam sandbox."
+  },
+  "ITSM": {
+    "en": "IT Service Management: the software and processes a service desk uses to handle tickets, assets, and requests. Cloud ITSM platforms integrate with email and identity systems, so they often store powerful credentials.",
+    "id": "IT Service Management: software dan proses yang dipakai service desk untuk menangani tiket, aset, dan permintaan. Platform ITSM cloud terintegrasi dengan email dan sistem identitas, sehingga sering menyimpan kredensial yang sangat berkuasa."
+  },
+  "client secret": {
+    "en": "A password-like secret an application uses to prove its identity when signing in to a platform such as Microsoft Entra ID. Anyone holding it can sign in as that application until it is rotated or expires.",
+    "id": "Rahasia mirip password yang dipakai aplikasi untuk membuktikan identitasnya saat sign-in ke platform seperti Microsoft Entra ID. Siapa pun yang memegangnya bisa sign-in sebagai aplikasi itu sampai secret dirotasi atau kedaluwarsa."
+  },
+  "Entra ID": {
+    "en": "Microsoft's cloud identity platform (formerly Azure Active Directory) that manages users, applications, and service principals for Microsoft 365 and Azure tenants.",
+    "id": "Platform identitas cloud Microsoft (sebelumnya Azure Active Directory) yang mengelola pengguna, aplikasi, dan service principal untuk tenant Microsoft 365 dan Azure."
+  },
+  "service principal": {
+    "en": "The identity an application uses inside a tenant such as Microsoft Entra ID. It signs in with its own secret or certificate and acts with the permissions granted to it, with no human user or MFA involved.",
+    "id": "Identitas yang dipakai aplikasi di dalam tenant seperti Microsoft Entra ID. Ia sign-in dengan secret atau sertifikatnya sendiri dan bertindak memakai izin yang diberikan kepadanya, tanpa pengguna manusia dan tanpa MFA."
+  },
+  "agentic offensive framework": {
+    "en": "Tooling that uses AI agents to automate offensive security work - reconnaissance, credential abuse, and movement between systems - at machine speed, usually steered by a human operator.",
+    "id": "Peralatan yang memakai AI agent untuk mengotomatisasi pekerjaan ofensif keamanan - reconnaissance, penyalahgunaan kredensial, dan perpindahan antar sistem - dengan kecepatan mesin, biasanya tetap diarahkan operator manusia."
+  },
+  "Microsoft Graph": {
+    "en": "Microsoft's unified API for Microsoft 365 and Entra ID data: users, roles, mailboxes, calendars, devices, and more. An application with broad Graph permissions can read a large part of a tenant.",
+    "id": "API terpadu Microsoft untuk data Microsoft 365 dan Entra ID: pengguna, role, mailbox, kalender, perangkat, dan lainnya. Aplikasi dengan izin Graph yang luas bisa membaca sebagian besar isi tenant."
+  },
+  "credential rotation": {
+    "en": "Replacing a secret, password, or key with a new value and invalidating the old one, so a stolen copy stops working. It does not remove separate credentials an attacker may have created.",
+    "id": "Mengganti secret, password, atau key dengan nilai baru dan menonaktifkan yang lama, sehingga salinan yang dicuri tidak bisa dipakai lagi. Rotasi tidak menghapus kredensial terpisah yang mungkin dibuat penyerang."
+  },
+  "Conditional Access": {
+    "en": "Microsoft Entra ID policies that allow or block sign-ins based on conditions such as source network, device state, or risk. It can also restrict workload identities to approved source addresses.",
+    "id": "Kebijakan Microsoft Entra ID yang mengizinkan atau memblokir sign-in berdasarkan kondisi seperti jaringan asal, status perangkat, atau risiko. Kebijakan ini juga bisa membatasi workload identity hanya dari alamat asal yang disetujui."
+  },
+  "workload identity": {
+    "en": "The identity of a non-human workload - an application, service, or script - used to authenticate to other systems. Unlike user accounts, it typically has no MFA and signs in unattended.",
+    "id": "Identitas beban kerja non-manusia - aplikasi, layanan, atau script - yang dipakai untuk autentikasi ke sistem lain. Berbeda dari akun pengguna, identitas ini biasanya tanpa MFA dan sign-in tanpa pengawasan."
   }
 }

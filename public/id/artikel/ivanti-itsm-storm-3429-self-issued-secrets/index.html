@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotasi Secret-nya, Penyusupnya Tetap Tinggal: Storm-3429 dan Breach Ivanti ITSM — llunatic-lab</title>
+<meta name="description" content="Penyerang mencapai database kredensial integrasi yang disimpan pelanggan di service desk cloud Ivanti, lalu sign-in ke tenant Microsoft pelanggan sebagai aplikasi tepercaya. Pelajaran paling tajamnya bukan pencuriannya - melainkan bahwa di beberapa tenant penyerang menerbitkan secret barunya sendiri, sehingga merotasi secret yang dicuri tidak mengusir siapa pun.">
+<meta property="og:title" content="Rotasi Secret-nya, Penyusupnya Tetap Tinggal: Storm-3429 dan Breach Ivanti ITSM">
+<meta property="og:description" content="Penyerang mencapai database kredensial integrasi yang disimpan pelanggan di service desk cloud Ivanti, lalu sign-in ke tenant Microsoft pelanggan sebagai aplikasi tepercaya. Pelajaran paling tajamnya bukan pencuriannya - melainkan bahwa di beberapa tenant penyerang menerbitkan secret barunya sendiri, sehingga merotasi secret yang dicuri tidak mengusir siapa pun.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/ivanti-itsm-storm-3429-self-issued-secrets.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/id/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/id/arsip/">Arsip</a>
+      <a href="/id/tentang/">Tentang</a>
+      <a class="lang-toggle" href="/artikel/ivanti-itsm-storm-3429-self-issued-secrets/">EN</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>artikel</div>
+              <h1>Rotasi Secret-nya, Penyusupnya Tetap Tinggal: Storm-3429 dan Breach Ivanti ITSM</h1>
+              <div class="meta"><span>25 Desember 2026</span><span>·</span>
+              <span>6 mnt baca</span><a class="tag" href="/id/tag/case-breakdown/">case-breakdown</a> <a class="tag" href="/id/tag/ivanti/">ivanti</a> <a class="tag" href="/id/tag/entra-id/">entra-id</a> <a class="tag" href="/id/tag/supply-chain/">supply-chain</a></div>
+              <img class="cover" src="/assets/covers/ivanti-itsm-storm-3429-self-issued-secrets.jpg" alt="Rotasi Secret-nya, Penyusupnya Tetap Tinggal: Storm-3429 dan Breach Ivanti ITSM">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Setiap rencana incident response punya momen yang memuaskan: kredensial yang dicuri ketemu, dirotasi, dan kunci penyusup berhenti bekerja. Breach <span class="gterm" data-term="ITSM" data-def="IT Service Management: software dan proses yang dipakai service desk untuk menangani tiket, aset, dan permintaan. Platform ITSM cloud terintegrasi dengan email dan sistem identitas, sehingga sering menyimpan kredensial yang sangat berkuasa.">ITSM</span> Ivanti adalah studi kasus kenapa momen itu bisa jadi ilusi. Di beberapa tenant pelanggan, penyerang memakai kunci curian itu untuk mencetak kunci baru miliknya sendiri - dan kunci baru itu tetap hidup setelah kunci aslinya dirotasi.</p>
+<h2 id="apa-yang-terjadi"><span class="hnum">01</span>Apa yang terjadi</h2>
+<p>Platform IT Service Management cloud milik Ivanti adalah service desk yang oleh banyak organisasi dihubungkan ke segala hal: email, identity, chat, database, dan tools vendor lain. Agar integrasi itu jalan, pelanggan menyimpan kredensial di platform tersebut - <span class="gterm" data-term="client secret" data-def="Rahasia mirip password yang dipakai aplikasi untuk membuktikan identitasnya saat sign-in ke platform seperti Microsoft Entra ID. Siapa pun yang memegangnya bisa sign-in sebagai aplikasi itu sampai secret dirotasi atau kedaluwarsa.">client secret</span>, <span class="gterm" data-term="API token" data-def="String rahasia panjang yang diberikan aplikasi kepada pengguna atau layanan agar script dan integrasi bisa memanggil API-nya tanpa password; siapa pun yang memegangnya bisa bertindak sebagai akun itu sampai token dicabut.">API token</span>, password bind account, sampai private key sertifikat.</p>
+<p>Ivanti pertama mencatat aktivitas mencurigakan di satu environment cloud pada 17 Desember 2026. Pada 20 Desember, login mencurigakan terlihat di environment lain, awalnya dari Hong Kong, Tiongkok daratan, dan Singapura. Pada 21 Desember, Ivanti menangguhkan semua environment ITSM cloud dan menghentikan layanan VPN, BIDS, dan Anonymous User sebagai langkah pencegahan. Tidak ada estimasi waktu pemulihan, dan Ivanti menyatakan sifat serangan ini membuat failover ke infrastruktur disaster recovery tidak memungkinkan.</p>
+<p>Inti insidennya adalah sebuah database. Ivanti mengonfirmasi penyerang mengakses database yang menyimpan kredensial yang dibagikan pelanggan ke layanan hosted tersebut. Pada 22 Desember pesannya dipertegas: kredensial yang dibagikan semua pelanggan komersial ITSM cloud harus dianggap compromised dan dirotasi, dan ratusan pelanggan melaporkan percobaan eksploitasi memakai kredensial itu. Ivanti menyatakan tidak melihat kompromi data tiket di dalam ITSM kecuali pada satu pelanggan, yang sudah dihubungi langsung. Ivanti juga menyatakan saat ini tidak percaya ada celah <span class="gterm" data-term="zero-day" data-def="A security flaw unknown to the public and the vendor — no patch exists when it&#x27;s exploited.">zero-day</span> yang dipakai; serangan ini menyalahgunakan fungsi sah produk, digerakkan tooling AI otomatis termasuk framework bernama ARTEX.</p>
+<h2 id="sisi-tenant-storm-3429"><span class="hnum">02</span>Sisi tenant: Storm-3429</h2>
+<p>Microsoft melacak aktivitas lanjutan di tenant pelanggan dengan nama Storm-3429, sebutan untuk klaster aktivitas yang sedang muncul, bukan atribusi ke aktor tertentu. Sign-in sukses paling awal yang diamati Microsoft terjadi pukul 08:13 UTC pada 18 Desember 2026, ke aplikasi bernama &quot;Ivanti Entra ID Connector&quot; di tenant <span class="gterm" data-term="Entra ID" data-def="Platform identitas cloud Microsoft (sebelumnya Azure Active Directory) yang mengelola pengguna, aplikasi, dan service principal untuk tenant Microsoft 365 dan Azure.">Entra ID</span> salah satu pelanggan.</p>
+<p>Detail itu penting. Integrasi seperti ini adalah <span class="gterm" data-term="service principal" data-def="Identitas yang dipakai aplikasi di dalam tenant seperti Microsoft Entra ID. Ia sign-in dengan secret atau sertifikatnya sendiri dan bertindak memakai izin yang diberikan kepadanya, tanpa pengguna manusia dan tanpa MFA.">service principal</span>: aplikasi sign-in sebagai dirinya sendiri, memakai client secret miliknya, di dalam izin yang diberikan pelanggan. Tidak ada pengguna, tidak ada prompt password, dan tidak ada tantangan <span class="gterm" data-term="MFA" data-def="Multi-Factor Authentication — layered verification beyond a password, e.g. OTP codes or hardware keys.">MFA</span> yang bisa gagal. Siapa pun yang memegang secret itu, di mata tenant, adalah aplikasi tepercaya tersebut. Microsoft menilai penyerang memakai <span class="gterm" data-term="agentic offensive framework" data-def="Peralatan yang memakai AI agent untuk mengotomatisasi pekerjaan ofensif keamanan - reconnaissance, penyalahgunaan kredensial, dan perpindahan antar sistem - dengan kecepatan mesin, biasanya tetap diarahkan operator manusia.">agentic offensive framework</span> untuk mengotomatisasi pekerjaan ini dalam skala besar, menggabungkan kredensial aplikasi curian dengan tooling berbasis AI sehingga reconnaissance dan akses tidak butuh sign-in interaktif sama sekali.</p>
+<p>Setelah masuk, penyerang memakai <span class="gterm" data-term="Microsoft Graph" data-def="API terpadu Microsoft untuk data Microsoft 365 dan Entra ID: pengguna, role, mailbox, kalender, perangkat, dan lainnya. Aplikasi dengan izin Graph yang luas bisa membaca sebagian besar isi tenant.">Microsoft Graph</span> untuk memetakan pengguna, role, dan aplikasi, plus managed device bila izinnya memungkinkan. Mailbox dicari isinya untuk password dan secret, dan pesan-pesan tertentu diambil. Bila aplikasi yang dikompromikan juga punya hak Azure, penyerang melangkah lebih jauh: mengambil storage account key dan kredensial admin Azure Kubernetes Service, serta mencoba me-list isi Key Vault - langkah yang mengembalikan nama dan atribut, bukan nilai secret, tapi tetap memberi tahu penyerang persis di mana barang berharganya berada.</p>
+<p>Lalu datang langkah yang mendefinisikan kasus ini. Antara 18 dan 21 Desember, di banyak tenant, penyerang menambahkan client secret dan sertifikat miliknya sendiri ke aplikasi dan service principal lain, lalu sign-in memakai beberapa di antaranya. Microsoft mencocokkan sign-in berikutnya dengan kredensial tambahan itu; secret tambahannya diset kedaluwarsa Desember 2028, sertifikatnya Januari 2027. Itu <span class="gterm" data-term="persistence" data-def="Teknik yang dipakai penyerang agar tetap bertahan melewati reboot dan pembersihan — service, scheduled task, registry key — sehingga akses tetap ada setelah pijakan awal.">persistence</span> dengan sumbu dua tahun, ditanam di aplikasi yang tidak ada hubungannya dengan Ivanti.</p>
+<h2 id="kenapa-rotasi-saja-gagal-di-sini"><span class="hnum">03</span>Kenapa rotasi saja gagal di sini</h2>
+<p><span class="gterm" data-term="credential rotation" data-def="Mengganti secret, password, atau key dengan nilai baru dan menonaktifkan yang lama, sehingga salinan yang dicuri tidak bisa dipakai lagi. Rotasi tidak menghapus kredensial terpisah yang mungkin dibuat penyerang.">Credential rotation</span> menjawab pertanyaan &quot;apakah penyerang masih bisa memakai kunci yang ia curi?&quot; Ia tidak menjawab &quot;kunci apa saja yang sekarang ada padahal minggu lalu tidak ada?&quot; Kalau penyerang menambahkan secret ke aplikasi lain yang tidak terkait, merotasi semua kredensial Ivanti membiarkan secret itu tetap valid penuh. Logika yang sama berlaku ke hilir: storage account key yang sudah diambil tetap valid sampai di-regenerate, dan kredensial admin AKS tetap valid sampai dirotasi, apa pun yang terjadi pada aplikasi Entra yang mengambilnya.</p>
+<p>Ada asimetri kedua. Aplikasi-aplikasi ini adalah registrasi single-tenant yang hidup di tenant masing-masing pelanggan, jadi Ivanti tidak bisa menonaktifkannya atau merotasi secret-nya atas nama pelanggan. Vendor bisa mematikan cloud-nya; hanya pelanggan yang bisa membersihkan tenant-nya sendiri. Dan karena sign-in-nya adalah sign-in aplikasi, tripwire yang biasa - log sign-in pengguna, alert MFA - tidak pernah berbunyi. Defender yang hanya mengawasi manusia tidak akan melihat apa-apa.</p>
+<h2 id="yang-harus-dilakukan-kalau-kamu-menyimpan-secret-di-ivanti-itsm-cloud"><span class="hnum">04</span>Yang harus dilakukan kalau kamu menyimpan secret di Ivanti ITSM cloud</h2>
+<ol>
+<li><strong>Rotasi semua yang pernah dibagikan, sesuai urutan Ivanti.</strong> Mulai dari email dan kolaborasi, lalu identity and access management, baru sisanya. Daftarnya mencapai sekitar 30 jenis kredensial: secret Exchange dan Graph, key service account Gmail, password mailbox, client secret Entra ID dan <span class="gterm" data-term="OAuth" data-def="Standar otorisasi yang memungkinkan satu layanan mengakses layanan lain atas nama Anda (mis. add-in membaca mailbox) memakai token berlingkup terbatas, tanpa pernah melihat password Anda.">OAuth</span>, private key sertifikat ADFS/SAML, password bind LDAP dan Active Directory, plus token GitHub, Jira, SAP, Salesforce, database, webhook, dan lainnya. Jangan menunggu layanannya kembali; nilai baru dimasukkan saat layanan pulih.</li>
+<li><strong>Buru kredensial terbitan sendiri di seluruh tenant.</strong> Periksa audit log Entra sejak 17 Desember untuk client secret baru, sertifikat, pemberian izin, dan perubahan ownership di aplikasi mana pun, bukan hanya yang terkait Ivanti. Hapus apa pun yang tidak dibuat timmu. Perhatikan khusus secret yang kedaluwarsa sekitar Desember 2028 dan sertifikat yang kedaluwarsa sekitar Januari 2027.</li>
+<li><strong>Periksa sign-in service principal, bukan sign-in pengguna.</strong> Cari aplikasi integrasi Ivanti yang autentikasi dari negara baru atau range cloud hosting, dan perlakukan percobaan gagal yang diikuti sukses sebagai petunjuk prioritas. Ivanti menyarankan trafik masuk yang tampak berasal dari ITSM, terutama trafik service principal, dianggap berbahaya dan diblokir selama layanan ditangguhkan.</li>
+<li><strong>Cek apa yang diminta ke Graph dan Azure.</strong> Cari panggilan tidak biasa ke users, directory roles, dan mail folders, akses mailbox pada akun service desk dan IT support, serta pengambilan storage key atau kredensial AKS. Regenerate key dan rotasi kredensial cluster bila panggilan itu berhasil.</li>
+<li><strong>Kecilkan blast radius untuk kejadian berikutnya.</strong> Terapkan <span class="gterm" data-term="least privilege" data-def="Prinsip keamanan bahwa setiap akun, proses, atau layanan hanya boleh memegang akses minimum yang dibutuhkan untuk pekerjaannya — tidak lebih.">least privilege</span> pada izin integrasi - service desk jarang butuh baca mail se-tenant - dan pertimbangkan <span class="gterm" data-term="Conditional Access" data-def="Kebijakan Microsoft Entra ID yang mengizinkan atau memblokir sign-in berdasarkan kondisi seperti jaringan asal, status perangkat, atau risiko. Kebijakan ini juga bisa membatasi workload identity hanya dari alamat asal yang disetujui.">Conditional Access</span> untuk <span class="gterm" data-term="workload identity" data-def="Identitas beban kerja non-manusia - aplikasi, layanan, atau script - yang dipakai untuk autentikasi ke sistem lain. Berbeda dari akun pengguna, identitas ini biasanya tanpa MFA dan sign-in tanpa pengawasan.">workload identity</span> agar service principal hanya bisa sign-in dari alamat asal yang disetujui. Utamakan kredensial berumur pendek dan buat alert untuk penambahan kredensial ke aplikasi; satu event itulah titik serangan ini mengubah akses menjadi tempat tinggal.</li>
+</ol>
+<h2 id="kesimpulan"><span class="hnum">05</span>Kesimpulan</h2>
+<p>Kasus ini tidak membutuhkan exploit yang spektakuler. Satu vendor memegang simpanan terkonsentrasi kunci milik perusahaan lain, framework otomatis membelanjakannya dengan cepat, dan identitas aplikasi - identitas paling sunyi di tenant mana pun - membawa penyerang melewati kontrol yang dirancang untuk manusia. Pelajaran yang awet adalah soal pengusiran: setelah pencurian kredensial integrasi apa pun, unit pembersihannya bukan secret yang dicuri. Unitnya adalah setiap kredensial, key, dan grant yang dibuat selama penyerang memegangnya. Rotasi secret-nya, tentu. Lalu cari secret yang diterbitkan penyusup untuk dirinya sendiri.</p>
+<h2 id="sumber"><span class="hnum">06</span>Sumber</h2>
+<ul>
+<li>Microsoft Threat Intelligence dan Microsoft Defender Experts, &quot;Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access&quot;, 22 Desember 2026, diringkas The Hacker News - https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html</li>
+<li>Beazley Security, &quot;Emerging Threat: Ivanti Cloud IT Service Management Breach Exposes Customer Integration Credentials&quot;, 22 Desember 2026 - https://labs.beazley.security/advisories/BSL-A1275</li>
+<li>The Register, &quot;Ivanti down and out: Pulls IT service management cloud offline after AI-powered attack&quot;, 22 Desember 2026 - https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108</li>
+<li>Cloud Security Alliance Labs, &quot;Rotated but Still Resident: Storm-3429&#x27;s Self-Issued Entra App Secrets&quot;, Desember 2026 - https://labs.cloudsecurityalliance.org/research/csa-research-note-storm3429-ivanti-itsm-entra-app-secret-per/</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/openhack-2-1-pentest-reproduction-gate/"><span class="dir">← sebelumnya</span><span class="t">OpenHack 2.1: AI Pentester yang Harus Membuktikan Dua Kali</span></a><span></span></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#apa-yang-terjadi">Apa yang terjadi</a></li><li style="margin-left:0px"><a href="#sisi-tenant-storm-3429">Sisi tenant: Storm-3429</a></li><li style="margin-left:0px"><a href="#kenapa-rotasi-saja-gagal-di-sini">Kenapa rotasi saja gagal di sini</a></li><li style="margin-left:0px"><a href="#yang-harus-dilakukan-kalau-kamu-menyimpan-secret-di-ivanti-itsm-cloud">Yang harus dilakukan kalau kamu menyimpan secret di Ivanti ITSM cloud</a></li><li style="margin-left:0px"><a href="#kesimpulan">Kesimpulan</a></li><li style="margin-left:0px"><a href="#sumber">Sumber</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>catatan keamanan dari sisi gelap internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="cari artikel…" aria-label="search">
+    <div class="search-hint">ketik minimal 2 huruf · esc untuk tutup · ctrl+k dari mana saja</div>
+    <div class="search-results" data-empty="nggak ketemu — coba kata kunci lain."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotate the Secret, Keep the Intruder: Storm-3429 and the Ivanti ITSM Breach — llunatic-lab</title>
+<meta name="description" content="Attackers reached a database of integration credentials that customers had stored in Ivanti&#x27;s cloud service desk, then signed in to customer Microsoft tenants as trusted applications. The sharpest lesson is not the theft - it is that in several tenants the actor issued its own new secrets, so rotating the stolen one does not evict anyone.">
+<meta property="og:title" content="Rotate the Secret, Keep the Intruder: Storm-3429 and the Ivanti ITSM Breach">
+<meta property="og:description" content="Attackers reached a database of integration credentials that customers had stored in Ivanti&#x27;s cloud service desk, then signed in to customer Microsoft tenants as trusted applications. The sharpest lesson is not the theft - it is that in several tenants the actor issued its own new secrets, so rotating the stolen one does not evict anyone.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/ivanti-itsm-storm-3429-self-issued-secrets.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/arsip/">Archive</a>
+      <a href="/tentang/">About</a>
+      <a class="lang-toggle" href="/id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/">ID</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>article</div>
+              <h1>Rotate the Secret, Keep the Intruder: Storm-3429 and the Ivanti ITSM Breach</h1>
+              <div class="meta"><span>25 December 2026</span><span>·</span>
+              <span>7 min read</span><a class="tag" href="/tag/case-breakdown/">case-breakdown</a> <a class="tag" href="/tag/ivanti/">ivanti</a> <a class="tag" href="/tag/entra-id/">entra-id</a> <a class="tag" href="/tag/supply-chain/">supply-chain</a></div>
+              <img class="cover" src="/assets/covers/ivanti-itsm-storm-3429-self-issued-secrets.jpg" alt="Rotate the Secret, Keep the Intruder: Storm-3429 and the Ivanti ITSM Breach">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Every incident response plan has a satisfying moment: you find the stolen credential, you rotate it, and the intruder&#x27;s key stops working. The Ivanti <span class="gterm" data-term="ITSM" data-def="IT Service Management: the software and processes a service desk uses to handle tickets, assets, and requests. Cloud ITSM platforms integrate with email and identity systems, so they often store powerful credentials.">ITSM</span> breach is a case study in why that moment can be an illusion. In several customer tenants, the attacker used the stolen key to mint new keys of its own - and those survive rotation of the original.</p>
+<h2 id="what-happened"><span class="hnum">01</span>What happened</h2>
+<p>Ivanti&#x27;s cloud-hosted IT Service Management platform is the service desk many organizations wire into everything else: email, identity, chat, databases, other vendors&#x27; tools. To make those integrations work, customers store credentials in the platform - <span class="gterm" data-term="client secret" data-def="A password-like secret an application uses to prove its identity when signing in to a platform such as Microsoft Entra ID. Anyone holding it can sign in as that application until it is rotated or expires.">client secret</span>s, <span class="gterm" data-term="API token" data-def="A long secret string an application gives a user or service so scripts and integrations can call its API without a password; anyone holding it can act as that account until it is revoked.">API token</span>s, bind-account passwords, certificate private keys.</p>
+<p>Ivanti first recorded suspicious activity in one cloud environment on 17 December 2026. By 20 December it was seeing suspicious logins across additional environments, initially from Hong Kong, mainland China, and Singapore. On 21 December it suspended all ITSM cloud environments and stopped its VPN, BIDS, and Anonymous User services as a precaution. There was no estimated restoration time, and Ivanti said the nature of the attack ruled out failing over to its disaster recovery infrastructure.</p>
+<p>The core of the incident is a database. Ivanti confirmed that attackers accessed a database storing credentials customers had shared with the hosted service. On 22 December it sharpened the message: credentials shared by all commercial ITSM cloud customers should be considered compromised and rotated, and hundreds of customers had reported attempted exploitation using them. Ivanti said it had not observed compromise of ticket data inside ITSM except for one customer, whom it contacted directly. It also said it does not currently believe a <span class="gterm" data-term="zero-day" data-def="A security flaw unknown to the public and the vendor — no patch exists when it&#x27;s exploited.">zero-day</span> vulnerability was used; the attack abused legitimate product functionality, driven by automated AI tooling including a framework called ARTEX.</p>
+<h2 id="the-tenant-side-storm-3429"><span class="hnum">02</span>The tenant side: Storm-3429</h2>
+<p>Microsoft tracked the follow-on activity inside customer tenants as Storm-3429, a name for an emerging cluster rather than an attributed actor. The earliest successful sign-in Microsoft observed was at 08:13 UTC on 18 December 2026, against an application named &quot;Ivanti Entra ID Connector&quot; in one customer&#x27;s <span class="gterm" data-term="Entra ID" data-def="Microsoft&#x27;s cloud identity platform (formerly Azure Active Directory) that manages users, applications, and service principals for Microsoft 365 and Azure tenants.">Entra ID</span> tenant.</p>
+<p>That detail matters. An integration like this is a <span class="gterm" data-term="service principal" data-def="The identity an application uses inside a tenant such as Microsoft Entra ID. It signs in with its own secret or certificate and acts with the permissions granted to it, with no human user or MFA involved.">service principal</span>: the application signs in as itself, with its own client secret, inside the permissions the customer granted it. There is no user, no password prompt, and no <span class="gterm" data-term="MFA" data-def="Multi-Factor Authentication — layered verification beyond a password, e.g. OTP codes or hardware keys.">MFA</span> challenge to fail. Whoever holds the secret simply is the trusted application, as far as the tenant is concerned. Microsoft assesses that the actor used an <span class="gterm" data-term="agentic offensive framework" data-def="Tooling that uses AI agents to automate offensive security work - reconnaissance, credential abuse, and movement between systems - at machine speed, usually steered by a human operator.">agentic offensive framework</span> to automate the work at scale, combining the stolen application credentials with AI-enabled tooling so reconnaissance and access needed no interactive sign-ins at all.</p>
+<p>Once inside, the actor used <span class="gterm" data-term="Microsoft Graph" data-def="Microsoft&#x27;s unified API for Microsoft 365 and Entra ID data: users, roles, mailboxes, calendars, devices, and more. An application with broad Graph permissions can read a large part of a tenant.">Microsoft Graph</span> to map users, roles, and applications, plus managed devices where permissions allowed. It searched mailboxes for passwords and secrets and retrieved selected messages. Where the compromised application also had Azure rights, it went further: retrieving storage account keys and Azure Kubernetes Service cluster admin credentials, and attempting to list Key Vault contents - a step that returns names and attributes, not secret values, but still tells an attacker exactly where the valuable things live.</p>
+<p>Then comes the move that defines this case. Between 18 and 21 December, in multiple tenants, the actor added its own client secrets and certificates to other applications and service principals, and later signed in with several of them. Microsoft matched later sign-ins to the added credentials; the added secrets were set to expire in December 2028, the certificates in January 2027. That is <span class="gterm" data-term="persistence" data-def="Techniques an attacker uses to survive reboots and cleanup — services, scheduled tasks, registry keys — so access remains after the initial foothold.">persistence</span> with a two-year fuse, planted in applications that have nothing to do with Ivanti.</p>
+<h2 id="why-rotation-alone-fails-here"><span class="hnum">03</span>Why rotation alone fails here</h2>
+<p><span class="gterm" data-term="credential rotation" data-def="Replacing a secret, password, or key with a new value and invalidating the old one, so a stolen copy stops working. It does not remove separate credentials an attacker may have created.">Credential rotation</span> answers the question &quot;can the attacker still use the key they stole?&quot; It does not answer &quot;what keys exist now that did not exist last week?&quot; If the actor added a secret to an unrelated application, rotating every Ivanti credential leaves that secret fully valid. The same logic applies downstream: a retrieved storage account key stays valid until it is regenerated, and AKS admin credentials stay valid until they are rotated, regardless of what happens to the Entra application that fetched them.</p>
+<p>There is a second asymmetry. These are single-tenant application registrations living in each customer&#x27;s own tenant, so Ivanti cannot disable them or rotate their secrets on the customer&#x27;s behalf. The vendor can take its cloud offline; only the customer can clean its own tenant. And because the sign-ins are application sign-ins, the usual tripwires - user sign-in logs, MFA alerts - never fire. Defenders who only watch people will see nothing.</p>
+<h2 id="what-to-do-if-you-stored-secrets-in-ivanti-itsm-cloud"><span class="hnum">04</span>What to do if you stored secrets in Ivanti ITSM cloud</h2>
+<ol>
+<li><strong>Rotate everything you shared, in Ivanti&#x27;s order.</strong> Start with email and collaboration, then identity and access management, then the rest. The list runs to roughly 30 credential types: Exchange and Graph secrets, Gmail service-account keys, mailbox passwords, Entra ID and <span class="gterm" data-term="OAuth" data-def="An authorization standard that lets one service access another on your behalf (e.g. an add-in reading your mailbox) using scoped tokens, without ever seeing your password.">OAuth</span> client secrets, ADFS/SAML certificate private keys, LDAP and Active Directory bind passwords, plus tokens for GitHub, Jira, SAP, Salesforce, databases, webhooks, and more. Do not wait for the service to come back; enter new values when it returns.</li>
+<li><strong>Hunt for self-issued credentials across the whole tenant.</strong> Review Entra audit logs from 17 December onward for new client secrets, certificates, permission grants, and ownership changes on any application, not just Ivanti-linked ones. Delete anything your team did not create. Pay special attention to secrets expiring around December 2028 and certificates expiring around January 2027.</li>
+<li><strong>Review service principal sign-ins, not user sign-ins.</strong> Look for Ivanti integration apps authenticating from new countries or cloud-hosting ranges, and treat a failed attempt followed by a success as a priority lead. Ivanti advised treating inbound traffic that appears to come from ITSM, especially service principal traffic, as malicious and blocking it while the service is suspended.</li>
+<li><strong>Check what Graph and Azure were asked to do.</strong> Look for unusual calls to users, directory roles, and mail folders, mailbox access on service desk and IT support accounts, and any storage key or AKS credential retrieval. Regenerate keys and rotate cluster credentials if those calls succeeded.</li>
+<li><strong>Shrink the blast radius for next time.</strong> Apply <span class="gterm" data-term="least privilege" data-def="The security principle that every account, process, or service should hold only the minimum access needed to do its job — nothing more.">least privilege</span> to integration permissions - a service desk rarely needs tenant-wide mail read - and consider <span class="gterm" data-term="Conditional Access" data-def="Microsoft Entra ID policies that allow or block sign-ins based on conditions such as source network, device state, or risk. It can also restrict workload identities to approved source addresses.">Conditional Access</span> for <span class="gterm" data-term="workload identity" data-def="The identity of a non-human workload - an application, service, or script - used to authenticate to other systems. Unlike user accounts, it typically has no MFA and signs in unattended.">workload identity</span> so service principals can only sign in from approved source addresses. Prefer short-lived credentials and alert on credential addition to applications; that single event is where this attack converted access into residency.</li>
+</ol>
+<h2 id="the-verdict"><span class="hnum">05</span>The verdict</h2>
+<p>Nothing about this case required a spectacular exploit. A vendor held a concentrated store of other companies&#x27; keys, an automated framework spent them quickly, and application identities - the quietest identities in any tenant - carried the attacker past controls designed for humans. The durable lesson is about eviction: after any integration-credential theft, the unit of cleanup is not the stolen secret. It is every credential, key, and grant created while the attacker held it. Rotate the secret, by all means. Then go looking for the ones the intruder issued to itself.</p>
+<h2 id="sources"><span class="hnum">06</span>Sources</h2>
+<ul>
+<li>Microsoft Threat Intelligence and Microsoft Defender Experts, &quot;Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access&quot;, 22 December 2026, summarized by The Hacker News - https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html</li>
+<li>Beazley Security, &quot;Emerging Threat: Ivanti Cloud IT Service Management Breach Exposes Customer Integration Credentials&quot;, 22 December 2026 - https://labs.beazley.security/advisories/BSL-A1275</li>
+<li>The Register, &quot;Ivanti down and out: Pulls IT service management cloud offline after AI-powered attack&quot;, 22 December 2026 - https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108</li>
+<li>Cloud Security Alliance Labs, &quot;Rotated but Still Resident: Storm-3429&#x27;s Self-Issued Entra App Secrets&quot;, December 2026 - https://labs.cloudsecurityalliance.org/research/csa-research-note-storm3429-ivanti-itsm-entra-app-secret-per/</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/openhack-2-1-pentest-reproduction-gate/"><span class="dir">← previous</span><span class="t">OpenHack 2.1: The AI Pentester That Has to Prove It Twice</span></a><span></span></div></div>
+                <aside class="toc"><h4>Contents</h4><ol><li style="margin-left:0px"><a href="#what-happened">What happened</a></li><li style="margin-left:0px"><a href="#the-tenant-side-storm-3429">The tenant side: Storm-3429</a></li><li style="margin-left:0px"><a href="#why-rotation-alone-fails-here">Why rotation alone fails here</a></li><li style="margin-left:0px"><a href="#what-to-do-if-you-stored-secrets-in-ivanti-itsm-cloud">What to do if you stored secrets in Ivanti ITSM cloud</a></li><li style="margin-left:0px"><a href="#the-verdict">The verdict</a></li><li style="margin-left:0px"><a href="#sources">Sources</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>security notes from the dark side of the internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="search articles…" aria-label="search">
+    <div class="search-hint">type at least 2 characters · esc to close · ctrl+k anywhere</div>
+    <div class="search-results" data-empty="nothing found — try another keyword."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

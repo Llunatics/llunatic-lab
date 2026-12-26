@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman Login-nya yang Jadi Exploit: Audit Adminer Setelah RCE NUL Byte 9.8 — llunatic-lab</title>
+<meta name="description" content="Adminer 6.3.4, dirilis 25 Desember 2026, menutup celah kritis yang membuat pengunjung mana pun yang bisa membuka halaman login dapat menjalankan kode di web server - tanpa akun, tanpa password. Jebakannya ada di jalur update: image Docker resminya masih membawa 6.3.2 yang rentan, jadi pull latest tidak menambal apa pun. Ini cara kerja rantainya dan cara mengaudit semua salinan yang kamu punya.">
+<meta property="og:title" content="Halaman Login-nya yang Jadi Exploit: Audit Adminer Setelah RCE NUL Byte 9.8">
+<meta property="og:description" content="Adminer 6.3.4, dirilis 25 Desember 2026, menutup celah kritis yang membuat pengunjung mana pun yang bisa membuka halaman login dapat menjalankan kode di web server - tanpa akun, tanpa password. Jebakannya ada di jalur update: image Docker resminya masih membawa 6.3.2 yang rentan, jadi pull latest tidak menambal apa pun. Ini cara kerja rantainya dan cara mengaudit semua salinan yang kamu punya.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/adminer-login-page-rce-nul-byte-audit.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/adminer-login-page-rce-nul-byte-audit/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/adminer-login-page-rce-nul-byte-audit/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/id/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/id/arsip/">Arsip</a>
+      <a href="/id/tentang/">Tentang</a>
+      <a class="lang-toggle" href="/artikel/adminer-login-page-rce-nul-byte-audit/">EN</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>artikel</div>
+              <h1>Halaman Login-nya yang Jadi Exploit: Audit Adminer Setelah RCE NUL Byte 9.8</h1>
+              <div class="meta"><span>27 Desember 2026</span><span>·</span>
+              <span>7 mnt baca</span><a class="tag" href="/id/tag/hands-on/">hands-on</a> <a class="tag" href="/id/tag/adminer/">adminer</a> <a class="tag" href="/id/tag/php/">php</a> <a class="tag" href="/id/tag/database/">database</a></div>
+              <img class="cover" src="/assets/covers/adminer-login-page-rce-nul-byte-audit.jpg" alt="Halaman Login-nya yang Jadi Exploit: Audit Adminer Setelah RCE NUL Byte 9.8">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Kebanyakan halaman login memang membosankan by design: ketik password, diperiksa, masuk atau ditolak. Halaman login Adminer ternyata melakukan bagian menariknya duluan. Pada 25 Desember 2026 proyek ini merilis versi 6.3.4 untuk menutup celah <span class="gterm" data-term="pre-authentication" data-def="Sebelum pemeriksaan login apa pun terjadi. Celah pre-authentication bisa dipicu pengunjung tanpa akun atau password, dan itulah sebabnya bug semacam ini dinilai sangat parah.">pre-authentication</span> <span class="gterm" data-term="remote code execution" data-def="Penyerang menjalankan kodenya sendiri di sistem korban, biasanya dampak paling berat dari sebuah kerentanan.">remote code execution</span> dengan skor 9.8 dari 10, dengan judul advisory yang sekaligus menjadi seluruh model serangannya: siapa pun yang bisa membuka halaman login dapat menjalankan kode di server.</p>
+<p>Adminer adalah database manager PHP satu file yang diam-diam hidup di mana-mana - ditaruh di web root mesin dev, ikut dalam stack Docker compose, dibiarkan berjalan di DMZ karena praktis. Satu file <code>adminer.php</code> memberi akses MySQL, PostgreSQL, SQLite, dan lainnya lewat browser. Kepraktisan itulah yang membuat celah ini layak diaudit ke seluruh fleet, bukan cuma diabaikan, apalagi perintah update yang paling wajar ternyata tidak benar-benar mengantarkan perbaikannya.</p>
+<h2 id="apa-yang-terjadi"><span class="hnum">01</span>Apa yang terjadi</h2>
+<p>Advisory-nya, tercatat sebagai GHSA-ppcf-545x-q33p (dan PKSA-spqx-vywz-bqz9 di Packagist), diterbitkan pada 25 Desember 2026, hari yang sama dengan rilis 6.3.4. Maintainer-nya memberi rating Critical, skor <span class="gterm" data-term="CVSS" data-def="Common Vulnerability Scoring System: skor 0.0-10.0 untuk tingkat keparahan intrinsik sebuah celah (keterjangkauan, kompleksitas, dampak). Skor ini tidak mengatakan apa-apa tentang apakah ada yang benar-benar mengeksploitasi celah tersebut.">CVSS</span> 3.1 sebesar 9.8, tanpa akun dan tanpa interaksi pengguna. Saat diterbitkan belum ada nomor CVE yang ditetapkan, dan itu penting buat defender: scanner atau aturan tiket yang hanya mencocokkan ID CVE tidak akan menandai celah ini. Dilaporkan oleh peneliti dengan kredit thecasual, dan advisory-nya menyertakan <span class="gterm" data-term="proof of concept" data-def="Demonstrasi yang menunjukkan bahwa sebuah kerentanan benar-benar bisa dieksploitasi, biasanya dipublikasikan untuk menekan vendor dan memperingatkan defender.">proof of concept</span> lengkap yang bekerja.</p>
+<p>Semua rilis Adminer sampai 6.3.3 masuk rentang terdampak, termasuk lini 5.x, yang saat publikasi belum punya rilis perbaikan. Rilis 6.3.4 yang sama juga menutup GHSA-g58q-jvwr-x3pg, celah di mana import dump database bisa mengeksekusi teks dari baris tabel sebagai SQL milik administrator sendiri di MySQL dan MariaDB.</p>
+<p>Belum ada serangan terhadap instalasi nyata yang dilaporkan publik ketika The Hacker News meliput rilis ini pada 25 Desember. Itu kabar baiknya, dan kabar baik itu ada masa berlakunya: proof of concept yang bekerja di advisory publik biasanya memperpendek jarak antara disclosure dan scanning.</p>
+<h2 id="rantainya-connect-dulu-periksa-belakangan"><span class="hnum">02</span>Rantainya: connect dulu, periksa belakangan</h2>
+<p>Akar masalahnya adalah urutan. Adminer membiarkan pengunjung memilih sistem database, server, username, password, dan nama database di form login - lalu membuka koneksi ke server yang disebut pengunjung sebelum memeriksa login-nya. Password diverifikasi setelahnya. Password yang kuat karena itu tidak menolong sama sekali, karena kode yang rentan berjalan sebelum password sempat dilihat.</p>
+<p>Bahan kedua adalah <span class="gterm" data-term="NUL byte" data-def="Byte bernilai nol, ditulis %00 di URL. Dalam penanganan string ala C ia menandai akhir string, jadi software yang gagal menolaknya bisa ditipu untuk memotong input di titik pilihan penyerang.">NUL byte</span> - karakter penanda akhir string dalam penanganan ala C - yang ditaruh di parameter nama database. Di driver <span class="gterm" data-term="PDO" data-def="PHP Data Objects, lapisan akses database PHP yang berbicara ke banyak sistem database lewat driver per-database seperti pdo_pgsql untuk PostgreSQL dan pdo_mysql untuk MySQL.">PDO</span> PostgreSQL, Adminer membangun <span class="gterm" data-term="connection string" data-def="Satu nilai teks yang mengemas pengaturan koneksi database - host, nama database, user, dan options - ke dalam satu string yang di-parse driver. Kalau input penyerang bisa keluar dari field-nya, ia bisa menyelundupkan option tambahan.">connection string</span> dengan nama database dibungkus tanda kutip, meng-escape tanda kutip dan backslash tapi tidak NUL byte. PHP memotong connection string di NUL byte itu, tanda kutip penutupnya hilang, dan username yang diketik pengunjung lalu di-parse sebagai connection options, bukan username. Salah satu option itu, <code>sslkey</code>, bisa membuat OpenSSL memuat sebuah file sebagai program library - dan pengunjung bisa meng-upload file itu dalam request yang sama. Hasilnya eksekusi kode sebagai akun web server.</p>
+<p>Ada detail pahit di riwayatnya: versi 6.3.1 sebenarnya sudah menambahkan pemeriksaan NUL ke driver <code>pgsql</code> biasa, tapi varian PDO tidak punya, dan sebuah parameter request membiarkan pengunjung memilih jalur PDO meski kedua driver terpasang. Versi 6.3.4 memindahkan pemeriksaan itu ke kode PDO bersama, yang menurut advisory mencakup semua driver PDO. Memperbaiki instance yang kamu temukan tidak sama dengan memperbaiki kelas masalahnya - seperti inilah wujud celah itu dalam praktik.</p>
+<p>Serangan yang diterbitkan butuh empat kondisi: driver <code>pdo_pgsql</code> ada di PHP, web server bisa membuka koneksi keluar ke host yang dikendalikan penyerang, direktori temporary mengizinkan program berjalan (tidak di-mount <span class="gterm" data-term="noexec" data-def="Opsi mount yang melarang eksekusi program dari sebuah filesystem. Memasang direktori temporary sebagai noexec menumpulkan serangan yang menaruh file di sana lalu mencoba menjalankannya.">noexec</span>), dan OpenSSL 3.x dengan dukungan engine dipakai. Perhatikan apa yang tidak ada di daftar itu: benar-benar memakai PostgreSQL. Tim yang hanya pernah menghubungkan Adminer ke MySQL tetap bisa punya driver PostgreSQL terpasang di runtime PHP-nya, dan itu sudah cukup. Advisory melaporkan serangan ini didemonstrasikan di image Docker 6.3.3, 6.3.2, 5.4.2, dan 5.0.6, serta dengan 6.3.3 di Debian 13 di bawah Apache dengan mod_php maupun nginx dengan PHP-FPM.</p>
+<p>Kode berjalan sebagai akun web server, bukan root, dan tidak ada escape ke host Docker yang didemonstrasikan. Tapi di image Docker resmi akun itu memiliki direktori web, jadi penyerang bisa mengubah Adminer itu sendiri dan memanen login database yang diketik orang ke dalamnya. Halaman login berubah jadi titik pengumpulan credential bagi setiap admin yang memakainya setelah itu.</p>
+<h2 id="jebakan-update-nya"><span class="hnum">03</span>Jebakan update-nya</h2>
+<p>Ini bagian yang harus membuat siapa pun yang menjalankan container-nya waspada. Tak lama setelah 15:30 UTC pada 25 Desember, tag <code>latest</code> image resmi masih menunjuk ke 6.3.2 - rilis terdampak yang build standarnya memasang persis driver yang dibutuhkan serangan ini. Tag-tag itu di-push minggu sebelumnya, sebelum perbaikannya ada. Docker Hub menghitung lebih dari 100 juta pull untuk image ini, angka unduhan bukan salinan yang berjalan, tapi itu menunjukkan betapa rutinnya <code>docker pull adminer</code> di stack orang-orang.</p>
+<p>Jadi refleks standar - pull latest, recreate, lanjut - diam-diam membiarkanmu tetap rentan sambil merasa sudah ter-patch. Nomor versi di dalam container yang berjalan adalah satu-satunya kebenaran di sini; nama tag adalah janji yang harus ditepati orang lain.</p>
+<h2 id="audit-salinanmu"><span class="hnum">04</span>Audit salinanmu</h2>
+<ol>
+<li><strong>Temukan semua Adminer, bukan cuma yang kamu ingat.</strong> Cari di web root dan file compose untuk file dan image-nya, termasuk salinan yang diganti namanya jadi sesuatu yang samar:</li>
+</ol>
+<pre><code class="language-bash">find /var/www /srv /opt -iname &#x27;*adminer*&#x27; 2&gt;/dev/null
+grep -RIn &quot;image:.*adminer&quot; /srv /opt 2&gt;/dev/null
+docker ps --format &#x27;{{.Names}} {{.Image}}&#x27; | grep -i adminer</code></pre>
+<ol>
+<li><strong>Ganti file PHP-nya dengan 6.3.4 atau lebih baru.</strong> Kalau kamu men-deploy file tunggalnya, tukar langsung dari rilis resmi. Kalau kamu menjalankan image Docker, periksa versi di dalam container dan, sampai tag yang sudah diperbaiki ada, mount atau build dengan file 6.3.4 alih-alih percaya <code>latest</code>. Lini 5.x terdampak tanpa rilis perbaikan yang terdaftar, jadi bertahan di 5.x berarti bertahan rentan.</li>
+</ol>
+<ol>
+<li><strong>Periksa apakah driver-nya ada.</strong> Di runtime PHP yang melayani Adminer:</li>
+</ol>
+<pre><code class="language-bash">php -m | grep -i pdo_pgsql</code></pre>
+<p>Kalau tidak ada, rantai spesifik ini tidak bisa menyala - tapi tetap patch, karena celah pre-auth berikutnya bisa butuh driver lain, dan rekam jejak Adminer belakangan ini (eksekusi kode tanpa autentikasi lewat driver MSSQL di bulan Juli, dua celah SSRF pre-auth di bulan September, dan SSRF lama CVE-2021-21311 yang duduk di katalog Known Exploited Vulnerabilities CISA sejak September 2025) menunjukkan halaman login terus menjadi permukaan yang menarik.</p>
+<ol>
+<li><strong>Persempit siapa yang bisa mencapai halaman login.</strong> Sampai ter-update, batasi akses di level jaringan atau web server. Advisory-nya eksplisit bahwa plugin <code>login-ip</code> tidak menghentikan serangan ini, karena koneksinya terjadi sebelum pemeriksaan itu. Advisory menyebut HTTP authentication di depan Adminer dan menolak request dengan <code>%00</code> di query string sebagai opsi, keduanya ditandai belum teruji. Untuk jangka panjang, tool admin database yang bisa dijangkau dari internet terbuka adalah <span class="gterm" data-term="attack surface" data-def="The sum of all points (servers, apps, APIs, subdomains) that can be attacked from the outside.">attack surface</span> yang kamu pilih dengan sengaja - taruh di belakang VPN atau <span class="gterm" data-term="reverse proxy" data-def="Server yang berada di depan layanan web dan meneruskan request klien ke layanan tersebut; tempat umum untuk menegakkan filtering, TLS, dan aturan akses.">reverse proxy</span> terautentikasi dan biarkan di sana.</li>
+</ol>
+<ol>
+<li><strong>Buru log-nya.</strong> Cari di access log web request ke Adminer di mana parameter <code>db</code> membawa <code>%00</code> dan username membawa <code>sslkey</code>. Kombinasi itu sidik jari rantai yang diterbitkan. Kalau kamu menemukannya dari alamat yang tidak kamu kenali, patching bukan lagi seluruh pekerjaannya: bandingkan file Adminer yang ter-deploy dengan salinan yang diketahui bersih, dan rotasi credential database yang pernah diketik ke instalasi yang mungkin sudah diutak-atik.</li>
+</ol>
+<h2 id="vonisnya"><span class="hnum">05</span>Vonisnya</h2>
+<p>Tidak ada yang eksotis di rantai ini: koneksi yang dibuka sebelum pemeriksaan auth, penanda akhir string yang tidak ditolak siapa pun, driver yang terpasang tapi tidak pernah dipakai, dan tag update yang tertinggal dari perbaikannya. Setiap lapisan terlihat masuk akal kalau dilihat sendiri-sendiri. Justru karena itu audit-nya lebih penting daripada patch-nya - patch-nya cuma satu file, tapi pertanyaan yang diangkatnya (apa lagi yang connect sebelum autentikasi, driver apa saja yang ikut terbawa tanpa dipakai, tag &quot;latest&quot; mana saja yang benar-benar mutakhir) berlaku untuk setiap tool admin yang kamu jalankan. Update Adminer ke 6.3.4, verifikasi versi di dalam yang benar-benar melayani traffic, lalu ajukan pertanyaan-pertanyaan itu ke sisa toolbox-mu.</p>
+<h2 id="sources"><span class="hnum">06</span>Sources</h2>
+<ul>
+<li>The Hacker News, &quot;Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version&quot;, 25 December 2026 - https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</li>
+<li>Adminer security advisory GHSA-ppcf-545x-q33p, &quot;Anyone who can open the login page can run code on the server (PDO PostgreSQL, NUL byte in db)&quot;, 25 December 2026, via the analysis at https://dev.to/dohyeontech/open-the-login-page-run-code-on-the-server-adminers-pre-auth-rce-is-a-nul-byte-in-db-14ag</li>
+<li>Frame, &quot;Adminer 6.3.4 patches a critical login-page flaw&quot;, 26 December 2026 - https://frameprivacy.com/blog/adminer-preauth-rce-postgresql-6-3-4-2026</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/"><span class="dir">← sebelumnya</span><span class="t">Rotasi Secret-nya, Penyusupnya Tetap Tinggal: Storm-3429 dan Breach Ivanti ITSM</span></a><span></span></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#apa-yang-terjadi">Apa yang terjadi</a></li><li style="margin-left:0px"><a href="#rantainya-connect-dulu-periksa-belakangan">Rantainya: connect dulu, periksa belakangan</a></li><li style="margin-left:0px"><a href="#jebakan-update-nya">Jebakan update-nya</a></li><li style="margin-left:0px"><a href="#audit-salinanmu">Audit salinanmu</a></li><li style="margin-left:0px"><a href="#vonisnya">Vonisnya</a></li><li style="margin-left:0px"><a href="#sources">Sources</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>catatan keamanan dari sisi gelap internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="cari artikel…" aria-label="search">
+    <div class="search-hint">ketik minimal 2 huruf · esc untuk tutup · ctrl+k dari mana saja</div>
+    <div class="search-results" data-empty="nggak ketemu — coba kata kunci lain."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

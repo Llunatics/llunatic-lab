@@ -4,7 +4,11 @@
 <title>llunatic-lab (en)</title><link>https://lab.llunaticsys.web.id/</link>
 <description>Security notes from the dark side of the internet</description>
 <language>en</language>
-<item><title>Rotate the Secret, Keep the Intruder: Storm-3429 and the Ivanti ITSM Breach</title>
+<item><title>The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</title>
+            <link>https://lab.llunaticsys.web.id/artikel/adminer-login-page-rce-nul-byte-audit/</link>
+            <description>Adminer 6.3.4, released 25 December 2026, fixes a critical flaw that let any visitor who could open the login page run code on the web server - no account, no password. The trap is the update path: the official Docker image still shipped the vulnerable 6.3.2, so pulling latest did not patch you. Here is how the chain works and how to audit every copy you own.</description>
+            <pubDate>Sun, 27 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/artikel/adminer-login-page-rce-nul-byte-audit/</guid></item><item><title>Rotate the Secret, Keep the Intruder: Storm-3429 and the Ivanti ITSM Breach</title>
             <link>https://lab.llunaticsys.web.id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/</link>
             <description>Attackers reached a database of integration credentials that customers had stored in Ivanti&#x27;s cloud service desk, then signed in to customer Microsoft tenants as trusted applications. The sharpest lesson is not the theft - it is that in several tenants the actor issued its own new secrets, so rotating the stolen one does not evict anyone.</description>
             <pubDate>Fri, 25 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/artikel/phpaftershell-php-fleet-audit/</link>
             <description>On 19 November 2026, PHP shipped fixes for seven critical flaws rated 9.2 — and two of them turn the language&#x27;s own session handling into remote code execution. If you patched for PHP2Shell in October, you are still exposed. Here is a hands-on audit you can run today.</description>
             <pubDate>Mon, 23 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/phpaftershell-php-fleet-audit/</guid></item><item><title>Java4Shell: The Base64 Bug That Turns a Decoder Into a Remote Shell</title>
-            <link>https://lab.llunaticsys.web.id/artikel/java4shell-cve-2026-114938/</link>
-            <description>On 17 November 2026, a one-character input — 64 A&#x27;s and a single &#x27;=&#x27; — was shown to corrupt the memory of the world&#x27;s most widely used runtime. Java4Shell (CVE-2026-114938) hides in the JVM&#x27;s Base64 decoder, and it only needs a server that decodes attacker-controlled text.</description>
-            <pubDate>Sun, 22 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/java4shell-cve-2026-114938/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/artikel/phpaftershell-php-fleet-audit/</guid></item>
 </channel>
 </rss>

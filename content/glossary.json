@@ -969,5 +969,25 @@
   "workload identity": {
     "en": "The identity of a non-human workload - an application, service, or script - used to authenticate to other systems. Unlike user accounts, it typically has no MFA and signs in unattended.",
     "id": "Identitas beban kerja non-manusia - aplikasi, layanan, atau script - yang dipakai untuk autentikasi ke sistem lain. Berbeda dari akun pengguna, identitas ini biasanya tanpa MFA dan sign-in tanpa pengawasan."
+  },
+  "pre-authentication": {
+    "en": "Before any login check has happened. A pre-authentication flaw can be triggered by a visitor with no account or password, which is why such bugs are rated so severely.",
+    "id": "Sebelum pemeriksaan login apa pun terjadi. Celah pre-authentication bisa dipicu pengunjung tanpa akun atau password, dan itulah sebabnya bug semacam ini dinilai sangat parah."
+  },
+  "NUL byte": {
+    "en": "The byte with value zero, written %00 in URLs. In C-style string handling it marks the end of a string, so software that fails to reject it can be tricked into truncating input at an attacker-chosen point.",
+    "id": "Byte bernilai nol, ditulis %00 di URL. Dalam penanganan string ala C ia menandai akhir string, jadi software yang gagal menolaknya bisa ditipu untuk memotong input di titik pilihan penyerang."
+  },
+  "PDO": {
+    "en": "PHP Data Objects, PHP's database access layer that talks to many database systems through per-database drivers such as pdo_pgsql for PostgreSQL and pdo_mysql for MySQL.",
+    "id": "PHP Data Objects, lapisan akses database PHP yang berbicara ke banyak sistem database lewat driver per-database seperti pdo_pgsql untuk PostgreSQL dan pdo_mysql untuk MySQL."
+  },
+  "connection string": {
+    "en": "A single text value that packs database connection settings - host, database name, user, and options - into one string a driver parses. If attacker input can break out of its field, it can smuggle in extra options.",
+    "id": "Satu nilai teks yang mengemas pengaturan koneksi database - host, nama database, user, dan options - ke dalam satu string yang di-parse driver. Kalau input penyerang bisa keluar dari field-nya, ia bisa menyelundupkan option tambahan."
+  },
+  "noexec": {
+    "en": "A mount option that forbids executing programs from a filesystem. Mounting temporary directories noexec blunts attacks that drop a file there and try to run it.",
+    "id": "Opsi mount yang melarang eksekusi program dari sebuah filesystem. Memasang direktori temporary sebagai noexec menumpulkan serangan yang menaruh file di sana lalu mencoba menjalankannya."
   }
 }

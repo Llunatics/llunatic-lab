@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE — llunatic-lab</title>
+<meta name="description" content="Adminer 6.3.4, released 25 December 2026, fixes a critical flaw that let any visitor who could open the login page run code on the web server - no account, no password. The trap is the update path: the official Docker image still shipped the vulnerable 6.3.2, so pulling latest did not patch you. Here is how the chain works and how to audit every copy you own.">
+<meta property="og:title" content="The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE">
+<meta property="og:description" content="Adminer 6.3.4, released 25 December 2026, fixes a critical flaw that let any visitor who could open the login page run code on the web server - no account, no password. The trap is the update path: the official Docker image still shipped the vulnerable 6.3.2, so pulling latest did not patch you. Here is how the chain works and how to audit every copy you own.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/adminer-login-page-rce-nul-byte-audit.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/adminer-login-page-rce-nul-byte-audit/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/adminer-login-page-rce-nul-byte-audit/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/arsip/">Archive</a>
+      <a href="/tentang/">About</a>
+      <a class="lang-toggle" href="/id/artikel/adminer-login-page-rce-nul-byte-audit/">ID</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>article</div>
+              <h1>The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</h1>
+              <div class="meta"><span>27 December 2026</span><span>·</span>
+              <span>8 min read</span><a class="tag" href="/tag/hands-on/">hands-on</a> <a class="tag" href="/tag/adminer/">adminer</a> <a class="tag" href="/tag/php/">php</a> <a class="tag" href="/tag/database/">database</a></div>
+              <img class="cover" src="/assets/covers/adminer-login-page-rce-nul-byte-audit.jpg" alt="The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Most login pages are boring by design: type a password, get checked, get in or get rejected. Adminer&#x27;s login page turned out to do the interesting part first. On 25 December 2026 the project released version 6.3.4 to close a <span class="gterm" data-term="pre-authentication" data-def="Before any login check has happened. A pre-authentication flaw can be triggered by a visitor with no account or password, which is why such bugs are rated so severely.">pre-authentication</span> <span class="gterm" data-term="remote code execution" data-def="An attacker running their own code on a victim system, usually the most severe outcome of a vulnerability.">remote code execution</span> flaw rated 9.8 out of 10, with an advisory title that doubles as the whole attack model: anyone who can open the login page can run code on the server.</p>
+<p>Adminer is the single-file PHP database manager that quietly lives everywhere - dropped into a web root on a dev box, bundled in a Docker compose stack, left running in a DMZ because it is convenient. One <code>adminer.php</code> file gives you MySQL, PostgreSQL, SQLite, and more in a browser. That convenience is exactly why this flaw deserves a fleet audit rather than a shrug, especially since the obvious update command did not actually deliver the fix.</p>
+<h2 id="what-happened"><span class="hnum">01</span>What happened</h2>
+<p>The advisory, tracked as GHSA-ppcf-545x-q33p (and PKSA-spqx-vywz-bqz9 on Packagist), was published on 25 December 2026, the same day as the 6.3.4 release. The maintainer rates it Critical, <span class="gterm" data-term="CVSS" data-def="Common Vulnerability Scoring System: a 0.0-10.0 score for a flaw&#x27;s intrinsic severity (reachability, complexity, impact). It says nothing about whether anyone is actually exploiting the flaw.">CVSS</span> 3.1 score 9.8, with no account and no user interaction required. As of publication there was no CVE number assigned, which matters for defenders: a scanner or ticket rule that only matches CVE IDs will not flag this one. It was reported by a researcher credited as thecasual, and the advisory includes a complete working <span class="gterm" data-term="proof of concept" data-def="A working demonstration that a vulnerability can actually be exploited, usually published to pressure vendors and warn defenders.">proof of concept</span>.</p>
+<p>Every Adminer release through 6.3.3 is in the affected range, including the 5.x line, for which no fixed release was listed at publication time. The same 6.3.4 release separately fixes GHSA-g58q-jvwr-x3pg, a flaw where importing a database dump could execute text from a table row as the administrator&#x27;s own SQL on MySQL and MariaDB.</p>
+<p>No attacks on real installations had been publicly reported when The Hacker News covered the release on 25 December. That is the good news, and it has an expiry date: a working proof of concept in a public advisory tends to shorten the distance between disclosure and scanning.</p>
+<h2 id="the-chain-connect-first-check-later"><span class="hnum">02</span>The chain: connect first, check later</h2>
+<p>The root cause is an ordering problem. Adminer lets the visitor choose the database system, server, username, password, and database name on the login form - and it opens a connection to the server the visitor named before it checks the login. The password is verified afterward. A strong password therefore does nothing here, because the vulnerable code runs before the password is ever looked at.</p>
+<p>The second ingredient is a <span class="gterm" data-term="NUL byte" data-def="The byte with value zero, written %00 in URLs. In C-style string handling it marks the end of a string, so software that fails to reject it can be tricked into truncating input at an attacker-chosen point.">NUL byte</span> - the character that marks the end of a text string in C-style handling - placed in the database name parameter. In the <span class="gterm" data-term="PDO" data-def="PHP Data Objects, PHP&#x27;s database access layer that talks to many database systems through per-database drivers such as pdo_pgsql for PostgreSQL and pdo_mysql for MySQL.">PDO</span> PostgreSQL driver, Adminer builds a <span class="gterm" data-term="connection string" data-def="A single text value that packs database connection settings - host, database name, user, and options - into one string a driver parses. If attacker input can break out of its field, it can smuggle in extra options.">connection string</span> with the database name wrapped in quotes, escaping quotes and backslashes but not NUL bytes. PHP cuts the connection string at the NUL byte, the closing quote is lost, and the username the visitor typed is then parsed as connection options instead of a username. One of those options, <code>sslkey</code>, can make OpenSSL load a file as a program library - and the visitor can upload that file in the same request. The result is code execution as the web server&#x27;s account.</p>
+<p>There is a bitter detail in the history: version 6.3.1 had already added a NUL check to the plain <code>pgsql</code> driver, but the PDO variant had none, and a request parameter lets a visitor pick the PDO path even when both drivers are installed. Version 6.3.4 moves the check into the shared PDO code, which the advisory says covers every PDO driver. Fixing the instance you found is not the same as fixing the class - this is what that gap looks like in practice.</p>
+<p>The published attack needs four conditions: the <code>pdo_pgsql</code> driver is present in PHP, the web server can open an outbound connection to a host the attacker controls, the temporary directory allows programs to run (not mounted <span class="gterm" data-term="noexec" data-def="A mount option that forbids executing programs from a filesystem. Mounting temporary directories noexec blunts attacks that drop a file there and try to run it.">noexec</span>), and OpenSSL 3.x with engine support is in use. Note what is not on that list: actually using PostgreSQL. A team that only ever connects Adminer to MySQL can still have the PostgreSQL driver installed in its PHP runtime, and that is enough. The advisory reports the attack demonstrated on the 6.3.3, 6.3.2, 5.4.2, and 5.0.6 Docker images, and with 6.3.3 on Debian 13 under both Apache with mod_php and nginx with PHP-FPM.</p>
+<p>Code runs as the web server account, not root, and no escape to the Docker host was demonstrated. But in the official Docker image that account owns the web directory, so an attacker could modify Adminer itself and harvest the database logins people type into it. The login page becomes a credential collection point for every admin who uses it afterward.</p>
+<h2 id="the-update-trap"><span class="hnum">03</span>The update trap</h2>
+<p>Here is the part that should worry anyone running the container. Shortly after 15:30 UTC on 25 December, the official image&#x27;s <code>latest</code> tag still pointed at 6.3.2 - an affected release whose standard build installs the very driver the attack needs. The tags had been pushed the previous week, before the fix existed. Docker Hub counts more than 100 million pulls of the image, a figure for downloads rather than running copies, but it tells you how routine <code>docker pull adminer</code> is in people&#x27;s stacks.</p>
+<p>So the standard reflex - pull latest, recreate, move on - silently left you vulnerable while feeling patched. Version numbers inside the running container are the only truth here; the tag name is a promise someone else has to keep.</p>
+<h2 id="audit-your-copies"><span class="hnum">04</span>Audit your copies</h2>
+<ol>
+<li><strong>Find every Adminer, not just the one you remember.</strong> Search web roots and compose files for the file and the image, including copies renamed to something obscure:</li>
+</ol>
+<pre><code class="language-bash">find /var/www /srv /opt -iname &#x27;*adminer*&#x27; 2&gt;/dev/null
+grep -RIn &quot;image:.*adminer&quot; /srv /opt 2&gt;/dev/null
+docker ps --format &#x27;{{.Names}} {{.Image}}&#x27; | grep -i adminer</code></pre>
+<ol>
+<li><strong>Replace the PHP file with 6.3.4 or later.</strong> If you deploy the single file, swap it directly from the official release. If you run the Docker image, check the version inside the container and, until a fixed tag exists, mount or build with the 6.3.4 file rather than trusting <code>latest</code>. The 5.x line is affected with no fixed release listed, so treat staying on 5.x as staying vulnerable.</li>
+</ol>
+<ol>
+<li><strong>Check whether the driver is even there.</strong> On the PHP runtime serving Adminer:</li>
+</ol>
+<pre><code class="language-bash">php -m | grep -i pdo_pgsql</code></pre>
+<p>If it is absent, this specific chain cannot fire - but patch anyway, because the next pre-auth flaw may need a different driver, and Adminer&#x27;s recent record (an unauthenticated code execution via the MSSQL driver in July, two pre-auth SSRF flaws in September, and an older SSRF, CVE-2021-21311, sitting in CISA&#x27;s Known Exploited Vulnerabilities catalog since September 2025) says the login page keeps being the interesting surface.</p>
+<ol>
+<li><strong>Shrink who can reach the login page.</strong> Until updated, limit access at the network or web server level. The advisory is explicit that the <code>login-ip</code> plugin does not stop this attack, because the connection happens before that check. It lists HTTP authentication in front of Adminer and refusing requests with <code>%00</code> in the query string as options, both marked untested. Longer term, a database admin tool reachable from the open internet is <span class="gterm" data-term="attack surface" data-def="The sum of all points (servers, apps, APIs, subdomains) that can be attacked from the outside.">attack surface</span> you chose on purpose - put it behind a VPN or an authenticated <span class="gterm" data-term="reverse proxy" data-def="A server that sits in front of web services, forwarding client requests to them; a common place to enforce filtering, TLS, and access rules.">reverse proxy</span> and keep it there.</li>
+</ol>
+<ol>
+<li><strong>Hunt the logs.</strong> Search web access logs for requests to Adminer where the <code>db</code> parameter carries <code>%00</code> and the username carries <code>sslkey</code>. That combination is the published chain&#x27;s fingerprint. If you find it from an address you do not recognize, patching is no longer the whole job: compare the deployed Adminer file against a known-good copy, and rotate database credentials that were typed into a possibly tampered installation.</li>
+</ol>
+<h2 id="the-verdict"><span class="hnum">05</span>The verdict</h2>
+<p>Nothing in this chain is exotic: a connection opened before an auth check, a string terminator nobody rejected, a driver installed but never used, and an update tag that lagged the fix. Each layer looked reasonable in isolation. That is precisely why the audit matters more than the patch - the patch is one file, but the questions it raises (what else connects before it authenticates, what drivers ride along unused, which of my &quot;latest&quot; tags are actually current) apply to every admin tool you run. Update Adminer to 6.3.4, verify the version inside the thing that is actually serving traffic, and then go ask those questions about the rest of the toolbox.</p>
+<h2 id="sources"><span class="hnum">06</span>Sources</h2>
+<ul>
+<li>The Hacker News, &quot;Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version&quot;, 25 December 2026 - https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</li>
+<li>Adminer security advisory GHSA-ppcf-545x-q33p, &quot;Anyone who can open the login page can run code on the server (PDO PostgreSQL, NUL byte in db)&quot;, 25 December 2026, via the analysis at https://dev.to/dohyeontech/open-the-login-page-run-code-on-the-server-adminers-pre-auth-rce-is-a-nul-byte-in-db-14ag</li>
+<li>Frame, &quot;Adminer 6.3.4 patches a critical login-page flaw&quot;, 26 December 2026 - https://frameprivacy.com/blog/adminer-preauth-rce-postgresql-6-3-4-2026</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/ivanti-itsm-storm-3429-self-issued-secrets/"><span class="dir">← previous</span><span class="t">Rotate the Secret, Keep the Intruder: Storm-3429 and the Ivanti ITSM Breach</span></a><span></span></div></div>
+                <aside class="toc"><h4>Contents</h4><ol><li style="margin-left:0px"><a href="#what-happened">What happened</a></li><li style="margin-left:0px"><a href="#the-chain-connect-first-check-later">The chain: connect first, check later</a></li><li style="margin-left:0px"><a href="#the-update-trap">The update trap</a></li><li style="margin-left:0px"><a href="#audit-your-copies">Audit your copies</a></li><li style="margin-left:0px"><a href="#the-verdict">The verdict</a></li><li style="margin-left:0px"><a href="#sources">Sources</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>security notes from the dark side of the internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="search articles…" aria-label="search">
+    <div class="search-hint">type at least 2 characters · esc to close · ctrl+k anywhere</div>
+    <div class="search-results" data-empty="nothing found — try another keyword."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

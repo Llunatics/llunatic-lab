@@ -989,5 +989,29 @@
   "noexec": {
     "en": "A mount option that forbids executing programs from a filesystem. Mounting temporary directories noexec blunts attacks that drop a file there and try to run it.",
     "id": "Opsi mount yang melarang eksekusi program dari sebuah filesystem. Memasang direktori temporary sebagai noexec menumpulkan serangan yang menaruh file di sana lalu mencoba menjalankannya."
+  },
+  "HMAC": {
+    "en": "Hash-based Message Authentication Code: a value computed from a message plus a shared secret key; only someone holding the same secret can produce a matching value, so it proves both integrity and possession of the secret.",
+    "id": "Hash-based Message Authentication Code: nilai yang dihitung dari pesan ditambah secret key bersama; hanya pemegang secret yang sama yang bisa menghasilkan nilai yang cocok, sehingga ia membuktikan integritas sekaligus kepemilikan secret."
+  },
+  "SAML": {
+    "en": "Security Assertion Markup Language: an XML-based standard for single sign-on, where an identity provider sends a signed assertion stating who a user is and what they may access.",
+    "id": "Security Assertion Markup Language: standar berbasis XML untuk single sign-on, di mana identity provider mengirim assertion bertanda tangan yang menyatakan siapa pengguna dan apa yang boleh ia akses."
+  },
+  "single sign-on": {
+    "en": "Logging in once with an identity provider and reusing that proof across many applications, instead of entering a password separately for each one.",
+    "id": "Login sekali ke identity provider lalu memakai bukti itu di banyak aplikasi, alih-alih memasukkan password terpisah untuk masing-masing."
+  },
+  "XML signature": {
+    "en": "A cryptographic value attached to an XML document, computed from the document and a key, that lets a verifier check the document was not altered and came from the key holder.",
+    "id": "Nilai kriptografis yang ditempelkan ke dokumen XML, dihitung dari dokumen dan sebuah key, yang memungkinkan verifier memeriksa dokumen tidak diubah dan berasal dari pemegang key."
+  },
+  "algorithm confusion": {
+    "en": "An attack where the verifier lets the untrusted document or token choose which cryptographic algorithm to use, so the attacker picks a weaker or unintended one the verifier then honors.",
+    "id": "Serangan di mana verifier membiarkan dokumen atau token tak tepercaya memilih algoritma kriptografi yang dipakai, sehingga penyerang memilih yang lebih lemah atau tidak dimaksudkan lalu verifier menurutinya."
+  },
+  "fail closed": {
+    "en": "Designing a check so that missing, broken, or unexpected inputs cause rejection rather than acceptance; the safe state is the default when something goes wrong.",
+    "id": "Merancang pemeriksaan agar input yang hilang, rusak, atau tak terduga menyebabkan penolakan, bukan penerimaan; keadaan aman adalah default ketika sesuatu salah."
   }
 }

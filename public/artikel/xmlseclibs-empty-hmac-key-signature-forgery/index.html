@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signed With Nothing: How an Empty HMAC Key Forged XML Signatures — llunatic-lab</title>
+<meta name="description" content="On 26 December 2026, xmlseclibs patched CVE-2026-160417: its signature check accepted an empty HMAC key, so anyone could sign forged XML - including login assertions - with a secret that is literally nothing. The bug is small; the lesson about what verification actually proves is not.">
+<meta property="og:title" content="Signed With Nothing: How an Empty HMAC Key Forged XML Signatures">
+<meta property="og:description" content="On 26 December 2026, xmlseclibs patched CVE-2026-160417: its signature check accepted an empty HMAC key, so anyone could sign forged XML - including login assertions - with a secret that is literally nothing. The bug is small; the lesson about what verification actually proves is not.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/xmlseclibs-empty-hmac-key-signature-forgery.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/arsip/">Archive</a>
+      <a href="/tentang/">About</a>
+      <a class="lang-toggle" href="/id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/">ID</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>article</div>
+              <h1>Signed With Nothing: How an Empty HMAC Key Forged XML Signatures</h1>
+              <div class="meta"><span>28 December 2026</span><span>·</span>
+              <span>7 min read</span><a class="tag" href="/tag/concept/">concept</a> <a class="tag" href="/tag/xml-signature/">xml-signature</a> <a class="tag" href="/tag/saml/">saml</a> <a class="tag" href="/tag/php/">php</a></div>
+              <img class="cover" src="/assets/covers/xmlseclibs-empty-hmac-key-signature-forgery.jpg" alt="Signed With Nothing: How an Empty HMAC Key Forged XML Signatures">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>A signature check is supposed to answer one question: did someone who holds the secret approve this exact document? On 26 December 2026, the PHP library xmlseclibs shipped versions 3.2.1 and 5.0.3 to fix a case where the answer was yes even though nobody held any secret at all. The flaw, tracked as <span class="gterm" data-term="CVE" data-def="Common Vulnerabilities and Exposures — the official numbering system for published security vulnerabilities.">CVE</span>-2026-160417 and rated <span class="gterm" data-term="CVSS" data-def="Common Vulnerability Scoring System: a 0.0-10.0 score for a flaw&#x27;s intrinsic severity (reachability, complexity, impact). It says nothing about whether anyone is actually exploiting the flaw.">CVSS</span> v4.0 9.1 by its numbering authority VulnCheck, let forged XML pass verification when the <span class="gterm" data-term="HMAC" data-def="Hash-based Message Authentication Code: a value computed from a message plus a shared secret key; only someone holding the same secret can produce a matching value, so it proves both integrity and possession of the secret.">HMAC</span> key used to check it was empty - or, on older 3.x releases, never loaded in the first place.</p>
+<p>That sounds like a narrow edge case. It is not. xmlseclibs sits underneath widely used <span class="gterm" data-term="SAML" data-def="Security Assertion Markup Language: an XML-based standard for single sign-on, where an identity provider sends a signed assertion stating who a user is and what they may access.">SAML</span> libraries such as onelogin/php-saml and simplesamlphp/saml2, the plumbing behind a large share of <span class="gterm" data-term="single sign-on" data-def="Logging in once with an identity provider and reusing that proof across many applications, instead of entering a password separately for each one.">single sign-on</span> logins. When the document being checked is a login assertion that says &quot;this person is an administrator&quot;, a signature that verifies with nothing is an authentication bypass wearing a cryptographic costume.</p>
+<h2 id="what-verification-actually-proves"><span class="hnum">01</span>What verification actually proves</h2>
+<p>Start with the concept, because the bug only makes sense once the concept is clear. An <span class="gterm" data-term="XML signature" data-def="A cryptographic value attached to an XML document, computed from the document and a key, that lets a verifier check the document was not altered and came from the key holder.">XML signature</span> does not encrypt anything. It attaches a value computed from the document plus a key. The verifier recomputes that value and compares. If the two match, the verifier concludes the document was not altered and was produced by whoever holds the matching key.</p>
+<p>There are two families. With asymmetric signatures (RSA, ECDSA), the signer uses a private key and anyone can verify with the public key; forging requires stealing the private half. With HMAC, both sides share one secret: the same key signs and verifies. That symmetry is the whole security argument - if only you and the identity provider know the secret, a matching HMAC proves the document came from one of you.</p>
+<p>Notice the load-bearing assumption: the secret exists and is secret. An empty string satisfies neither. HMAC computed with an empty key is a value anyone on Earth can reproduce, because the &quot;secret&quot; is public knowledge - it is nothing. A verifier that accepts it has not verified identity; it has verified arithmetic.</p>
+<h2 id="how-nothing-became-a-valid-key"><span class="hnum">02</span>How nothing became a valid key</h2>
+<p>The advisory (GHSA-mwcm-wf7h-hmgq, reported by Rahil Sahu) describes the mechanism precisely. In <code>XMLSecurityKey::verifySignature()</code>, a helper decided whether the loaded key was acceptable HMAC material. It existed to reject certificates or public keys mistakenly used as HMAC secrets, and it returned &quot;acceptable&quot; for <code>null</code> and for the empty string, because neither contains certificate structure to detect. PHP then quietly converted <code>null</code> to <code>&#x27;&#x27;</code> when computing <code>hash_hmac()</code>, and the expected signature became the HMAC of the document under the empty key - exactly the value an attacker would compute at home.</p>
+<p>The second half is <span class="gterm" data-term="algorithm confusion" data-def="An attack where the verifier lets the untrusted document or token choose which cryptographic algorithm to use, so the attacker picks a weaker or unintended one the verifier then honors.">algorithm confusion</span>: who chooses the algorithm? On 3.x, the common pattern <code>XMLSecurityDSig::locateKey()</code> reads the signature algorithm from the incoming document itself and builds a key object for it, without loading any key material. So an attacker submits XML declaring HMAC-SHA1, the application obediently constructs an unset HMAC key, and verification compares the attacker&#x27;s empty-key signature against its own empty-key computation. Match. The document chose the lock, and the lock had no keyhole.</p>
+<p>Exposure depends on the branch. Before 3.2.1, unset and empty keys were accepted by default. On 4.0.0 to 4.0.2, unset keys are rejected but empty ones still pass. On 5.0.0 to 5.0.2, empty keys pass only if HMAC-SHA1 was enabled through legacy mode or the allowed-algorithms list, or if <code>verifySignature()</code> is called directly. Applications that always load a non-empty secret, certificate, or public key are not affected - which is the single most important sentence in the advisory, and the one most teams cannot answer about their own code without looking.</p>
+<h2 id="why-not-affected-is-hard-to-claim"><span class="hnum">03</span>Why &quot;not affected&quot; is hard to claim</h2>
+<p>Here is the uncomfortable part. Most applications never call xmlseclibs directly; it arrives as a transitive dependency of a SAML library, and the verification path is assembled from configuration: a certificate path here, a secret from an environment variable there. If that environment variable is missing in one deployment, a config value defaults to an empty string, or a fallback path builds the key from the document, the application can slide into the vulnerable pattern without a single line of obviously wrong code.</p>
+<p>That is the generalizable lesson, and it reaches far beyond PHP. Any verification routine has three inputs: the document, the algorithm, and the key. Security requires the verifier - not the document - to pin the algorithm, and requires the key to be present and non-trivial before any comparison happens. A check that proceeds when its inputs are missing is not <span class="gterm" data-term="fail closed" data-def="Designing a check so that missing, broken, or unexpected inputs cause rejection rather than acceptance; the safe state is the default when something goes wrong.">fail closed</span>; it is fail open with extra steps. The fix in 3.2.1 is one line of exactly this reasoning: accept only a scalar key whose string form is not empty. Version 5.0.3 goes further and throws an explicit exception, because in security code, a loud crash beats a quiet yes.</p>
+<p>There is also no key to rotate after the fact. The empty key was never a secret, so there is nothing to revoke - but any assertion that path accepted in the past is suspect, and a forged signature leaves a successful verification in the logs, not an error. As of 27 December 2026, no in-the-wild exploitation had been reported and the CVE was not in CISA&#x27;s Known Exploited Vulnerabilities catalog. The forgery is, however, reproducible by anyone who can submit a document, so that status should be treated as a head start, not a verdict.</p>
+<h2 id="what-to-do-about-it"><span class="hnum">04</span>What to do about it</h2>
+<ol>
+<li><strong>Inventory the dependency, including transitive copies.</strong></li>
+</ol>
+<pre><code class="language-bash">composer show robrichards/xmlseclibs
+composer why robrichards/xmlseclibs
+grep -n -A 3 &#x27;&quot;name&quot;: &quot;robrichards/xmlseclibs&quot;&#x27; composer.lock</code></pre>
+<ol>
+<li><strong>Upgrade to the fixed line.</strong> Move 1.x, 2.x, and 3.x installs to 3.2.1 or later, and 4.x or 5.x installs to 5.0.3 or later - there is no 4.x patch, so 4.x users cross a major version and should test their signature paths. Then redeploy and recreate containers; a lock-file change does not alter a running process.</li>
+</ol>
+<ol>
+<li><strong>Audit the verification path, not just the version.</strong> Search for <code>locateKey</code> and HMAC-SHA1 references, and read the surrounding code: is a real key or certificate always loaded before <code>verify()</code> runs, on every path, including error and fallback paths? If you cannot upgrade immediately, loading a non-empty key everywhere is the workaround - but it must cover SAML, SOAP, and custom XML alike, because one forgotten path keeps the door open.</li>
+</ol>
+<ol>
+<li><strong>Pin the algorithm on the verifier side.</strong> Decide in your own configuration which signature algorithms you accept, and reject documents that declare anything else. The moment the document picks the algorithm, you are one library quirk away from verifying with whatever key the attacker had in mind.</li>
+</ol>
+<ol>
+<li><strong>Check the logs for the wrong algorithm.</strong> If your deployment expects RSA or ECDSA assertions, search for HMAC-SHA1 showing up in signature metadata. A hit is a lead, not proof - some deployments use HMAC legitimately - but correlate it with accounts and actions you cannot explain.</li>
+</ol>
+<h2 id="the-verdict"><span class="hnum">05</span>The verdict</h2>
+<p>CVE-2026-160417 is a one-line bug with a textbook moral: a signature check proves possession of a secret only if the code refuses to run without one. &quot;Empty&quot; must be treated as &quot;absent&quot;, absent must mean reject, and the algorithm must come from the verifier&#x27;s policy, never from the document asking to be trusted. Patch xmlseclibs to 3.2.1 or 5.0.3, then go read your own verification paths and ask the question this bug forces: if the key silently failed to load tonight, would my login fail - or would it start accepting signatures from anyone?</p>
+<h2 id="sources"><span class="hnum">06</span>Sources</h2>
+<ul>
+<li>Ostorlab, &quot;xmlseclibs Signature Forgery via Empty HMAC Key (CVE-2026-160417)&quot;, 27 December 2026 - https://blog.ostorlab.co/xmlseclibs-signature-forgery-empty-hmac-cve-2026-160417.html</li>
+<li>Valitron, &quot;Flash: Forged XML signatures via empty HMAC key in xmlseclibs (CVE-2026-160417)&quot;, 27 December 2026 - https://www.valitron.se/lang/en/news/2026-12-27-xmlseclibs-cve-2026-160417/</li>
+<li>ForeThreat, &quot;xmlseclibs fixes a signature forgery flaw that accepts an empty HMAC key&quot;, 26 December 2026 - https://forethreat.com/news/xmlseclibs-cve-2026-160417-signature-forgery-dec-2026/</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/adminer-login-page-rce-nul-byte-audit/"><span class="dir">← previous</span><span class="t">The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</span></a><span></span></div></div>
+                <aside class="toc"><h4>Contents</h4><ol><li style="margin-left:0px"><a href="#what-verification-actually-proves">What verification actually proves</a></li><li style="margin-left:0px"><a href="#how-nothing-became-a-valid-key">How nothing became a valid key</a></li><li style="margin-left:0px"><a href="#why-not-affected-is-hard-to-claim">Why &quot;not affected&quot; is hard to claim</a></li><li style="margin-left:0px"><a href="#what-to-do-about-it">What to do about it</a></li><li style="margin-left:0px"><a href="#the-verdict">The verdict</a></li><li style="margin-left:0px"><a href="#sources">Sources</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>security notes from the dark side of the internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="search articles…" aria-label="search">
+    <div class="search-hint">type at least 2 characters · esc to close · ctrl+k anywhere</div>
+    <div class="search-results" data-empty="nothing found — try another keyword."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

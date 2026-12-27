@@ -4,7 +4,11 @@
 <title>llunatic-lab (en)</title><link>https://lab.llunaticsys.web.id/</link>
 <description>Security notes from the dark side of the internet</description>
 <language>en</language>
-<item><title>The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</title>
+<item><title>Signed With Nothing: How an Empty HMAC Key Forged XML Signatures</title>
+            <link>https://lab.llunaticsys.web.id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/</link>
+            <description>On 26 December 2026, xmlseclibs patched CVE-2026-160417: its signature check accepted an empty HMAC key, so anyone could sign forged XML - including login assertions - with a secret that is literally nothing. The bug is small; the lesson about what verification actually proves is not.</description>
+            <pubDate>Mon, 28 Dec 2026 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/</guid></item><item><title>The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</title>
             <link>https://lab.llunaticsys.web.id/artikel/adminer-login-page-rce-nul-byte-audit/</link>
             <description>Adminer 6.3.4, released 25 December 2026, fixes a critical flaw that let any visitor who could open the login page run code on the web server - no account, no password. The trap is the update path: the official Docker image still shipped the vulnerable 6.3.2, so pulling latest did not patch you. Here is how the chain works and how to audit every copy you own.</description>
             <pubDate>Sun, 27 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/artikel/certificate-transparency/</link>
             <description>Every TLS certificate your browser trusts is written into a public, append-only log before it is issued. Certificate Transparency turns certificate issuance from a private handshake into a public record — and in 2026, the rules around it got stricter than ever.</description>
             <pubDate>Wed, 25 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/certificate-transparency/</guid></item><item><title>phpAfterShell: Audit Your PHP Fleet Before a Session Becomes a Shell</title>
-            <link>https://lab.llunaticsys.web.id/artikel/phpaftershell-php-fleet-audit/</link>
-            <description>On 19 November 2026, PHP shipped fixes for seven critical flaws rated 9.2 — and two of them turn the language&#x27;s own session handling into remote code execution. If you patched for PHP2Shell in October, you are still exposed. Here is a hands-on audit you can run today.</description>
-            <pubDate>Mon, 23 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/artikel/phpaftershell-php-fleet-audit/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/artikel/certificate-transparency/</guid></item>
 </channel>
 </rss>

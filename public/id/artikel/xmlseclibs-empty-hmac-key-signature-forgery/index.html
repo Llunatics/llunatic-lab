@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ditandatangani dengan Ketiadaan: Bagaimana HMAC Key Kosong Memalsukan XML Signature — llunatic-lab</title>
+<meta name="description" content="Pada 26 Desember 2026, xmlseclibs menambal CVE-2026-160417: pemeriksaan signature-nya menerima HMAC key kosong, sehingga siapa pun bisa menandatangani XML palsu - termasuk assertion login - dengan secret yang benar-benar tidak ada. Bug-nya kecil; pelajaran soal apa yang sebenarnya dibuktikan verifikasi tidak kecil.">
+<meta property="og:title" content="Ditandatangani dengan Ketiadaan: Bagaimana HMAC Key Kosong Memalsukan XML Signature">
+<meta property="og:description" content="Pada 26 Desember 2026, xmlseclibs menambal CVE-2026-160417: pemeriksaan signature-nya menerima HMAC key kosong, sehingga siapa pun bisa menandatangani XML palsu - termasuk assertion login - dengan secret yang benar-benar tidak ada. Bug-nya kecil; pelajaran soal apa yang sebenarnya dibuktikan verifikasi tidak kecil.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,560&family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/xmlseclibs-empty-hmac-key-signature-forgery.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/">
+</head>
+<body>
+<div class="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/id/">LLUNATIC<span class="cursor">_</span></a>
+    <div class="nav-links">
+      <a href="/id/arsip/">Arsip</a>
+      <a href="/id/tentang/">Tentang</a>
+      <a class="lang-toggle" href="/artikel/xmlseclibs-empty-hmac-key-signature-forgery/">EN</a>
+      <button class="icon-btn search-toggle" aria-label="search"></button>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+            <article class="article-hero"><div class="wrap-narrow">
+              <div class="kicker"><span class="dot"></span>artikel</div>
+              <h1>Ditandatangani dengan Ketiadaan: Bagaimana HMAC Key Kosong Memalsukan XML Signature</h1>
+              <div class="meta"><span>28 Desember 2026</span><span>·</span>
+              <span>6 mnt baca</span><a class="tag" href="/id/tag/concept/">concept</a> <a class="tag" href="/id/tag/xml-signature/">xml-signature</a> <a class="tag" href="/id/tag/saml/">saml</a> <a class="tag" href="/id/tag/php/">php</a></div>
+              <img class="cover" src="/assets/covers/xmlseclibs-empty-hmac-key-signature-forgery.jpg" alt="Ditandatangani dengan Ketiadaan: Bagaimana HMAC Key Kosong Memalsukan XML Signature">
+            </div></article>
+            <div class="article-body"><div class="wrap">
+              <div class="article-grid">
+                <div class="prose"><p>Pemeriksaan signature seharusnya menjawab satu pertanyaan: apakah seseorang yang memegang secret menyetujui dokumen ini persis seperti adanya? Pada 26 Desember 2026, library PHP xmlseclibs merilis versi 3.2.1 dan 5.0.3 untuk menutup kasus di mana jawabannya &quot;ya&quot;, padahal tidak ada seorang pun yang memegang secret apa pun. Celah itu, dilacak sebagai <span class="gterm" data-term="CVE" data-def="Common Vulnerabilities and Exposures — the official numbering system for published security vulnerabilities.">CVE</span>-2026-160417 dan dinilai <span class="gterm" data-term="CVSS" data-def="Common Vulnerability Scoring System: skor 0.0-10.0 untuk tingkat keparahan intrinsik sebuah celah (keterjangkauan, kompleksitas, dampak). Skor ini tidak mengatakan apa-apa tentang apakah ada yang benar-benar mengeksploitasi celah tersebut.">CVSS</span> v4.0 9.1 oleh VulnCheck selaku otoritas penomorannya, membuat XML palsu lolos verifikasi ketika <span class="gterm" data-term="HMAC" data-def="Hash-based Message Authentication Code: nilai yang dihitung dari pesan ditambah secret key bersama; hanya pemegang secret yang sama yang bisa menghasilkan nilai yang cocok, sehingga ia membuktikan integritas sekaligus kepemilikan secret.">HMAC</span> key yang dipakai untuk memeriksanya kosong - atau, pada rilis 3.x yang lebih lama, tidak pernah dimuat sama sekali.</p>
+<p>Kedengarannya seperti edge case sempit. Padahal tidak. xmlseclibs berada di bawah library <span class="gterm" data-term="SAML" data-def="Security Assertion Markup Language: standar berbasis XML untuk single sign-on, di mana identity provider mengirim assertion bertanda tangan yang menyatakan siapa pengguna dan apa yang boleh ia akses.">SAML</span> yang banyak dipakai seperti onelogin/php-saml dan simplesamlphp/saml2, pipa di balik sebagian besar login <span class="gterm" data-term="single sign-on" data-def="Login sekali ke identity provider lalu memakai bukti itu di banyak aplikasi, alih-alih memasukkan password terpisah untuk masing-masing.">single sign-on</span>. Ketika dokumen yang diperiksa adalah assertion login yang berkata &quot;orang ini administrator&quot;, signature yang terverifikasi dengan ketiadaan adalah authentication bypass berkostum kriptografi.</p>
+<h2 id="apa-yang-sebenarnya-dibuktikan-verifikasi"><span class="hnum">01</span>Apa yang sebenarnya dibuktikan verifikasi</h2>
+<p>Mulai dari konsepnya, karena bug ini hanya masuk akal setelah konsepnya jelas. <span class="gterm" data-term="XML signature" data-def="Nilai kriptografis yang ditempelkan ke dokumen XML, dihitung dari dokumen dan sebuah key, yang memungkinkan verifier memeriksa dokumen tidak diubah dan berasal dari pemegang key.">XML signature</span> tidak mengenkripsi apa pun. Ia menempelkan sebuah nilai yang dihitung dari dokumen ditambah sebuah key. Verifier menghitung ulang nilai itu lalu membandingkannya. Kalau keduanya cocok, verifier menyimpulkan dokumen tidak diubah dan dibuat oleh pemegang key yang sesuai.</p>
+<p>Ada dua keluarga. Pada signature asimetris (RSA, ECDSA), penanda tangan memakai private key dan siapa pun bisa memverifikasi dengan public key; pemalsuan menuntut pencurian separuh private-nya. Pada HMAC, kedua sisi berbagi satu secret: key yang sama menandatangani dan memverifikasi. Simetri itulah seluruh argumen keamanannya - kalau hanya kamu dan identity provider yang tahu secret-nya, HMAC yang cocok membuktikan dokumen berasal dari salah satu dari kalian.</p>
+<p>Perhatikan asumsi penopangnya: secret itu ada dan bersifat rahasia. String kosong tidak memenuhi keduanya. HMAC yang dihitung dengan key kosong adalah nilai yang bisa direproduksi siapa pun di Bumi, karena &quot;secret&quot;-nya adalah pengetahuan publik - ia adalah ketiadaan. Verifier yang menerimanya tidak memverifikasi identitas; ia memverifikasi aritmetika.</p>
+<h2 id="bagaimana-ketiadaan-menjadi-key-yang-sah"><span class="hnum">02</span>Bagaimana ketiadaan menjadi key yang sah</h2>
+<p>Advisory-nya (GHSA-mwcm-wf7h-hmgq, dilaporkan oleh Rahil Sahu) menjelaskan mekanismenya dengan presisi. Di <code>XMLSecurityKey::verifySignature()</code>, sebuah helper memutuskan apakah key yang dimuat layak menjadi material HMAC. Helper itu ada untuk menolak certificate atau public key yang keliru dipakai sebagai HMAC secret, dan ia menjawab &quot;layak&quot; untuk <code>null</code> dan string kosong, karena keduanya tidak mengandung struktur certificate yang bisa dideteksi. PHP lalu diam-diam mengubah <code>null</code> menjadi <code>&#x27;&#x27;</code> saat menghitung <code>hash_hmac()</code>, dan signature yang diharapkan menjadi HMAC dokumen di bawah key kosong - persis nilai yang akan dihitung penyerang di rumahnya.</p>
+<p>Separuh keduanya adalah <span class="gterm" data-term="algorithm confusion" data-def="Serangan di mana verifier membiarkan dokumen atau token tak tepercaya memilih algoritma kriptografi yang dipakai, sehingga penyerang memilih yang lebih lemah atau tidak dimaksudkan lalu verifier menurutinya.">algorithm confusion</span>: siapa yang memilih algoritmanya? Pada 3.x, pola umum <code>XMLSecurityDSig::locateKey()</code> membaca algoritma signature dari dokumen yang masuk itu sendiri lalu membangun objek key untuknya, tanpa memuat material key apa pun. Jadi penyerang mengirim XML yang mendeklarasikan HMAC-SHA1, aplikasi dengan patuh membangun HMAC key yang belum terisi, dan verifikasi membandingkan signature key-kosong milik penyerang dengan perhitungan key-kosong miliknya sendiri. Cocok. Dokumen memilih gemboknya, dan gemboknya tidak punya lubang kunci.</p>
+<p>Paparan bergantung pada branch. Sebelum 3.2.1, key yang belum terisi dan yang kosong diterima secara default. Pada 4.0.0 sampai 4.0.2, key belum terisi ditolak tetapi yang kosong masih lolos. Pada 5.0.0 sampai 5.0.2, key kosong lolos hanya jika HMAC-SHA1 diaktifkan lewat legacy mode atau daftar allowed algorithms, atau jika <code>verifySignature()</code> dipanggil langsung. Aplikasi yang selalu memuat secret, certificate, atau public key yang tidak kosong tidak terdampak - kalimat terpenting di advisory itu, dan kalimat yang kebanyakan tim tidak bisa jawab tentang kode mereka sendiri tanpa melihat.</p>
+<h2 id="mengapa-tidak-terdampak-sulit-diklaim"><span class="hnum">03</span>Mengapa &quot;tidak terdampak&quot; sulit diklaim</h2>
+<p>Inilah bagian yang tidak nyaman. Kebanyakan aplikasi tidak pernah memanggil xmlseclibs secara langsung; ia datang sebagai dependency transitif dari library SAML, dan jalur verifikasinya dirakit dari konfigurasi: path certificate di sini, secret dari environment variable di sana. Kalau environment variable itu hilang di satu deployment, nilai config default-nya string kosong, atau jalur fallback membangun key dari dokumen, aplikasi bisa tergelincir ke pola rentan tanpa satu baris kode pun yang jelas-jelas salah.</p>
+<p>Itulah pelajaran yang bisa digeneralisasi, dan jangkauannya jauh melampaui PHP. Setiap rutin verifikasi punya tiga input: dokumen, algoritma, dan key. Keamanan menuntut verifier - bukan dokumen - yang mengunci algoritma, dan menuntut key hadir serta tidak remeh sebelum perbandingan apa pun terjadi. Pemeriksaan yang tetap jalan ketika inputnya hilang bukanlah <span class="gterm" data-term="fail closed" data-def="Merancang pemeriksaan agar input yang hilang, rusak, atau tak terduga menyebabkan penolakan, bukan penerimaan; keadaan aman adalah default ketika sesuatu salah.">fail closed</span>; itu fail open dengan langkah ekstra. Perbaikan di 3.2.1 adalah satu baris penalaran persis ini: terima hanya key skalar yang bentuk string-nya tidak kosong. Versi 5.0.3 melangkah lebih jauh dan melempar exception eksplisit, karena dalam kode keamanan, crash yang keras mengalahkan &quot;ya&quot; yang senyap.</p>
+<p>Juga tidak ada key yang bisa dirotasi sesudahnya. Key kosong tidak pernah menjadi secret, jadi tidak ada yang bisa dicabut - tetapi assertion apa pun yang pernah diterima jalur itu patut dicurigai, dan signature palsu meninggalkan verifikasi sukses di log, bukan error. Per 27 Desember 2026, belum ada eksploitasi di dunia nyata yang dilaporkan dan CVE ini tidak ada di katalog Known Exploited Vulnerabilities milik CISA. Namun pemalsuannya bisa direproduksi siapa pun yang bisa mengirim dokumen, jadi status itu harus diperlakukan sebagai keunggulan awal, bukan vonis.</p>
+<h2 id="apa-yang-harus-dilakukan"><span class="hnum">04</span>Apa yang harus dilakukan</h2>
+<ol>
+<li><strong>Inventarisasi dependency-nya, termasuk salinan transitif.</strong></li>
+</ol>
+<pre><code class="language-bash">composer show robrichards/xmlseclibs
+composer why robrichards/xmlseclibs
+grep -n -A 3 &#x27;&quot;name&quot;: &quot;robrichards/xmlseclibs&quot;&#x27; composer.lock</code></pre>
+<ol>
+<li><strong>Upgrade ke jalur yang sudah ditambal.</strong> Pindahkan instalasi 1.x, 2.x, dan 3.x ke 3.2.1 atau lebih baru, dan instalasi 4.x atau 5.x ke 5.0.3 atau lebih baru - tidak ada patch 4.x, jadi pengguna 4.x menyeberangi major version dan harus menguji jalur signature mereka. Lalu deploy ulang dan buat ulang container; perubahan lock file tidak mengubah proses yang sedang berjalan.</li>
+</ol>
+<ol>
+<li><strong>Audit jalur verifikasinya, bukan cuma versinya.</strong> Cari referensi <code>locateKey</code> dan HMAC-SHA1, lalu baca kode di sekitarnya: apakah key atau certificate asli selalu dimuat sebelum <code>verify()</code> berjalan, di setiap jalur, termasuk jalur error dan fallback? Kalau belum bisa upgrade segera, memuat key tidak kosong di semua tempat adalah workaround-nya - tetapi ia harus mencakup SAML, SOAP, dan XML kustom sekaligus, karena satu jalur yang terlupa membiarkan pintunya terbuka.</li>
+</ol>
+<ol>
+<li><strong>Kunci algoritma di sisi verifier.</strong> Putuskan di konfigurasi kamu sendiri algoritma signature apa saja yang diterima, dan tolak dokumen yang mendeklarasikan selain itu. Begitu dokumen yang memilih algoritma, kamu tinggal berjarak satu keanehan library dari memverifikasi dengan key apa pun yang ada di kepala penyerang.</li>
+</ol>
+<ol>
+<li><strong>Periksa log untuk algoritma yang salah.</strong> Kalau deployment kamu mengharapkan assertion RSA atau ECDSA, cari HMAC-SHA1 yang muncul di metadata signature. Temuan adalah petunjuk, bukan bukti - sebagian deployment memakai HMAC secara sah - tetapi korelasikan dengan akun dan aksi yang tidak bisa kamu jelaskan.</li>
+</ol>
+<h2 id="vonisnya"><span class="hnum">05</span>Vonisnya</h2>
+<p>CVE-2026-160417 adalah bug satu baris dengan moral buku teks: pemeriksaan signature membuktikan kepemilikan secret hanya jika kodenya menolak berjalan tanpa secret. &quot;Kosong&quot; harus diperlakukan sebagai &quot;tidak ada&quot;, tidak ada harus berarti tolak, dan algoritma harus datang dari kebijakan verifier, tidak pernah dari dokumen yang minta dipercaya. Tambal xmlseclibs ke 3.2.1 atau 5.0.3, lalu baca jalur verifikasi kamu sendiri dan ajukan pertanyaan yang dipaksakan bug ini: kalau key-nya diam-diam gagal dimuat malam ini, apakah login saya akan gagal - atau justru mulai menerima signature dari siapa pun?</p>
+<h2 id="sumber"><span class="hnum">06</span>Sumber</h2>
+<ul>
+<li>Ostorlab, &quot;xmlseclibs Signature Forgery via Empty HMAC Key (CVE-2026-160417)&quot;, 27 Desember 2026 - https://blog.ostorlab.co/xmlseclibs-signature-forgery-empty-hmac-cve-2026-160417.html</li>
+<li>Valitron, &quot;Flash: Forged XML signatures via empty HMAC key in xmlseclibs (CVE-2026-160417)&quot;, 27 Desember 2026 - https://www.valitron.se/lang/en/news/2026-12-27-xmlseclibs-cve-2026-160417/</li>
+<li>ForeThreat, &quot;xmlseclibs fixes a signature forgery flaw that accepts an empty HMAC key&quot;, 26 Desember 2026 - https://forethreat.com/news/xmlseclibs-cve-2026-160417-signature-forgery-dec-2026/</li>
+</ul><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/adminer-login-page-rce-nul-byte-audit/"><span class="dir">← sebelumnya</span><span class="t">Halaman Login-nya yang Jadi Exploit: Audit Adminer Setelah RCE NUL Byte 9.8</span></a><span></span></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#apa-yang-sebenarnya-dibuktikan-verifikasi">Apa yang sebenarnya dibuktikan verifikasi</a></li><li style="margin-left:0px"><a href="#bagaimana-ketiadaan-menjadi-key-yang-sah">Bagaimana ketiadaan menjadi key yang sah</a></li><li style="margin-left:0px"><a href="#mengapa-tidak-terdampak-sulit-diklaim">Mengapa &quot;tidak terdampak&quot; sulit diklaim</a></li><li style="margin-left:0px"><a href="#apa-yang-harus-dilakukan">Apa yang harus dilakukan</a></li><li style="margin-left:0px"><a href="#vonisnya">Vonisnya</a></li><li style="margin-left:0px"><a href="#sumber">Sumber</a></li></ol></aside>
+              </div>
+            </div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© <span class="js-year">2026</span> llunaticsys</span>
+      <span>catatan keamanan dari sisi gelap internet</span>
+      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="search-overlay">
+  <div class="search-box">
+    <input type="text" placeholder="cari artikel…" aria-label="search">
+    <div class="search-hint">ketik minimal 2 huruf · esc untuk tutup · ctrl+k dari mana saja</div>
+    <div class="search-results" data-empty="nggak ketemu — coba kata kunci lain."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

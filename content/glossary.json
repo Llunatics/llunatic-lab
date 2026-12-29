@@ -1013,5 +1013,29 @@
   "fail closed": {
     "en": "Designing a check so that missing, broken, or unexpected inputs cause rejection rather than acceptance; the safe state is the default when something goes wrong.",
     "id": "Merancang pemeriksaan agar input yang hilang, rusak, atau tak terduga menyebabkan penolakan, bukan penerimaan; keadaan aman adalah default ketika sesuatu salah."
+  },
+  "PSA": {
+    "en": "Professional services automation: software that runs a service provider's ticketing, billing, contracts and client communications in one place, which makes it a central store of client data and integration credentials.",
+    "id": "Professional services automation: software yang menjalankan ticketing, billing, kontrak, dan komunikasi klien sebuah provider dalam satu tempat, sehingga ia menjadi penyimpanan pusat data klien dan credential integrasi."
+  },
+  "WAF": {
+    "en": "Web application firewall: a filter in front of a web application that inspects HTTP requests and blocks patterns matching known attacks; a useful stopgap, but pattern rules can be evaded by tweaking a public exploit.",
+    "id": "Web application firewall: filter di depan aplikasi web yang memeriksa request HTTP dan memblokir pola yang cocok dengan serangan yang dikenal; penahan sementara yang berguna, tetapi rule pola bisa dihindari dengan mengubah exploit publik."
+  },
+  "reverse shell": {
+    "en": "A connection initiated from a compromised machine back to the attacker's system, giving the attacker an interactive command shell on the victim despite inbound firewall rules.",
+    "id": "Koneksi yang dimulai dari mesin yang bobol kembali ke sistem penyerang, memberi penyerang command shell interaktif di korban meski ada rule firewall inbound."
+  },
+  "SeImpersonatePrivilege": {
+    "en": "A Windows privilege that lets a process impersonate another security context; service accounts such as IIS app pools often hold it, and attackers abuse it to escalate from a service account to SYSTEM.",
+    "id": "Privilege Windows yang memungkinkan proses meniru konteks keamanan lain; akun layanan seperti application pool IIS sering memegangnya, dan penyerang menyalahgunakannya untuk naik dari akun layanan ke SYSTEM."
+  },
+  "API key": {
+    "en": "A secret token an application issues so a caller can use its API; an administrator API key grants full control through the API without an interactive login, and stays valid until revoked.",
+    "id": "Token rahasia yang diterbitkan aplikasi agar pemanggil bisa memakai API-nya; API key administrator memberi kendali penuh lewat API tanpa login interaktif, dan tetap berlaku sampai dicabut."
+  },
+  "indicators of compromise": {
+    "en": "Observable artifacts - log entries, accounts, files, user agents, IP addresses - that suggest a system has been breached; useful for hunting, but most are easy for an attacker to change.",
+    "id": "Artefak yang bisa diamati - entri log, akun, file, user agent, alamat IP - yang mengisyaratkan sistem telah dibobol; berguna untuk berburu, tetapi kebanyakan mudah diubah penyerang."
   }
 }

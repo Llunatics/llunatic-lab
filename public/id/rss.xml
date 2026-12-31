@@ -4,7 +4,11 @@
 <title>llunatic-lab (id)</title><link>https://lab.llunaticsys.web.id/id/</link>
 <description>Catatan keamanan dari sisi gelap internet</description>
 <language>id</language>
-<item><title>Halo2Shell: Flag Slack Mengubah Tiket Anonim Jadi SYSTEM</title>
+<item><title>glib*hit: Bug glibc Berusia 26 Tahun yang Mengubah Terjemahan Jadi Root</title>
+            <link>https://lab.llunaticsys.web.id/id/artikel/glibhit-glibc-output-charset-cve-2026-136270/</link>
+            <description>CVE-2026-136270 bersembunyi di glibc sejak 1999: environment variable OUTPUT_CHARSET yang tidak disanitasi bisa masuk ke program setuid, dan konversi UTF-7 diam-diam memakan terminator pesan error hasil terjemahan. Wakefield mempublikasikan tekniknya pada 29 Desember 2026, exploit publik menyusul 30 Desember, dan fix-nya sudah ada di update distro sejak 8 Desember.</description>
+            <pubDate>Fri, 01 Jan 2027 00:00:00 -0000</pubDate>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/glibhit-glibc-output-charset-cve-2026-136270/</guid></item><item><title>Halo2Shell: Flag Slack Mengubah Tiket Anonim Jadi SYSTEM</title>
             <link>https://lab.llunaticsys.web.id/id/artikel/halo2shell-halopsa-cve-2026-160777/</link>
             <description>Pada 27 Desember 2026, exploit chain publik bernama Halo2Shell menunjukkan bagaimana request tanpa autentikasi ke HaloPSA bisa mencetak API key administrator dan berakhir di eksekusi kode level SYSTEM. Eksploitasi menyusul dalam waktu sekitar dua belas jam, dan server self-hosted adalah yang masih menanggung risikonya.</description>
             <pubDate>Wed, 30 Dec 2026 00:00:00 -0000</pubDate>
@@ -80,10 +84,6 @@
             <link>https://lab.llunaticsys.web.id/id/artikel/todoist-breach-stolen-credential-chain/</link>
             <description>Antara 22 dan 23 November, satu kredensial developer yang dicuri membuat penyerang menulis ulang workflow CI, merebut sistem sign-in karyawan, lalu masuk ke database produksi Todoist — membocorkan alamat email dan password hash berusia satu dekade milik sekitar 6% pengguna. Pelanggaran ini adalah contoh klasik credential chaining, dan utang teknis yang sudah lama kedaluwarsa.</description>
             <pubDate>Sun, 29 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/todoist-breach-stolen-credential-chain/</guid></item><item><title>Shirudo: Perisai eBPF dari OpenAI dan Cisco untuk Menutup Celah Patch</title>
-            <link>https://lab.llunaticsys.web.id/id/artikel/shirudo-openai-cisco-ebpf-shields/</link>
-            <description>Kerentanan kritis bocor di hari Jumat. Patch-nya baru datang berminggu-minggu kemudian. Pada 23 November 2026, OpenAI dan Cisco merilis Shirudo sebagai open-source — runtime eBPF yang membiarkan AI agent menulis perisai sementara untuk celah itu dan memasangnya ke sistem Linux yang sedang berjalan, tanpa reboot.</description>
-            <pubDate>Fri, 27 Nov 2026 00:00:00 -0000</pubDate>
-            <guid>https://lab.llunaticsys.web.id/id/artikel/shirudo-openai-cisco-ebpf-shields/</guid></item>
+            <guid>https://lab.llunaticsys.web.id/id/artikel/todoist-breach-stolen-credential-chain/</guid></item>
 </channel>
 </rss>

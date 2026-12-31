@@ -1037,5 +1037,29 @@
   "indicators of compromise": {
     "en": "Observable artifacts - log entries, accounts, files, user agents, IP addresses - that suggest a system has been breached; useful for hunting, but most are easy for an attacker to change.",
     "id": "Artefak yang bisa diamati - entri log, akun, file, user agent, alamat IP - yang mengisyaratkan sistem telah dibobol; berguna untuk berburu, tetapi kebanyakan mudah diubah penyerang."
+  },
+  "glibc": {
+    "en": "The GNU C Library — the standard C library almost every program on Debian, Ubuntu, Fedora, Arch and other mainstream Linux distributions links against, handling everything from memory allocation to translations.",
+    "id": "GNU C Library — pustaka standar C yang dipakai hampir semua program di Debian, Ubuntu, Fedora, Arch, dan distribusi Linux mainstream lainnya, menangani segalanya dari alokasi memori sampai terjemahan."
+  },
+  "setuid": {
+    "en": "A file permission bit that makes a program run with its owner's privileges (usually root) instead of the caller's — how tools like su and sudo work, and why bugs in them are so valuable.",
+    "id": "Bit permission file yang membuat program berjalan dengan privilege pemiliknya (biasanya root), bukan pemanggilnya — begitulah tool seperti su dan sudo bekerja, dan kenapa bug di dalamnya sangat berharga."
+  },
+  "format string": {
+    "en": "The template string printf-style functions use to format output, with placeholders like %s and %n. If an attacker controls it, %n can write to memory, turning a printing bug into code execution.",
+    "id": "String template yang dipakai fungsi gaya printf untuk memformat output, dengan placeholder seperti %s dan %n. Kalau penyerang mengendalikannya, %n bisa menulis ke memori, mengubah bug pencetakan menjadi eksekusi kode."
+  },
+  "gettext": {
+    "en": "GNU's internationalization system: programs look up translated messages at runtime, converting them to the user's language and character set.",
+    "id": "Sistem internasionalisasi GNU: program mencari pesan hasil terjemahan saat runtime, mengonversinya ke bahasa dan character set pengguna."
+  },
+  "AT_SECURE": {
+    "en": "A flag the Linux kernel sets when a program starts with elevated privileges (setuid/setgid). glibc reacts by ignoring or stripping environment variables an attacker could abuse.",
+    "id": "Flag yang dipasang kernel Linux saat program berjalan dengan privilege yang ditinggikan (setuid/setgid). glibc bereaksi dengan mengabaikan atau membuang environment variable yang bisa disalahgunakan penyerang."
+  },
+  "backport": {
+    "en": "Applying a fix from a newer upstream release to an older version a distribution still ships, so the version number stays old while the bug is patched.",
+    "id": "Menerapkan fix dari rilis upstream yang lebih baru ke versi lama yang masih dikirim sebuah distribusi, sehingga nomor versinya tetap lama sementara bug-nya sudah ter-patch."
   }
 }

@@ -38,11 +38,11 @@ S = {
     "search_hint": "Type 2+ characters · Esc to close · Ctrl K anywhere",
     "search_empty": "Nothing found — try another keyword.",
     "foot_tag": "Security notes from the dark side of the internet",
-    "kicker_hero": "Security notes from the dark side of the internet",
+    "kicker_hero": "Security notes — from the dark side of the internet",
     "hero_h1": "Security <em>notes</em> for those who refuse to be the <em>next victim.</em>",
     "lede": ("Threat intel, tutorials, and cybersecurity case breakdowns. "
-             "Technical terms come with explanations: hover or tap "
-             "dotted-underlined words."),
+             "Technical terms come with explanations: just <strong>hover</strong> "
+             "or tap dotted-underlined words."),
     "stats_articles": "articles", "stats_topics": "topics",
     "stats_freq": "published 3–4× a week",
     "stats_cadence": "per week", "stats_updated": "Latest entry",
@@ -83,11 +83,11 @@ S = {
     "search_hint": "Ketik 2+ huruf · Esc untuk tutup · Ctrl K dari mana saja",
     "search_empty": "Tidak ditemukan — coba kata kunci lain.",
     "foot_tag": "Catatan keamanan dari sisi gelap internet",
-    "kicker_hero": "Catatan keamanan dari sisi gelap internet",
+    "kicker_hero": "Catatan keamanan — dari sisi gelap internet",
     "hero_h1": "Catatan <em>keamanan</em> untuk yang tidak mau jadi korban <em>berikutnya.</em>",
     "lede": ("Threat intel, tutorial, dan bedah kasus keamanan siber. "
-             "Istilah teknis ada penjelasannya: arahkan kursor atau ketuk "
-             "kata bergaris titik-titik. Istilah teknis dibiarkan dalam bahasa Inggris."),
+             "Istilah teknis ada penjelasannya: cukup <strong>arahkan kursor</strong> "
+             "atau ketuk kata bergaris titik-titik. Istilah teknis dibiarkan dalam bahasa Inggris."),
     "stats_articles": "artikel", "stats_topics": "topik",
     "stats_freq": "terbit 3–4× seminggu",
     "stats_cadence": "per minggu", "stats_updated": "Terbaru",
@@ -359,7 +359,7 @@ def index_row(a, n, lang):
     )
     return f"""<li class="index-row rv">
       <div class="row-head">
-        <div class="row-head-left"><span class="row-num" aria-hidden="true">{n:02d}</span>{cat_html}</div>
+        <div class="row-head-left"><span class="row-num" aria-hidden="true">/{n:02d}</span>{cat_html}</div>
         <div class="meta"><span>{tgl_short(lang, a['date'])}</span><span aria-hidden="true">·</span><span>{a['mins']} {S[lang]['min_short']}</span></div>
       </div>
       <div class="row-main">
@@ -439,39 +439,25 @@ def main():
             f'<div class="chips">{more_chips}</div></details>'
             if more_chips else ""
         )
-        latest_date = tgl_short(lang, arts[0]["date"]) if arts else ""
         home = f"""
         <section class="hero"><div class="wrap">
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <div class="kicker"><span class="dot" aria-hidden="true"></span>{st['kicker_hero']}</div>
-              <h1>{st['hero_h1']}</h1>
-              <p class="lede">{st['lede']}</p>
-            </div>
-            <aside class="lab-panel" aria-label="Lab overview">
-              <div class="lab-panel-head">
-                <span class="lab-id">{st['lab_index']}</span>
-                <span class="lab-date">{latest_date}</span>
-              </div>
-              <div class="lab-stats">
-                <div class="lab-stat"><b>{len(arts)}</b><span>{st['stats_articles']}</span></div>
-                <div class="lab-stat"><b>{len(all_tags)}</b><span>{st['stats_topics']}</span></div>
-                <div class="lab-stat"><b>3–4×</b><span>{st['stats_cadence']}</span></div>
-              </div>
-              <div class="lab-panel-foot">
-                <span>{st['lab_lang']}</span>
-                <a href="/{pfx(lang)}arsip/">{st['all_archive']}</a>
-              </div>
-            </aside>
+          <div class="kicker"><span class="dot" aria-hidden="true"></span>{st['kicker_hero']}</div>
+          <h1>{st['hero_h1']}</h1>
+          <p class="lede">{st['lede']}</p>
+          <div class="hero-meta">
+            <span><b>{len(arts):02d}</b> {st['stats_articles']}</span>
+            <span><b>{len(all_tags):02d}</b> {st['stats_topics']}</span>
+            <span>{st['stats_freq']}</span>
           </div>
         </div>
         <div class="ticker" role="region" aria-label="{st['latest']}"><div class="ticker-track">{ticker_items}</div></div>
         </section>
         <section class="home-section"><div class="wrap">
-          <div class="sec-head rv"><h2>{st['latest']}</h2>
+          <div class="sec-head rv"><h2><span class="idx">01</span>{st['latest']}</h2>
           <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a></div>
           <ol class="index-list home-list">{rows}</ol>
-          <div class="sec-head rv"><h2>{st['topics_head']}</h2></div>
+          <div class="sec-head rv"><h2><span class="idx">02</span>{st['topics_head']}</h2>
+          <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a></div>
           <div class="chips rv">{top_chips}</div>
           {more_block}
         </div></section>"""
@@ -504,7 +490,7 @@ def main():
             art = f"""
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
-                <div class="kicker">{st['article']}</div>
+                <div class="kicker"><span class="dot" aria-hidden="true"></span>{st['article']}</div>
                 <h1>{html.escape(a['title'])}</h1>
                 <div class="article-meta">
                   <div class="meta"><span>{tgl(lang, a['date'])}</span><span aria-hidden="true">·</span><span>{a['mins']} {st['min_read']}</span></div>
@@ -532,7 +518,7 @@ def main():
         for a in arts:
             by_year.setdefault(a["date"][:4], []).append(a)
         arch = (f'<div class="page-head"><div class="wrap"><div class="kicker">'
-                f'{st["archive_kicker"]}</div>'
+                f'<span class="dot" aria-hidden="true"></span>{st["archive_kicker"]}</div>'
                 f'<h1>{st["archive_h1"]}</h1></div></div><div class="wrap">')
         for year in sorted(by_year, reverse=True):
             arch += f'<div class="arch-year rv">{year}</div><ol class="index-list">'
@@ -552,7 +538,7 @@ def main():
             tagged = [a for a in arts if t in a["tags"]]
             rows = "\n".join(index_row(a, i + 1, lang) for i, a in enumerate(tagged))
             c = (f'<div class="page-head"><div class="wrap"><div class="kicker">'
-                 f'{st["topic_kicker"]}</div><h1><span class="tag-hash">#</span>{t}</h1></div></div>'
+                 f'<span class="dot" aria-hidden="true"></span>{st["topic_kicker"]}</div><h1><span class="tag-hash">#</span>{t}</h1></div></div>'
                  f'<div class="wrap"><ol class="index-list">{rows}</ol></div>')
             d = pre / "tag" / t; d.mkdir(parents=True)
             page._cur = tag_url(t, lang)
@@ -563,7 +549,7 @@ def main():
         # ---- about ----
         about = f"""
         <div class="page-head"><div class="wrap">
-          <div class="kicker">{st['about_kicker']}</div>
+          <div class="kicker"><span class="dot" aria-hidden="true"></span>{st['about_kicker']}</div>
           <h1>{st['about_h1']}</h1>
         </div></div>
         <div class="wrap"><div class="about-grid rv"><div>

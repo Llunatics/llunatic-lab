@@ -8,10 +8,10 @@
 <meta property="og:title" content="Halaman Login-nya yang Jadi Exploit: Audit Adminer Setelah RCE NUL Byte 9.8">
 <meta property="og:description" content="Adminer 6.3.4, dirilis 25 Desember 2026, menutup celah kritis yang membuat pengunjung mana pun yang bisa membuka halaman login dapat menjalankan kode di web server - tanpa akun, tanpa password. Jebakannya ada di jalur update: image Docker resminya masih membawa 6.3.2 yang rentan, jadi pull latest tidak menambal apa pun. Ini cara kerja rantainya dan cara mengaudit semua salinan yang kamu punya.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/adminer-login-page-rce-nul-byte-audit.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/adminer-login-page-rce-nul-byte-audit/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/adminer-login-page-rce-nul-byte-audit/">
@@ -37,12 +37,9 @@
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
-                <div class="kicker"><span class="dot" aria-hidden="true"></span>Artikel</div>
+                <div class="hero-path"><span>Catatan</span><span class="sep" aria-hidden="true">/</span><span>27 Desember 2026</span><span class="sep" aria-hidden="true">·</span><span>7 mnt baca</span></div>
                 <h1>Halaman Login-nya yang Jadi Exploit: Audit Adminer Setelah RCE NUL Byte 9.8</h1>
-                <div class="article-meta">
-                  <div class="meta"><span>27 Desember 2026</span><span aria-hidden="true">·</span><span>7 mnt baca</span></div>
-                  <div class="row-tags"><a class="tag" href="/id/tag/hands-on/">hands-on</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/adminer/">adminer</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/php/">php</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/database/">database</a></div>
-                </div>
+                <div class="article-meta"><div class="row-tags"><a class="tag" href="/id/tag/hands-on/">#hands-on</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/id/tag/adminer/">#adminer</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/id/tag/php/">#php</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/id/tag/database/">#database</a></div></div>
               </div>
               <img class="cover" src="/assets/covers/adminer-login-page-rce-nul-byte-audit.jpg" alt="Halaman Login-nya yang Jadi Exploit: Audit Adminer Setelah RCE NUL Byte 9.8">
             </div></article>
@@ -91,7 +88,7 @@ docker ps --format &#x27;{{.Names}} {{.Image}}&#x27; | grep -i adminer</code></p
 <li>The Hacker News, &quot;Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version&quot;, 25 December 2026 - https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</li>
 <li>Adminer security advisory GHSA-ppcf-545x-q33p, &quot;Anyone who can open the login page can run code on the server (PDO PostgreSQL, NUL byte in db)&quot;, 25 December 2026, via the analysis at https://dev.to/dohyeontech/open-the-login-page-run-code-on-the-server-adminers-pre-auth-rce-is-a-nul-byte-in-db-14ag</li>
 <li>Frame, &quot;Adminer 6.3.4 patches a critical login-page flaw&quot;, 26 December 2026 - https://frameprivacy.com/blog/adminer-preauth-rce-postgresql-6-3-4-2026</li>
-</ul><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/"><span class="dir">← Sebelumnya</span><span class="t">Rotasi Secret-nya, Penyusupnya Tetap Tinggal: Storm-3429 dan Breach Ivanti ITSM</span></a><a class="next" href="/id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/"><span class="dir">Berikutnya →</span><span class="t">Ditandatangani dengan Ketiadaan: Bagaimana HMAC Key Kosong Memalsukan XML Signature</span></a></div></div>
+</ul><div class="author-box rv"><div class="author-label">Penulis</div><p><strong>kou</strong> — catatan lapangan threat intelligence, analisis attack surface, dan pertahanan praktis.</p></div><nav class="pager rv" aria-label="Article navigation"><a class="pager-item" href="/id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/"><span class="dir">← Sebelumnya</span><span class="t">Rotasi Secret-nya, Penyusupnya Tetap Tinggal: Storm-3429 dan Breach Ivanti ITSM</span></a><a class="pager-item next" href="/id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/"><span class="dir">Berikutnya →</span><span class="t">Ditandatangani dengan Ketiadaan: Bagaimana HMAC Key Kosong Memalsukan XML Signature</span></a></nav></div>
                 <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#apa-yang-terjadi">Apa yang terjadi</a></li><li><a href="#rantainya-connect-dulu-periksa-belakangan">Rantainya: connect dulu, periksa belakangan</a></li><li><a href="#jebakan-update-nya">Jebakan update-nya</a></li><li><a href="#audit-salinanmu">Audit salinanmu</a></li><li><a href="#vonisnya">Vonisnya</a></li><li><a href="#sources">Sources</a></li></ol></aside>
               </div>
             </div></div>
@@ -99,34 +96,35 @@ docker ps --format &#x27;{{.Names}} {{.Image}}&#x27; | grep -i adminer</code></p
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand" href="/id/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+    <div class="foot-row">
+      <div class="foot-left">
+        <a class="foot-brand" href="/id/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
+      </div>
       <div class="foot-links">
         <a href="/id/arsip/">Arsip</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/id/tentang/">Tentang</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/id/rss.xml">RSS</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© <span class="js-year">2027</span> llunaticsys</span>
-      <span class="foot-tag">Catatan keamanan dari sisi gelap internet</span>
-    </div>
+    <div class="foot-note">Riset keamanan independen & catatan teknis</div>
   </div>
 </footer>
 
 <button type="button" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
 <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
   <div class="search-box">
-    <input type="text" placeholder="Cari artikel…" aria-label="search">
-    <div class="search-hint">Ketik 2+ huruf · Esc untuk tutup · Ctrl K dari mana saja</div>
-    <div class="search-results" data-empty="Tidak ditemukan — coba kata kunci lain."></div>
+    <input type="text" placeholder="Cari di indeks…" aria-label="search">
+    <div class="search-hint">Ketik 2+ huruf · Esc untuk tutup · Ctrl K</div>
+    <div class="search-results" data-empty="Tidak ada entri yang cocok."></div>
   </div>
 </div>
 

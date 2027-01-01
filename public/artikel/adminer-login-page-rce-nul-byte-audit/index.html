@@ -8,10 +8,10 @@
 <meta property="og:title" content="The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE">
 <meta property="og:description" content="Adminer 6.3.4, released 25 December 2026, fixes a critical flaw that let any visitor who could open the login page run code on the web server - no account, no password. The trap is the update path: the official Docker image still shipped the vulnerable 6.3.2, so pulling latest did not patch you. Here is how the chain works and how to audit every copy you own.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/adminer-login-page-rce-nul-byte-audit.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/adminer-login-page-rce-nul-byte-audit/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/adminer-login-page-rce-nul-byte-audit/">
@@ -37,12 +37,9 @@
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
-                <div class="kicker"><span class="dot" aria-hidden="true"></span>Article</div>
+                <div class="hero-path"><span>Entry</span><span class="sep" aria-hidden="true">/</span><span>27 December 2026</span><span class="sep" aria-hidden="true">·</span><span>8 min read</span></div>
                 <h1>The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</h1>
-                <div class="article-meta">
-                  <div class="meta"><span>27 December 2026</span><span aria-hidden="true">·</span><span>8 min read</span></div>
-                  <div class="row-tags"><a class="tag" href="/tag/hands-on/">hands-on</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/adminer/">adminer</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/php/">php</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/database/">database</a></div>
-                </div>
+                <div class="article-meta"><div class="row-tags"><a class="tag" href="/tag/hands-on/">#hands-on</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/adminer/">#adminer</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/php/">#php</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/database/">#database</a></div></div>
               </div>
               <img class="cover" src="/assets/covers/adminer-login-page-rce-nul-byte-audit.jpg" alt="The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE">
             </div></article>
@@ -91,7 +88,7 @@ docker ps --format &#x27;{{.Names}} {{.Image}}&#x27; | grep -i adminer</code></p
 <li>The Hacker News, &quot;Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version&quot;, 25 December 2026 - https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html</li>
 <li>Adminer security advisory GHSA-ppcf-545x-q33p, &quot;Anyone who can open the login page can run code on the server (PDO PostgreSQL, NUL byte in db)&quot;, 25 December 2026, via the analysis at https://dev.to/dohyeontech/open-the-login-page-run-code-on-the-server-adminers-pre-auth-rce-is-a-nul-byte-in-db-14ag</li>
 <li>Frame, &quot;Adminer 6.3.4 patches a critical login-page flaw&quot;, 26 December 2026 - https://frameprivacy.com/blog/adminer-preauth-rce-postgresql-6-3-4-2026</li>
-</ul><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/ivanti-itsm-storm-3429-self-issued-secrets/"><span class="dir">← Previous</span><span class="t">Rotate the Secret, Keep the Intruder: Storm-3429 and the Ivanti ITSM Breach</span></a><a class="next" href="/artikel/xmlseclibs-empty-hmac-key-signature-forgery/"><span class="dir">Next →</span><span class="t">Signed With Nothing: How an Empty HMAC Key Forged XML Signatures</span></a></div></div>
+</ul><div class="author-box rv"><div class="author-label">Author</div><p><strong>kou</strong> — field notes on threat intelligence, attack surface analysis, and practical defense.</p></div><nav class="pager rv" aria-label="Article navigation"><a class="pager-item" href="/artikel/ivanti-itsm-storm-3429-self-issued-secrets/"><span class="dir">← Previous</span><span class="t">Rotate the Secret, Keep the Intruder: Storm-3429 and the Ivanti ITSM Breach</span></a><a class="pager-item next" href="/artikel/xmlseclibs-empty-hmac-key-signature-forgery/"><span class="dir">Next →</span><span class="t">Signed With Nothing: How an Empty HMAC Key Forged XML Signatures</span></a></nav></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#what-happened">What happened</a></li><li><a href="#the-chain-connect-first-check-later">The chain: connect first, check later</a></li><li><a href="#the-update-trap">The update trap</a></li><li><a href="#audit-your-copies">Audit your copies</a></li><li><a href="#the-verdict">The verdict</a></li><li><a href="#sources">Sources</a></li></ol></aside>
               </div>
             </div></div>
@@ -99,34 +96,35 @@ docker ps --format &#x27;{{.Names}} {{.Image}}&#x27; | grep -i adminer</code></p
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+    <div class="foot-row">
+      <div class="foot-left">
+        <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
+      </div>
       <div class="foot-links">
         <a href="/arsip/">Archive</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/tentang/">About</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/rss.xml">RSS</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© <span class="js-year">2027</span> llunaticsys</span>
-      <span class="foot-tag">Security notes from the dark side of the internet</span>
-    </div>
+    <div class="foot-note">Independent security research & field notes</div>
   </div>
 </footer>
 
 <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
 <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
   <div class="search-box">
-    <input type="text" placeholder="Search articles…" aria-label="search">
-    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K anywhere</div>
-    <div class="search-results" data-empty="Nothing found — try another keyword."></div>
+    <input type="text" placeholder="Search index…" aria-label="search">
+    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K</div>
+    <div class="search-results" data-empty="No matching entries."></div>
   </div>
 </div>
 

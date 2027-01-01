@@ -8,10 +8,10 @@
 <meta property="og:title" content="Shirudo: OpenAI and Cisco&#x27;s eBPF Shield for the Patch Gap">
 <meta property="og:description" content="A critical vulnerability drops on a Friday. The patch lands weeks later. On November 23, 2026, OpenAI and Cisco open-sourced Shirudo — an eBPF runtime that lets an AI agent write a temporary shield for the flaw and load it onto live Linux systems, no reboot required.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/shirudo-openai-cisco-ebpf-shields.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/shirudo-openai-cisco-ebpf-shields/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/shirudo-openai-cisco-ebpf-shields/">
@@ -37,12 +37,9 @@
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
-                <div class="kicker"><span class="dot" aria-hidden="true"></span>Article</div>
+                <div class="hero-path"><span>Entry</span><span class="sep" aria-hidden="true">/</span><span>27 November 2026</span><span class="sep" aria-hidden="true">·</span><span>6 min read</span></div>
                 <h1>Shirudo: OpenAI and Cisco&#x27;s eBPF Shield for the Patch Gap</h1>
-                <div class="article-meta">
-                  <div class="meta"><span>27 November 2026</span><span aria-hidden="true">·</span><span>6 min read</span></div>
-                  <div class="row-tags"><a class="tag" href="/tag/tools/">tools</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/ebpf/">ebpf</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/shirudo/">shirudo</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/openai/">openai</a></div>
-                </div>
+                <div class="article-meta"><div class="row-tags"><a class="tag" href="/tag/tools/">#tools</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/ebpf/">#ebpf</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/shirudo/">#shirudo</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/openai/">#openai</a></div></div>
               </div>
               <img class="cover" src="/assets/covers/shirudo-openai-cisco-ebpf-shields.jpg" alt="Shirudo: OpenAI and Cisco&#x27;s eBPF Shield for the Patch Gap">
             </div></article>
@@ -74,7 +71,7 @@
 <li><strong>Watch the shield catalog.</strong> The project&#x27;s real value will arrive when tested shields ship alongside disclosures. Until then, every shield is a custom job — and custom kernel code written by an agent is exactly the thing that needs the signed, TPM-attested pipeline Shirudo is building.</li>
 <li><strong>Keep patching.</strong> A shield is a seatbelt, not a repair. It keeps you alive while the fix is built; it is not a reason to skip the fix.</li>
 </ol>
-<p>Greg Brockman, OpenAI&#x27;s president and co-founder, put it plainly at the launch: &quot;Finding a bug today doesn&#x27;t mean you can patch every system tomorrow.&quot; That sentence is the whole thesis. The patch gap is not a scheduling failure — it is a structural fact of how software ships. Shirudo is the first serious attempt to defend inside that gap instead of just apologizing for it. Whether it works at scale is still an open question, and the honest answer is that nobody knows yet. But for the first time, someone is building the tooling to find out — in the open, with the code public, and with the trust model designed first. That alone makes it worth your attention.</p><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/certificate-transparency/"><span class="dir">← Previous</span><span class="t">Certificate Transparency: The Public Ledger That Catches Rogue Certificates</span></a><a class="next" href="/artikel/todoist-breach-stolen-credential-chain/"><span class="dir">Next →</span><span class="t">Todoist Breach: How One Stolen Credential Chained Its Way Into Production</span></a></div></div>
+<p>Greg Brockman, OpenAI&#x27;s president and co-founder, put it plainly at the launch: &quot;Finding a bug today doesn&#x27;t mean you can patch every system tomorrow.&quot; That sentence is the whole thesis. The patch gap is not a scheduling failure — it is a structural fact of how software ships. Shirudo is the first serious attempt to defend inside that gap instead of just apologizing for it. Whether it works at scale is still an open question, and the honest answer is that nobody knows yet. But for the first time, someone is building the tooling to find out — in the open, with the code public, and with the trust model designed first. That alone makes it worth your attention.</p><div class="author-box rv"><div class="author-label">Author</div><p><strong>kou</strong> — field notes on threat intelligence, attack surface analysis, and practical defense.</p></div><nav class="pager rv" aria-label="Article navigation"><a class="pager-item" href="/artikel/certificate-transparency/"><span class="dir">← Previous</span><span class="t">Certificate Transparency: The Public Ledger That Catches Rogue Certificates</span></a><a class="pager-item next" href="/artikel/todoist-breach-stolen-credential-chain/"><span class="dir">Next →</span><span class="t">Todoist Breach: How One Stolen Credential Chained Its Way Into Production</span></a></nav></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#what-a-shield-actually-is">What a shield actually is</a></li><li><a href="#four-pillars-one-trust-problem">Four pillars, one trust problem</a></li><li><a href="#the-java4shell-test-and-why-it-matters-here">The Java4Shell test — and why it matters here</a></li><li><a href="#what-to-do-with-it-now">What to do with it now</a></li></ol></aside>
               </div>
             </div></div>
@@ -82,34 +79,35 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+    <div class="foot-row">
+      <div class="foot-left">
+        <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
+      </div>
       <div class="foot-links">
         <a href="/arsip/">Archive</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/tentang/">About</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/rss.xml">RSS</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© <span class="js-year">2027</span> llunaticsys</span>
-      <span class="foot-tag">Security notes from the dark side of the internet</span>
-    </div>
+    <div class="foot-note">Independent security research & field notes</div>
   </div>
 </footer>
 
 <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
 <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
   <div class="search-box">
-    <input type="text" placeholder="Search articles…" aria-label="search">
-    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K anywhere</div>
-    <div class="search-results" data-empty="Nothing found — try another keyword."></div>
+    <input type="text" placeholder="Search index…" aria-label="search">
+    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K</div>
+    <div class="search-results" data-empty="No matching entries."></div>
   </div>
 </div>
 

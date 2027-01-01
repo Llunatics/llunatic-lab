@@ -8,10 +8,10 @@
 <meta property="og:title" content="Certificate Transparency: Buku Besar Publik yang Menangkap Sertifikat Nakal">
 <meta property="og:description" content="Setiap sertifikat TLS yang dipercaya browser-mu wajib ditulis ke dalam log publik yang hanya bisa ditambah, sebelum sertifikat itu diterbitkan. Certificate Transparency mengubah penerbitan sertifikat dari jabat tangan privat menjadi catatan publik — dan pada 2026, aturannya menjadi lebih ketat dari sebelumnya.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/certificate-transparency.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/certificate-transparency/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/certificate-transparency/">
@@ -37,12 +37,9 @@
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
-                <div class="kicker"><span class="dot" aria-hidden="true"></span>Artikel</div>
+                <div class="hero-path"><span>Catatan</span><span class="sep" aria-hidden="true">/</span><span>25 November 2026</span><span class="sep" aria-hidden="true">·</span><span>7 mnt baca</span></div>
                 <h1>Certificate Transparency: Buku Besar Publik yang Menangkap Sertifikat Nakal</h1>
-                <div class="article-meta">
-                  <div class="meta"><span>25 November 2026</span><span aria-hidden="true">·</span><span>7 mnt baca</span></div>
-                  <div class="row-tags"><a class="tag" href="/id/tag/concept/">concept</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/certificate-transparency/">certificate-transparency</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/pki/">pki</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/tls/">tls</a></div>
-                </div>
+                <div class="article-meta"><div class="row-tags"><a class="tag" href="/id/tag/concept/">#concept</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/id/tag/certificate-transparency/">#certificate-transparency</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/id/tag/pki/">#pki</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/id/tag/tls/">#tls</a></div></div>
               </div>
               <img class="cover" src="/assets/covers/certificate-transparency.jpg" alt="Certificate Transparency: Buku Besar Publik yang Menangkap Sertifikat Nakal">
             </div></article>
@@ -80,7 +77,7 @@
 <p>Tooling-nya gratis dan butuh beberapa menit untuk disiapkan. Cari domain apa pun di <strong>crt.sh</strong> untuk melihat setiap sertifikat yang pernah dicatat untuknya. Jalankan <strong>certspotter</strong> sebagai daemon yang memberi peringatan saat sertifikat baru muncul. Atau sambungkan ke firehose <strong>certstream</strong> untuk melihat penerbitan secara real-time saat terjadi. False positive memang ada — CDN dan penyedia hosting secara sah memperoleh sertifikat untuk domainmu — tapi menyaringnya adalah pekerjaan satu kali, dan alternatifnya adalah tidak tahu sama sekali.</p>
 <h2 id="awasi-buku-besarnya"><span class="hnum">05</span>Awasi buku besarnya</h2>
 <p>Certificate Transparency adalah salah satu kontrol keamanan langka yang tidak membutuhkan biaya, tidak membutuhkan agen, dan bekerja untuk domain segala ukuran — tapi hanya kalau ada yang melihatnya. Log-nya publik. Tanda terimanya kriptografis. Perubahan aturan 2026 berarti lebih banyak sertifikat dicatat lebih awal dan lebih andal dari sebelumnya, dan log itu sendiri kini berada di tengah pergantian generasi dari infrastruktur RFC 6962 lama ke static CT.</p>
-<p>Siapkan pemantauan untuk domainmu hari ini: pencarian di crt.sh, peringatan certspotter, atau sekilas mingguan pada entri terbaru. Lain kali sebuah certificate authority membuat kesalahan — atau penyerang yang membuatnya untuk mereka — kamulah yang pertama tahu, bukan yang terakhir. Buku besarnya terbuka. Gunakanlah.</p><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/phpaftershell-php-fleet-audit/"><span class="dir">← Sebelumnya</span><span class="t">phpAfterShell: Audit Armada PHP-mu Sebelum Session Berubah Jadi Shell</span></a><a class="next" href="/id/artikel/shirudo-openai-cisco-ebpf-shields/"><span class="dir">Berikutnya →</span><span class="t">Shirudo: Perisai eBPF dari OpenAI dan Cisco untuk Menutup Celah Patch</span></a></div></div>
+<p>Siapkan pemantauan untuk domainmu hari ini: pencarian di crt.sh, peringatan certspotter, atau sekilas mingguan pada entri terbaru. Lain kali sebuah certificate authority membuat kesalahan — atau penyerang yang membuatnya untuk mereka — kamulah yang pertama tahu, bukan yang terakhir. Buku besarnya terbuka. Gunakanlah.</p><div class="author-box rv"><div class="author-label">Penulis</div><p><strong>kou</strong> — catatan lapangan threat intelligence, analisis attack surface, dan pertahanan praktis.</p></div><nav class="pager rv" aria-label="Article navigation"><a class="pager-item" href="/id/artikel/phpaftershell-php-fleet-audit/"><span class="dir">← Sebelumnya</span><span class="t">phpAfterShell: Audit Armada PHP-mu Sebelum Session Berubah Jadi Shell</span></a><a class="pager-item next" href="/id/artikel/shirudo-openai-cisco-ebpf-shields/"><span class="dir">Berikutnya →</span><span class="t">Shirudo: Perisai eBPF dari OpenAI dan Cisco untuk Menutup Celah Patch</span></a></nav></div>
                 <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#insiden-yang-memaksa-web-membuka-bukunya">Insiden yang memaksa web membuka bukunya</a></li><li><a href="#bagaimana-sertifikat-mendapatkan-tanda-terimanya">Bagaimana sertifikat mendapatkan tanda terimanya</a></li><li><a href="#2026-tahun-ketika-aturannya-diperketat-dua-kali">2026: tahun ketika aturannya diperketat — dua kali</a></li><li><a href="#apa-yang-bisa-dan-tidak-bisa-dilakukan-ct-untukmu">Apa yang bisa — dan tidak bisa — dilakukan CT untukmu</a></li><li><a href="#awasi-buku-besarnya">Awasi buku besarnya</a></li></ol></aside>
               </div>
             </div></div>
@@ -88,34 +85,35 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand" href="/id/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+    <div class="foot-row">
+      <div class="foot-left">
+        <a class="foot-brand" href="/id/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
+      </div>
       <div class="foot-links">
         <a href="/id/arsip/">Arsip</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/id/tentang/">Tentang</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/id/rss.xml">RSS</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© <span class="js-year">2027</span> llunaticsys</span>
-      <span class="foot-tag">Catatan keamanan dari sisi gelap internet</span>
-    </div>
+    <div class="foot-note">Riset keamanan independen & catatan teknis</div>
   </div>
 </footer>
 
 <button type="button" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
 <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
   <div class="search-box">
-    <input type="text" placeholder="Cari artikel…" aria-label="search">
-    <div class="search-hint">Ketik 2+ huruf · Esc untuk tutup · Ctrl K dari mana saja</div>
-    <div class="search-results" data-empty="Tidak ditemukan — coba kata kunci lain."></div>
+    <input type="text" placeholder="Cari di indeks…" aria-label="search">
+    <div class="search-hint">Ketik 2+ huruf · Esc untuk tutup · Ctrl K</div>
+    <div class="search-results" data-empty="Tidak ada entri yang cocok."></div>
   </div>
 </div>
 

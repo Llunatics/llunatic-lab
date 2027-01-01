@@ -8,10 +8,10 @@
 <meta property="og:title" content="Math.random() Is Not a Secret: How Predictable Randomness Forged Admin Sessions">
 <meta property="og:description" content="Rejetto HFS built its session-cookie signing key from Math.random() and then handed outputs from the same generator to anyone who tried to log in. Attackers collected a few responses, rebuilt the generator&#x27;s state, and forged administrator sessions — a clean lesson in why &#x27;random-looking&#x27; is not the same as secret.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/math-random-is-not-a-secret.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/math-random-is-not-a-secret/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/math-random-is-not-a-secret/">
@@ -37,12 +37,9 @@
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
-                <div class="kicker"><span class="dot" aria-hidden="true"></span>Article</div>
+                <div class="hero-path"><span>Entry</span><span class="sep" aria-hidden="true">/</span><span>4 December 2026</span><span class="sep" aria-hidden="true">·</span><span>8 min read</span></div>
                 <h1>Math.random() Is Not a Secret: How Predictable Randomness Forged Admin Sessions</h1>
-                <div class="article-meta">
-                  <div class="meta"><span>4 December 2026</span><span aria-hidden="true">·</span><span>8 min read</span></div>
-                  <div class="row-tags"><a class="tag" href="/tag/concept/">concept</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/randomness/">randomness</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/session-security/">session-security</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/cve/">cve</a></div>
-                </div>
+                <div class="article-meta"><div class="row-tags"><a class="tag" href="/tag/concept/">#concept</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/randomness/">#randomness</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/session-security/">#session-security</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/cve/">#cve</a></div></div>
               </div>
               <img class="cover" src="/assets/covers/math-random-is-not-a-secret.jpg" alt="Math.random() Is Not a Secret: How Predictable Randomness Forged Admin Sessions">
             </div></article>
@@ -86,7 +83,7 @@ const sessionId = randomUUID();       // for identifiers</code></pre>
 <li>Ostorlab — &quot;Rejetto HFS Session Forgery to RCE, Exploited (CVE-2026-61500)&quot; — https://blog.ostorlab.co/rejetto-hfs-session-forgery-rce-cve-2026-61500.html</li>
 <li>SecurityAffairs — &quot;U.S. CISA adds Rejetto HTTP File Server and TYPO3 CMS flaws to its Known Exploited Vulnerabilities catalog&quot; — https://securityaffairs.com/204439/security/u-s-cisa-adds-rejetto-http-file-server-and-typo3-cms-flaws-to-its-known-exploited-vulnerabilities-catalog.html</li>
 <li>Beazley Security Labs — &quot;Critical Remote Code Execution Vulnerability in Rejetto HTTP File Server Under Active Exploitation (CVE-2026-61500)&quot; — https://labs.beazley.security/advisories/BSL-A1255</li>
-</ul><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/wp-rocket-cve-2026-125812-fleet-audit/"><span class="dir">← Previous</span><span class="t">Audit Your WordPress Fleet for WP Rocket CVE-2026-125812 Before the Bots Do</span></a><a class="next" href="/artikel/safe-anything-agent-config-scanner/"><span class="dir">Next →</span><span class="t">safe-anything: The Scanner That Also Checks What Your AI Agent May Do</span></a></div></div>
+</ul><div class="author-box rv"><div class="author-label">Author</div><p><strong>kou</strong> — field notes on threat intelligence, attack surface analysis, and practical defense.</p></div><nav class="pager rv" aria-label="Article navigation"><a class="pager-item" href="/artikel/wp-rocket-cve-2026-125812-fleet-audit/"><span class="dir">← Previous</span><span class="t">Audit Your WordPress Fleet for WP Rocket CVE-2026-125812 Before the Bots Do</span></a><a class="pager-item next" href="/artikel/safe-anything-agent-config-scanner/"><span class="dir">Next →</span><span class="t">safe-anything: The Scanner That Also Checks What Your AI Agent May Do</span></a></nav></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#random-looking-is-not-unpredictable">Random-looking is not unpredictable</a></li><li><a href="#two-mistakes-that-multiply">Two mistakes that multiply</a></li><li><a href="#why-the-patch-gap-mattered-more-than-the-bug">Why the patch gap mattered more than the bug</a></li><li><a href="#audit-your-own-code-for-this-pattern">Audit your own code for this pattern</a></li><li><a href="#if-you-run-hfs">If you run HFS</a></li><li><a href="#the-rule-to-keep">The rule to keep</a></li><li><a href="#sources">Sources</a></li></ol></aside>
               </div>
             </div></div>
@@ -94,34 +91,35 @@ const sessionId = randomUUID();       // for identifiers</code></pre>
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+    <div class="foot-row">
+      <div class="foot-left">
+        <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
+      </div>
       <div class="foot-links">
         <a href="/arsip/">Archive</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/tentang/">About</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/rss.xml">RSS</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© <span class="js-year">2027</span> llunaticsys</span>
-      <span class="foot-tag">Security notes from the dark side of the internet</span>
-    </div>
+    <div class="foot-note">Independent security research & field notes</div>
   </div>
 </footer>
 
 <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
 <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
   <div class="search-box">
-    <input type="text" placeholder="Search articles…" aria-label="search">
-    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K anywhere</div>
-    <div class="search-results" data-empty="Nothing found — try another keyword."></div>
+    <input type="text" placeholder="Search index…" aria-label="search">
+    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K</div>
+    <div class="search-results" data-empty="No matching entries."></div>
   </div>
 </div>
 

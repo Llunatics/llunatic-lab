@@ -14,6 +14,19 @@ ASSETS = ROOT / "assets"
 PUBLIC = ROOT / "public"
 SITE_URL = "https://lab.llunaticsys.web.id"
 
+HOME_LATEST_COUNT = 12
+HOME_TICKER_COUNT = 10
+HOME_TOPICS_VISIBLE = 24
+HOME_CATEGORIES = [
+    "threat-intel",
+    "hands-on",
+    "tools",
+    "case-breakdown",
+    "concept",
+    "cve",
+]
+HOME_CAT_ITEMS = 5
+
 MONTHS = {
     "en": ["", "January", "February", "March", "April", "May", "June",
            "July", "August", "September", "October", "November", "December"],
@@ -34,22 +47,19 @@ S = {
     "skip_to_content": "Skip to content",
     "back_to_top": "Back to top",
     "rss_url": "/rss.xml",
-    "search_ph": "Search articles…",
-    "search_hint": "Type 2+ characters · Esc to close · Ctrl K anywhere",
-    "search_empty": "Nothing found — try another keyword.",
-    "foot_tag": "Security notes from the dark side of the internet",
-    "kicker_hero": "Security notes — from the dark side of the internet",
+    "search_ph": "Search index…",
+    "search_hint": "Type 2+ characters · Esc to close · Ctrl K",
+    "search_empty": "No matching entries.",
+    "foot_tag": "Independent security research & field notes",
+    "hero_path": "llunatic-lab // index",
     "hero_h1": "Security <em>notes</em> for those who refuse to be the <em>next victim.</em>",
-    "lede": ("Threat intel, tutorials, and cybersecurity case breakdowns. "
-             "Technical terms come with explanations: just <strong>hover</strong> "
-             "or tap dotted-underlined words."),
-    "stats_articles": "articles", "stats_topics": "topics",
-    "stats_freq": "published 3–4× a week",
-    "stats_cadence": "per week", "stats_updated": "Latest entry",
-    "lab_index": "lab.index", "lab_lang": "EN / ID bilingual",
-    "latest": "Latest writings", "all_archive": "Full archive →",
+    "lede": ("Threat intel, hands-on tutorials, and case breakdowns. "
+             "Technical terms carry inline definitions — <strong>hover</strong> "
+             "or tap any dotted word."),
+    "latest": "Latest entries", "all_archive": "Full archive →",
     "topics_head": "Topics", "topics_all": "All {n} topics",
-    "min_read": "min read", "min_short": "min", "article": "Article",
+    "cat_archive_head": "Archive by category", "cat_all": "view all →",
+    "min_read": "min read", "min_short": "min", "article": "Entry",
     "prev": "← Previous", "next": "Next →",
     "contents": "Contents",
     "archive_kicker": "Archive", "archive_h1": "All <em>writings.</em>",
@@ -59,19 +69,17 @@ S = {
     "about_title": "About", "about_desc": "About llunatic-lab.",
     "home_title": "Cybersecurity notes",
     "home_desc": "Threat intel, tutorials, and cybersecurity case breakdowns — llunatic-lab.",
-    "rss_desc": "Security notes from the dark side of the internet",
-    "author_kicker": "Written by",
-    "author_bio": ("<strong>kou</strong> documents what’s learned about threat intel, "
-                  "attack surface, and practical defense — from the dark side of the internet."),
+    "rss_desc": "Threat intel, tutorials, and cybersecurity case breakdowns",
+    "author_kicker": "Author",
+    "author_bio": ("<strong>kou</strong> — field notes on threat intelligence, "
+                  "attack surface analysis, and practical defense."),
     "about_p1": ("llunatic-lab is a public notebook for cybersecurity: threat intelligence, "
-                 "attack surface, ethical hacking, and defense."),
-    "about_p2": ("Written in a style beginners can follow but practitioners still find useful. "
-                 "Every technical term has a hover explanation — nothing is left hanging."),
-    "about_p3": ("Every article here is written and published through an automated pipeline: "
-                 "research → write → review → publish, 3–4 times a week, in English and Indonesian. "
-                 "If anything is technically wrong, that’s on the author — corrections are always welcome."),
-    "about_s1": "articles published", "about_s2": "topics covered",
-    "about_s3": "published per week",
+                 "attack surface mapping, vulnerability analysis, and practical defense."),
+    "about_p2": ("Written so practitioners can scan quickly while newer readers never hit an "
+                 "unexplained acronym. Every highlighted term includes an inline glossary definition."),
+    "about_p3": ("Published in English and Indonesian. Technical corrections and errata "
+                 "are always welcome."),
+    "about_s1": "Entries", "about_s2": "Topics", "about_s3": "Languages",
 },
 "id": {
     "lang": "id", "other_lang": "en", "other_label": "EN",
@@ -79,22 +87,19 @@ S = {
     "skip_to_content": "Langsung ke konten",
     "back_to_top": "Kembali ke atas",
     "rss_url": "/id/rss.xml",
-    "search_ph": "Cari artikel…",
-    "search_hint": "Ketik 2+ huruf · Esc untuk tutup · Ctrl K dari mana saja",
-    "search_empty": "Tidak ditemukan — coba kata kunci lain.",
-    "foot_tag": "Catatan keamanan dari sisi gelap internet",
-    "kicker_hero": "Catatan keamanan — dari sisi gelap internet",
+    "search_ph": "Cari di indeks…",
+    "search_hint": "Ketik 2+ huruf · Esc untuk tutup · Ctrl K",
+    "search_empty": "Tidak ada entri yang cocok.",
+    "foot_tag": "Riset keamanan independen & catatan teknis",
+    "hero_path": "llunatic-lab // indeks",
     "hero_h1": "Catatan <em>keamanan</em> untuk yang tidak mau jadi korban <em>berikutnya.</em>",
-    "lede": ("Threat intel, tutorial, dan bedah kasus keamanan siber. "
-             "Istilah teknis ada penjelasannya: cukup <strong>arahkan kursor</strong> "
-             "atau ketuk kata bergaris titik-titik. Istilah teknis dibiarkan dalam bahasa Inggris."),
-    "stats_articles": "artikel", "stats_topics": "topik",
-    "stats_freq": "terbit 3–4× seminggu",
-    "stats_cadence": "per minggu", "stats_updated": "Terbaru",
-    "lab_index": "lab.index", "lab_lang": "Bilingual ID / EN",
+    "lede": ("Threat intel, tutorial praktis, dan bedah kasus keamanan siber. "
+             "Istilah teknis dilengkapi definisi — <strong>arahkan kursor</strong> "
+             "atau ketuk kata bergaris titik."),
     "latest": "Tulisan terbaru", "all_archive": "Semua arsip →",
     "topics_head": "Topik", "topics_all": "Semua {n} topik",
-    "min_read": "mnt baca", "min_short": "mnt", "article": "Artikel",
+    "cat_archive_head": "Arsip per kategori", "cat_all": "lihat semua →",
+    "min_read": "mnt baca", "min_short": "mnt", "article": "Catatan",
     "prev": "← Sebelumnya", "next": "Berikutnya →",
     "contents": "Daftar isi",
     "archive_kicker": "Arsip", "archive_h1": "Semua <em>tulisan.</em>",
@@ -104,20 +109,17 @@ S = {
     "about_title": "Tentang", "about_desc": "Tentang llunatic-lab.",
     "home_title": "Catatan keamanan siber",
     "home_desc": "Threat intel, tutorial, dan bedah kasus keamanan siber — llunatic-lab.",
-    "rss_desc": "Catatan keamanan dari sisi gelap internet",
-    "author_kicker": "Ditulis oleh",
-    "author_bio": ("<strong>kou</strong> mendokumentasikan threat intel, "
-                  "attack surface, dan pertahanan praktis — dari sisi gelap internet."),
+    "rss_desc": "Threat intel, tutorial, dan bedah kasus keamanan siber",
+    "author_kicker": "Penulis",
+    "author_bio": ("<strong>kou</strong> — catatan lapangan threat intelligence, "
+                  "analisis attack surface, dan pertahanan praktis."),
     "about_p1": ("llunatic-lab adalah catatan publik untuk keamanan siber: threat intelligence, "
-                 "attack surface, ethical hacking, dan defense."),
-    "about_p2": ("Ditulis dengan gaya yang bisa diikuti pemula tapi tetap berguna buat praktisi. "
-                 "Setiap istilah teknis punya penjelasan sekali hover — tidak ada yang dibiarkan menggantung. "
-                 "Istilah teknis dibiarkan dalam bahasa Inggris."),
-    "about_p3": ("Semua artikel di sini ditulis dan diterbitkan lewat pipeline otomatis: "
-                 "riset → tulis → review → terbit, 3–4 kali seminggu, dalam bahasa Inggris dan Indonesia. "
-                 "Kalau ada yang keliru secara teknis, itu tanggung jawab penulis — koreksi selalu diterima."),
-    "about_s1": "artikel terbit", "about_s2": "topik dibahas",
-    "about_s3": "terbit per minggu",
+                 "pemetaan attack surface, analisis kerentanan, dan pertahanan praktis."),
+    "about_p2": ("Ditulis ringkas untuk praktisi namun tetap jelas diikuti pemula. "
+                 "Istilah teknis dibiarkan dalam bahasa Inggris dengan definisi instan saat disentuh."),
+    "about_p3": ("Diterbitkan dalam bahasa Inggris dan Indonesia. Koreksi teknis "
+                 "dan masukan selalu terbuka."),
+    "about_s1": "Tulisan", "about_s2": "Topik", "about_s3": "Bahasa",
 },
 }
 
@@ -158,7 +160,11 @@ def tgl(lang, d):
 
 def tgl_short(lang, d):
     dt = datetime.strptime(d, "%Y-%m-%d")
-    return f"{dt.day} {MONTHS_SHORT[lang][dt.month]} {dt.year}"
+    return f"{dt.day:02d} {MONTHS_SHORT[lang][dt.month]} {dt.year}"
+
+def tgl_compact(lang, d):
+    dt = datetime.strptime(d, "%Y-%m-%d")
+    return f"{dt.day:02d} {MONTHS_SHORT[lang][dt.month]}"
 
 # ---------------- urls ----------------
 def pfx(lang):
@@ -338,16 +344,16 @@ def page(title, desc, content, lang, lang_url=None, extra=""):
     return t
 
 def tag_links(tags, lang):
-    return ' <span class="sep" aria-hidden="true">·</span> '.join(
-        f'<a class="tag" href="{tag_url(t, lang)}">{t}</a>' for t in tags
+    return ' <span class="sep" aria-hidden="true">/</span> '.join(
+        f'<a class="tag" href="{tag_url(t, lang)}">#{t}</a>' for t in tags
     )
 
 def index_row(a, n, lang):
     url = art_url(a["slug"], lang)
     cat = a["tags"][0] if a["tags"] else ""
-    rest_tags = a["tags"][1:] if len(a["tags"]) > 1 else a["tags"]
+    rest_tags = a["tags"][1:] if len(a["tags"]) > 1 else []
     cat_html = (
-        f'<a class="row-cat" href="{tag_url(cat, lang)}">{cat}</a>'
+        f'<a class="row-cat" href="{tag_url(cat, lang)}">/{cat}</a>'
         if cat else ""
     )
     tags = tag_links(rest_tags, lang)
@@ -358,19 +364,57 @@ def index_row(a, n, lang):
         if a["cover"] else ""
     )
     return f"""<li class="index-row rv">
-      <div class="row-head">
-        <div class="row-head-left"><span class="row-num" aria-hidden="true">/{n:02d}</span>{cat_html}</div>
-        <div class="meta"><span>{tgl_short(lang, a['date'])}</span><span aria-hidden="true">·</span><span>{a['mins']} {S[lang]['min_short']}</span></div>
+      <div class="row-num" aria-hidden="true">{n:02d}</div>
+      <div class="row-meta">
+        {cat_html}
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>{tgl_short(lang, a['date'])}</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>{a['mins']} {S[lang]['min_short']}</span>
       </div>
-      <div class="row-main">
-        <div class="row-body">
-          <h3><a href="{url}">{html.escape(a['title'])}</a></h3>
-          <p class="excerpt">{html.escape(a['excerpt'])}</p>
-        </div>
-        {thumb_html}
+      <div class="row-body">
+        <h3><a href="{url}">{html.escape(a['title'])}</a></h3>
+        <p class="excerpt">{html.escape(a['excerpt'])}</p>
+        {tags_html}
       </div>
-      {tags_html}
+      {thumb_html}
     </li>"""
+
+def topic_list_html(items, lang):
+    lis = "".join(
+        f'<li class="topic-item"><a href="{tag_url(t, lang)}">'
+        f'<span class="topic-name">{t}</span>'
+        f'<span class="topic-leader" aria-hidden="true"></span>'
+        f'<span class="topic-cnt">{c:02d}</span></a></li>'
+        for t, c in items
+    )
+    return f'<ul class="topic-list">{lis}</ul>'
+
+def category_archive_html(arts, lang):
+    st = S[lang]
+    blocks = []
+    for cat in HOME_CATEGORIES:
+        cat_arts = [a for a in arts if cat in a["tags"]]
+        if not cat_arts:
+            continue
+        rows = "".join(
+            f'<li><a href="{art_url(a["slug"], lang)}">'
+            f'<span class="cat-date">{tgl_compact(lang, a["date"])}</span>'
+            f'<span class="cat-title-text">{html.escape(a["title"])}</span>'
+            f'</a></li>'
+            for a in cat_arts[:HOME_CAT_ITEMS]
+        )
+        blocks.append(f"""<section class="cat-group rv">
+          <div class="cat-head">
+            <h3><a href="{tag_url(cat, lang)}">/{cat}</a></h3>
+            <div class="cat-head-right">
+              <span class="cat-count">{len(cat_arts):02d}</span>
+              <a class="cat-all" href="{tag_url(cat, lang)}">{st['cat_all']}</a>
+            </div>
+          </div>
+          <ul class="cat-list">{rows}</ul>
+        </section>""")
+    return f'<div class="cat-grid">{"".join(blocks)}</div>'
 
 def toc_html(toc, lang):
     if not toc: return ""
@@ -382,8 +426,8 @@ def toc_html(toc, lang):
 
 def author_box(lang):
     st = S[lang]
-    return (f'<div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>'
-            f'{st["author_kicker"]}</div><p>{st["author_bio"]}</p></div>')
+    return (f'<div class="author-box rv"><div class="author-label">{st["author_kicker"]}</div>'
+            f'<p>{st["author_bio"]}</p></div>')
 
 # ---------------- build ----------------
 def main():
@@ -419,47 +463,55 @@ def main():
         pre.mkdir(parents=True, exist_ok=True)
 
         # ---- home ----
-        rows = "\n".join(index_row(a, i + 1, lang) for i, a in enumerate(arts[:6]))
+        latest_arts = arts[:HOME_LATEST_COUNT]
+        rows = "\n".join(index_row(a, i + 1, lang) for i, a in enumerate(latest_arts))
         ticker_items = "".join(
             f'<a class="ticker-item" href="{art_url(a["slug"], lang)}">{html.escape(a["title"])}</a>'
-            for a in arts[:8]
+            for a in arts[:HOME_TICKER_COUNT]
         )
         tag_counts = Counter(t for a in arts for t in a["tags"])
         ranked_tags = sorted(tag_counts.items(), key=lambda kv: (-kv[1], kv[0]))
-        top_chips = "".join(
-            f'<a class="chip" href="{tag_url(t, lang)}">{t} <span class="cnt">{c}</span></a>'
-            for t, c in ranked_tags[:12]
-        )
-        more_chips = "".join(
-            f'<a class="chip" href="{tag_url(t, lang)}">{t} <span class="cnt">{c}</span></a>'
-            for t, c in ranked_tags[12:]
-        )
+        top_topics = topic_list_html(ranked_tags[:HOME_TOPICS_VISIBLE], lang)
+        more_topics = topic_list_html(ranked_tags[HOME_TOPICS_VISIBLE:], lang)
         more_block = (
             f'<details class="topics-more rv"><summary>{st["topics_all"].format(n=len(ranked_tags))}</summary>'
-            f'<div class="chips">{more_chips}</div></details>'
-            if more_chips else ""
+            f'{more_topics}</details>'
+            if len(ranked_tags) > HOME_TOPICS_VISIBLE else ""
         )
+        cat_archive = category_archive_html(arts, lang)
+        latest_date = tgl_short(lang, arts[0]["date"]) if arts else ""
         home = f"""
         <section class="hero"><div class="wrap">
-          <div class="kicker"><span class="dot" aria-hidden="true"></span>{st['kicker_hero']}</div>
+          <div class="hero-path"><span>{st['hero_path']}</span><span class="sep" aria-hidden="true">/</span><span>{latest_date}</span></div>
           <h1>{st['hero_h1']}</h1>
           <p class="lede">{st['lede']}</p>
-          <div class="hero-meta">
-            <span><b>{len(arts):02d}</b> {st['stats_articles']}</span>
-            <span><b>{len(all_tags):02d}</b> {st['stats_topics']}</span>
-            <span>{st['stats_freq']}</span>
-          </div>
         </div>
         <div class="ticker" role="region" aria-label="{st['latest']}"><div class="ticker-track">{ticker_items}</div></div>
         </section>
+
         <section class="home-section"><div class="wrap">
-          <div class="sec-head rv"><h2><span class="idx">01</span>{st['latest']}</h2>
-          <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a></div>
+          <div class="sec-head rv">
+            <h2><span class="idx">01</span>{st['latest']}</h2>
+            <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a>
+          </div>
           <ol class="index-list home-list">{rows}</ol>
-          <div class="sec-head rv"><h2><span class="idx">02</span>{st['topics_head']}</h2>
-          <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a></div>
-          <div class="chips rv">{top_chips}</div>
+        </div></section>
+
+        <section class="home-section topics-section"><div class="wrap">
+          <div class="sec-head rv">
+            <h2><span class="idx">02</span>{st['topics_head']}</h2>
+            <span class="sec-meta">{len(ranked_tags):02d}</span>
+          </div>
+          <div class="rv">{top_topics}</div>
           {more_block}
+        </div></section>
+
+        <section class="home-section cat-archive-section"><div class="wrap">
+          <div class="sec-head rv">
+            <h2><span class="idx">03</span>{st['cat_archive_head']}</h2>
+            <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a>
+          </div>
+          {cat_archive}
         </div></section>"""
         page._cur = f"/{pfx(lang)}"
         (pre / "index.html").write_text(
@@ -479,23 +531,20 @@ def main():
             other_lang = st["other_lang"]
             has_other = other_lang in pairs[slug]
             lang_url = art_url(slug, other_lang) if has_other else None
-            pager = '<div class="pager rv">'
-            pager += (f'<a href="{art_url(prev_a["slug"], lang)}"><span class="dir">{st["prev"]}</span>'
+            pager = '<nav class="pager rv" aria-label="Article navigation">'
+            pager += (f'<a class="pager-item" href="{art_url(prev_a["slug"], lang)}"><span class="dir">{st["prev"]}</span>'
                       f'<span class="t">{html.escape(prev_a["title"])}</span></a>'
-                      if prev_a else "<span></span>")
-            pager += (f'<a class="next" href="{art_url(next_a["slug"], lang)}"><span class="dir">{st["next"]}</span>'
+                      if prev_a else '<span class="pager-empty"></span>')
+            pager += (f'<a class="pager-item next" href="{art_url(next_a["slug"], lang)}"><span class="dir">{st["next"]}</span>'
                       f'<span class="t">{html.escape(next_a["title"])}</span></a>'
-                      if next_a else "<span></span>")
-            pager += "</div>"
+                      if next_a else '<span class="pager-empty"></span>')
+            pager += "</nav>"
             art = f"""
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
-                <div class="kicker"><span class="dot" aria-hidden="true"></span>{st['article']}</div>
+                <div class="hero-path"><span>{st['article']}</span><span class="sep" aria-hidden="true">/</span><span>{tgl(lang, a['date'])}</span><span class="sep" aria-hidden="true">·</span><span>{a['mins']} {st['min_read']}</span></div>
                 <h1>{html.escape(a['title'])}</h1>
-                <div class="article-meta">
-                  <div class="meta"><span>{tgl(lang, a['date'])}</span><span aria-hidden="true">·</span><span>{a['mins']} {st['min_read']}</span></div>
-                  {tags_html}
-                </div>
+                <div class="article-meta">{tags_html}</div>
               </div>
               {cover}
             </div></article>
@@ -517,8 +566,8 @@ def main():
         by_year = {}
         for a in arts:
             by_year.setdefault(a["date"][:4], []).append(a)
-        arch = (f'<div class="page-head"><div class="wrap"><div class="kicker">'
-                f'<span class="dot" aria-hidden="true"></span>{st["archive_kicker"]}</div>'
+        arch = (f'<div class="page-head"><div class="wrap"><div class="hero-path">'
+                f'<span>{st["archive_kicker"]}</span><span class="sep" aria-hidden="true">/</span><span>{len(arts):02d}</span></div>'
                 f'<h1>{st["archive_h1"]}</h1></div></div><div class="wrap">')
         for year in sorted(by_year, reverse=True):
             arch += f'<div class="arch-year rv">{year}</div><ol class="index-list">'
@@ -537,8 +586,9 @@ def main():
         for t in all_tags:
             tagged = [a for a in arts if t in a["tags"]]
             rows = "\n".join(index_row(a, i + 1, lang) for i, a in enumerate(tagged))
-            c = (f'<div class="page-head"><div class="wrap"><div class="kicker">'
-                 f'<span class="dot" aria-hidden="true"></span>{st["topic_kicker"]}</div><h1><span class="tag-hash">#</span>{t}</h1></div></div>'
+            c = (f'<div class="page-head"><div class="wrap"><div class="hero-path">'
+                 f'<span>{st["topic_kicker"]}</span><span class="sep" aria-hidden="true">/</span><span>{len(tagged):02d}</span></div>'
+                 f'<h1><span class="tag-hash">#</span>{t}</h1></div></div>'
                  f'<div class="wrap"><ol class="index-list">{rows}</ol></div>')
             d = pre / "tag" / t; d.mkdir(parents=True)
             page._cur = tag_url(t, lang)
@@ -549,7 +599,7 @@ def main():
         # ---- about ----
         about = f"""
         <div class="page-head"><div class="wrap">
-          <div class="kicker"><span class="dot" aria-hidden="true"></span>{st['about_kicker']}</div>
+          <div class="hero-path"><span>{st['about_kicker']}</span></div>
           <h1>{st['about_h1']}</h1>
         </div></div>
         <div class="wrap"><div class="about-grid rv"><div>
@@ -557,12 +607,12 @@ def main():
           <p class="muted">{st['about_p2']}</p>
         </div><div>
           <p class="muted">{st['about_p3']}</p>
-        </div></div>
-        <div class="stat-row rv">
-          <div class="stat"><b>{len(arts)}</b><span>{st['about_s1']}</span></div>
-          <div class="stat"><b>{len(all_tags)}</b><span>{st['about_s2']}</span></div>
-          <div class="stat"><b>3–4×</b><span>{st['about_s3']}</span></div>
-        </div></div>"""
+          <dl class="spec-list">
+            <div class="spec-row"><dt>{st['about_s1']}</dt><dd>{len(arts):02d}</dd></div>
+            <div class="spec-row"><dt>{st['about_s2']}</dt><dd>{len(all_tags):02d}</dd></div>
+            <div class="spec-row"><dt>{st['about_s3']}</dt><dd>EN / ID</dd></div>
+          </dl>
+        </div></div></div>"""
         d = pre / "tentang"; d.mkdir(parents=True)
         page._cur = f"/{pfx(lang)}tentang/"
         (d / "index.html").write_text(

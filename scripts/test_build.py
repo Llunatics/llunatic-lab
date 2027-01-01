@@ -145,9 +145,12 @@ ok("<li>" not in h and "<p>" in h, "marker list butuh spasi")
 # LB15: tag_url path
 ok(build.tag_url("x", "en") == "/tag/x/", "tag_url EN")
 ok(build.tag_url("x", "id") == "/id/tag/x/", "tag_url ID")
-# LB17: beranda hanya 6 tulisan terbaru
+# LB17: beranda minimal 12 tulisan terbaru + topics text list + arsip per kategori
 home = (pub / "index.html").read_text(encoding="utf-8")
-ok(home.count('class="index-row rv"') == 6, "beranda 6 index-row terbaru")
+ok(home.count('class="index-row rv"') >= 12, "beranda minimal 12 index-row terbaru")
+ok('class="topic-list"' in home and 'class="chip"' not in home, "topics sebagai daftar teks tanpa chip pill")
+ok('class="cat-grid"' in home and 'class="cat-group rv"' in home, "arsip per kategori tampil di beranda")
+ok("published 3" not in home.lower() and "terbit 3" not in home.lower(), "tidak ada teks filler cadence di beranda EN")
 # LB18: lastmod artikel di sitemap = tanggal artikel itu sendiri
 _dates = {build.parse_md(md)["slug"]: build.parse_md(md)["date"] for md in p.glob("*.md") if not md.name.endswith(".id.md")}
 _old_slug = min(_dates, key=lambda s: _dates[s])

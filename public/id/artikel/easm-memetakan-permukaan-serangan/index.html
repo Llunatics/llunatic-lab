@@ -8,10 +8,10 @@
 <meta property="og:title" content="EASM: Memetakan Attack Surface Sebelum Penyerang Melakukannya">
 <meta property="og:description" content="Kebanyakan organisasi kebobolan bukan lewat pintu depan, melainkan lewat aset yang bahkan tidak mereka sadari ada. EASM adalah disiplin untuk menemukan semuanya lebih dulu.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/easm-attack-surface.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/easm-memetakan-permukaan-serangan/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/easm-memetakan-permukaan-serangan/">
@@ -37,12 +37,9 @@
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
-                <div class="kicker"><span class="dot" aria-hidden="true"></span>Artikel</div>
+                <div class="hero-path"><span>Catatan</span><span class="sep" aria-hidden="true">/</span><span>6 Oktober 2026</span><span class="sep" aria-hidden="true">·</span><span>3 mnt baca</span></div>
                 <h1>EASM: Memetakan Attack Surface Sebelum Penyerang Melakukannya</h1>
-                <div class="article-meta">
-                  <div class="meta"><span>6 Oktober 2026</span><span aria-hidden="true">·</span><span>3 mnt baca</span></div>
-                  <div class="row-tags"><a class="tag" href="/id/tag/easm/">easm</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/attack-surface/">attack-surface</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/blue-team/">blue-team</a></div>
-                </div>
+                <div class="article-meta"><div class="row-tags"><a class="tag" href="/id/tag/easm/">#easm</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/id/tag/attack-surface/">#attack-surface</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/id/tag/blue-team/">#blue-team</a></div></div>
               </div>
               <img class="cover" src="/assets/covers/easm-attack-surface.jpg" alt="EASM: Memetakan Attack Surface Sebelum Penyerang Melakukannya">
             </div></article>
@@ -74,7 +71,7 @@
 </ul>
 <p>Penyerang melakukan hal yang persis sama setiap hari, secara otomatis, dalam skala masif. Satu-satunya pertanyaan adalah: siapa yang menemukan asetmu lebih dulu — kamu, atau mereka?</p>
 <hr>
-<p><em>Artikel ini adalah pembuka seri attack surface di llunatic-lab. Berikutnya kita akan praktik langsung: enumerasi subdomain dari nol dengan tool gratis.</em></p><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><span></span><a class="next" href="/id/artikel/mythos-ai-vulnerability-hunter/"><span class="dir">Berikutnya →</span><span class="t">Mythos: AI Pemburu Zero-Day</span></a></div></div>
+<p><em>Artikel ini adalah pembuka seri attack surface di llunatic-lab. Berikutnya kita akan praktik langsung: enumerasi subdomain dari nol dengan tool gratis.</em></p><div class="author-box rv"><div class="author-label">Penulis</div><p><strong>kou</strong> — catatan lapangan threat intelligence, analisis attack surface, dan pertahanan praktis.</p></div><nav class="pager rv" aria-label="Article navigation"><span class="pager-empty"></span><a class="pager-item next" href="/id/artikel/mythos-ai-vulnerability-hunter/"><span class="dir">Berikutnya →</span><span class="t">Mythos: AI Pemburu Zero-Day</span></a></nav></div>
                 <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#masalahnya-kamu-tidak-bisa-menjaga-yang-tidak-kamu-ketahui">Masalahnya: kamu tidak bisa menjaga yang tidak kamu ketahui</a></li><li><a href="#apa-sebenarnya-yang-dilakukan-easm">Apa sebenarnya yang dilakukan EASM?</a></li><li><a href="#kenapa-ini-relevan-untuk-semua-orang-bukan-cuma-korporat">Kenapa ini relevan untuk semua orang, bukan cuma korporat?</a></li><li><a href="#mulai-dari-mana">Mulai dari mana?</a></li></ol></aside>
               </div>
             </div></div>
@@ -82,34 +79,35 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand" href="/id/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+    <div class="foot-row">
+      <div class="foot-left">
+        <a class="foot-brand" href="/id/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
+      </div>
       <div class="foot-links">
         <a href="/id/arsip/">Arsip</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/id/tentang/">Tentang</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/id/rss.xml">RSS</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© <span class="js-year">2027</span> llunaticsys</span>
-      <span class="foot-tag">Catatan keamanan dari sisi gelap internet</span>
-    </div>
+    <div class="foot-note">Riset keamanan independen & catatan teknis</div>
   </div>
 </footer>
 
 <button type="button" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
 <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
   <div class="search-box">
-    <input type="text" placeholder="Cari artikel…" aria-label="search">
-    <div class="search-hint">Ketik 2+ huruf · Esc untuk tutup · Ctrl K dari mana saja</div>
-    <div class="search-results" data-empty="Tidak ditemukan — coba kata kunci lain."></div>
+    <input type="text" placeholder="Cari di indeks…" aria-label="search">
+    <div class="search-hint">Ketik 2+ huruf · Esc untuk tutup · Ctrl K</div>
+    <div class="search-results" data-empty="Tidak ada entri yang cocok."></div>
   </div>
 </div>
 

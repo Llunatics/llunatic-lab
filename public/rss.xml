@@ -2,7 +2,7 @@
 <rss version="2.0">
 <channel>
 <title>llunatic-lab (en)</title><link>https://lab.llunaticsys.web.id/</link>
-<description>Security notes from the dark side of the internet</description>
+<description>Threat intel, tutorials, and cybersecurity case breakdowns</description>
 <language>en</language>
 <item><title>glib*hit: The 26-Year-Old glibc Bug That Turns a Translation Into Root</title>
             <link>https://lab.llunaticsys.web.id/artikel/glibhit-glibc-output-charset-cve-2026-136270/</link>

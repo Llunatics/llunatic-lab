@@ -8,10 +8,10 @@
 <meta property="og:title" content="Audit Your Own Repos for Leaked Secrets: A Hands-On Gitleaks and TruffleHog Walkthrough">
 <meta property="og:description" content="GitGuardian counted 28.65 million new hardcoded secrets on public GitHub in 2025, and attackers now go from a leaked key to a drained cloud vault in five minutes. This walkthrough sets up Gitleaks and TruffleHog on your own repos — scan the history, block the next leak at commit time, and know exactly what to rotate when one slips through.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/audit-your-repos-for-leaked-secrets.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/audit-your-repos-for-leaked-secrets/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/audit-your-repos-for-leaked-secrets/">
@@ -37,12 +37,9 @@
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
-                <div class="kicker"><span class="dot" aria-hidden="true"></span>Article</div>
+                <div class="hero-path"><span>Entry</span><span class="sep" aria-hidden="true">/</span><span>11 November 2026</span><span class="sep" aria-hidden="true">·</span><span>11 min read</span></div>
                 <h1>Audit Your Own Repos for Leaked Secrets: A Hands-On Gitleaks and TruffleHog Walkthrough</h1>
-                <div class="article-meta">
-                  <div class="meta"><span>11 November 2026</span><span aria-hidden="true">·</span><span>11 min read</span></div>
-                  <div class="row-tags"><a class="tag" href="/tag/hands-on/">hands-on</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/secrets/">secrets</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/gitleaks/">gitleaks</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/git-security/">git-security</a></div>
-                </div>
+                <div class="article-meta"><div class="row-tags"><a class="tag" href="/tag/hands-on/">#hands-on</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/secrets/">#secrets</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/gitleaks/">#gitleaks</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/git-security/">#git-security</a></div></div>
               </div>
               <img class="cover" src="/assets/covers/audit-your-repos-for-leaked-secrets.jpg" alt="Audit Your Own Repos for Leaked Secrets: A Hands-On Gitleaks and TruffleHog Walkthrough">
             </div></article>
@@ -196,7 +193,7 @@ aws iam delete-access-key --user-name &quot;$USER&quot; --access-key-id &quot;$O
 <h2 id="the-thirty-minute-version"><span class="hnum">08</span>The thirty-minute version</h2>
 <p>If you do one thing today, do Step 2: scan the history of your most important repository. It takes minutes, and the result is either relief or the most valuable finding of your week. If you do two things, add the pre-commit hook — it costs one file and stops the next leak at the keyboard where it starts. The full stack — hook, push protection, CI, runbook — is the difference between Meta&#x27;s October and a quieter one: the secret still leaks, but it is dead before anyone can use it, and the next one never reaches the repository at all.</p>
 <p>Secrets do not leak because developers are careless. They leak because the convenient place to put a key and the safe place to put a key are never the same place, and every workflow quietly pushes toward the convenient one. Build the safe place first, make it the default, and let the scanners guard the gap. Your future self — the one who does not have to notify 1,500 people — will be grateful.</p>
-<p><em>Sources: GitGuardian State of Secrets Sprawl 2026; SecurityWeek, October 13, 2026 (Meta GitHub repository access); Ajay Kumar, &quot;How to Stop Secrets Leaking Into Git&quot; (tool versions verified October 20, 2026); GitHub documentation on secret scanning and push protection.</em></p><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/sshole-openssh-alpine-auth-bypass/"><span class="dir">← Previous</span><span class="t">sshole: The OpenSSH Bug That Logs You Into Accounts With No Password</span></a><a class="next" href="/artikel/able2shell-n-central-33-zero-days/"><span class="dir">Next →</span><span class="t">Able2Shell: How 33 Zero-Days Took N-central Offline — and the Patch That Didn&#x27;t Hold</span></a></div></div>
+<p><em>Sources: GitGuardian State of Secrets Sprawl 2026; SecurityWeek, October 13, 2026 (Meta GitHub repository access); Ajay Kumar, &quot;How to Stop Secrets Leaking Into Git&quot; (tool versions verified October 20, 2026); GitHub documentation on secret scanning and push protection.</em></p><div class="author-box rv"><div class="author-label">Author</div><p><strong>kou</strong> — field notes on threat intelligence, attack surface analysis, and practical defense.</p></div><nav class="pager rv" aria-label="Article navigation"><a class="pager-item" href="/artikel/sshole-openssh-alpine-auth-bypass/"><span class="dir">← Previous</span><span class="t">sshole: The OpenSSH Bug That Logs You Into Accounts With No Password</span></a><a class="pager-item next" href="/artikel/able2shell-n-central-33-zero-days/"><span class="dir">Next →</span><span class="t">Able2Shell: How 33 Zero-Days Took N-central Offline — and the Patch That Didn&#x27;t Hold</span></a></nav></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#why-grep-is-not-an-audit">Why `grep` is not an audit</a></li><li><a href="#step-1-install-the-tools">Step 1: Install the tools</a></li><li><a href="#step-2-scan-the-history-you-already-have">Step 2: Scan the history you already have</a></li><li><a href="#step-3-block-the-next-leak-at-commit-time">Step 3: Block the next leak at commit time</a></li><li><a href="#step-4-handle-false-positives-without-disabling-the-scanner">Step 4: Handle false positives without disabling the scanner</a></li><li><a href="#step-5-push-protection-and-ci-the-layers-nobody-can-skip">Step 5: Push protection and CI — the layers nobody can skip</a></li><li><a href="#step-6-a-secret-leaked-rotate-first">Step 6: A secret leaked. Rotate first.</a></li><li><a href="#the-thirty-minute-version">The thirty-minute version</a></li></ol></aside>
               </div>
             </div></div>
@@ -204,34 +201,35 @@ aws iam delete-access-key --user-name &quot;$USER&quot; --access-key-id &quot;$O
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+    <div class="foot-row">
+      <div class="foot-left">
+        <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
+      </div>
       <div class="foot-links">
         <a href="/arsip/">Archive</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/tentang/">About</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/rss.xml">RSS</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© <span class="js-year">2027</span> llunaticsys</span>
-      <span class="foot-tag">Security notes from the dark side of the internet</span>
-    </div>
+    <div class="foot-note">Independent security research & field notes</div>
   </div>
 </footer>
 
 <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
 <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
   <div class="search-box">
-    <input type="text" placeholder="Search articles…" aria-label="search">
-    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K anywhere</div>
-    <div class="search-results" data-empty="Nothing found — try another keyword."></div>
+    <input type="text" placeholder="Search index…" aria-label="search">
+    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K</div>
+    <div class="search-results" data-empty="No matching entries."></div>
   </div>
 </div>
 

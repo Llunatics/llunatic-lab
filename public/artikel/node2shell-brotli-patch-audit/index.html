@@ -8,10 +8,10 @@
 <meta property="og:title" content="Patched on Paper, Vulnerable in Production: A Hands-On Node2Shell Audit">
 <meta property="og:description" content="Node.js fixed Node2Shell on October 21, but the version string lies, the runtime hides in containers, and npm update does nothing. This audit walks you through proving — not assuming — that every Node.js in your estate is actually patched.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/node2shell-brotli-patch-audit.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/node2shell-brotli-patch-audit/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/node2shell-brotli-patch-audit/">
@@ -37,12 +37,9 @@
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
-                <div class="kicker"><span class="dot" aria-hidden="true"></span>Article</div>
+                <div class="hero-path"><span>Entry</span><span class="sep" aria-hidden="true">/</span><span>2 November 2026</span><span class="sep" aria-hidden="true">·</span><span>9 min read</span></div>
                 <h1>Patched on Paper, Vulnerable in Production: A Hands-On Node2Shell Audit</h1>
-                <div class="article-meta">
-                  <div class="meta"><span>2 November 2026</span><span aria-hidden="true">·</span><span>9 min read</span></div>
-                  <div class="row-tags"><a class="tag" href="/tag/hands-on/">hands-on</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/nodejs/">nodejs</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/vulnerability/">vulnerability</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/patching/">patching</a></div>
-                </div>
+                <div class="article-meta"><div class="row-tags"><a class="tag" href="/tag/hands-on/">#hands-on</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/nodejs/">#nodejs</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/vulnerability/">#vulnerability</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/patching/">#patching</a></div></div>
               </div>
               <img class="cover" src="/assets/covers/node2shell-brotli-patch-audit.jpg" alt="Patched on Paper, Vulnerable in Production: A Hands-On Node2Shell Audit">
             </div></article>
@@ -98,7 +95,7 @@ grep -rn &quot;fetch(\|brotliDecompress\|createBrotliDecompress&quot; --include=
 <p>Node2Shell is not the most exotic vulnerability of October 2026, and that is why it is a good teacher. It required no zero-day in your code, no misconfiguration, no badly chosen dependency — only a popular runtime, a library you never thought about decompressing data you never inspected, and an inventory trusting a version string that does not change when the bug is fixed. The next flaw in this family will hide in the same places: a bundled library, a transitive decoder, a base image nobody re-pulled.</p>
 <p>Patch the runtime. Rebuild the image. Restart the process. Then check — with the version that actually tells the truth — that you did.</p>
 <hr>
-<p><em>Sources: <a href="https://www.imperva.com/blog/node2shell-from-brotli-data-to-remote-code-execution/">Node2Shell: From Brotli Data to Remote Code Execution (Imperva, October 2026)</a>; <a href="https://thehackernews.com/2026/10/researchers-demonstrate-node2shell-rce.html">Researchers Demonstrate Node2Shell RCE Exploit on Node.js Build (The Hacker News, October 2026)</a>; <a href="https://www.csoonline.com/article/4241027/node2shell-puts-microsoft-and-node-js-on-brotli-patch-duty.html">Node2Shell puts Microsoft and Node.js on Brotli patch duty (CSO Online, October 2026)</a>; <a href="https://cybersecuritynews.com/node2shell-vulnerability/">Node2Shell Vulnerability Actively Exploited in the Wild, CISA Warns (CybersecurityNews, October 2026)</a>; <a href="https://kagesecuritylab.com/intel/node2shell-cve-2026-111497/">Node2Shell (CVE-2026-111497): the Brotli flaw reaching Node.js, Python and beyond (Kage Security Lab, October 2026)</a>.</em></p><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/gitlab-cve-2026-97229-alpine-ruby-gap/"><span class="dir">← Previous</span><span class="t">Patched, Upgraded — Still Vulnerable: The GitLab Flaw That Hid in Ruby</span></a><a class="next" href="/artikel/when-the-editor-is-the-exploit/"><span class="dir">Next →</span><span class="t">When the Editor Is the Exploit: Why an Unauthenticated Admin Panel Is Already Remote Code Execution</span></a></div></div>
+<p><em>Sources: <a href="https://www.imperva.com/blog/node2shell-from-brotli-data-to-remote-code-execution/">Node2Shell: From Brotli Data to Remote Code Execution (Imperva, October 2026)</a>; <a href="https://thehackernews.com/2026/10/researchers-demonstrate-node2shell-rce.html">Researchers Demonstrate Node2Shell RCE Exploit on Node.js Build (The Hacker News, October 2026)</a>; <a href="https://www.csoonline.com/article/4241027/node2shell-puts-microsoft-and-node-js-on-brotli-patch-duty.html">Node2Shell puts Microsoft and Node.js on Brotli patch duty (CSO Online, October 2026)</a>; <a href="https://cybersecuritynews.com/node2shell-vulnerability/">Node2Shell Vulnerability Actively Exploited in the Wild, CISA Warns (CybersecurityNews, October 2026)</a>; <a href="https://kagesecuritylab.com/intel/node2shell-cve-2026-111497/">Node2Shell (CVE-2026-111497): the Brotli flaw reaching Node.js, Python and beyond (Kage Security Lab, October 2026)</a>.</em></p><div class="author-box rv"><div class="author-label">Author</div><p><strong>kou</strong> — field notes on threat intelligence, attack surface analysis, and practical defense.</p></div><nav class="pager rv" aria-label="Article navigation"><a class="pager-item" href="/artikel/gitlab-cve-2026-97229-alpine-ruby-gap/"><span class="dir">← Previous</span><span class="t">Patched, Upgraded — Still Vulnerable: The GitLab Flaw That Hid in Ruby</span></a><a class="pager-item next" href="/artikel/when-the-editor-is-the-exploit/"><span class="dir">Next →</span><span class="t">When the Editor Is the Exploit: Why an Unauthenticated Admin Panel Is Already Remote Code Execution</span></a></nav></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#why-this-reaches-you-even-if-you-never-touch-compression">Why this reaches you even if you never touch compression</a></li><li><a href="#the-trap-the-version-string-lies">The trap: the version string lies</a></li><li><a href="#exercise-1-inventory-every-node-js-not-just-yours">Exercise 1: inventory every Node.js, not just yours</a></li><li><a href="#exercise-2-find-the-exposure-paths-in-your-code">Exercise 2: find the exposure paths in your code</a></li><li><a href="#exercise-3-hunt-for-the-probing-that-already-happened">Exercise 3: hunt for the probing that already happened</a></li><li><a href="#exercise-4-patch-properly-then-layer-the-fallback">Exercise 4: patch properly, then layer the fallback</a></li><li><a href="#the-lesson-worth-keeping">The lesson worth keeping</a></li></ol></aside>
               </div>
             </div></div>
@@ -106,34 +103,35 @@ grep -rn &quot;fetch(\|brotliDecompress\|createBrotliDecompress&quot; --include=
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+    <div class="foot-row">
+      <div class="foot-left">
+        <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
+      </div>
       <div class="foot-links">
         <a href="/arsip/">Archive</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/tentang/">About</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/rss.xml">RSS</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© <span class="js-year">2027</span> llunaticsys</span>
-      <span class="foot-tag">Security notes from the dark side of the internet</span>
-    </div>
+    <div class="foot-note">Independent security research & field notes</div>
   </div>
 </footer>
 
 <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
 <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
   <div class="search-box">
-    <input type="text" placeholder="Search articles…" aria-label="search">
-    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K anywhere</div>
-    <div class="search-results" data-empty="Nothing found — try another keyword."></div>
+    <input type="text" placeholder="Search index…" aria-label="search">
+    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K</div>
+    <div class="search-results" data-empty="No matching entries."></div>
   </div>
 </div>
 

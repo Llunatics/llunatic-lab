@@ -8,10 +8,10 @@
 <meta property="og:title" content="PHP2Shell: When the Runtime Itself Is the Vulnerability — A Case Breakdown">
 <meta property="og:description" content="No plugin was broken. No password was guessed. Two flaws in PHP itself let an unauthenticated attacker run code on a web server — and the first exploit attempts arrived four days before the patch existed.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/php2shell-runtime-rce.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/php2shell-runtime-rce/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/php2shell-runtime-rce/">
@@ -37,12 +37,9 @@
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
-                <div class="kicker"><span class="dot" aria-hidden="true"></span>Article</div>
+                <div class="hero-path"><span>Entry</span><span class="sep" aria-hidden="true">/</span><span>24 October 2026</span><span class="sep" aria-hidden="true">·</span><span>9 min read</span></div>
                 <h1>PHP2Shell: When the Runtime Itself Is the Vulnerability — A Case Breakdown</h1>
-                <div class="article-meta">
-                  <div class="meta"><span>24 October 2026</span><span aria-hidden="true">·</span><span>9 min read</span></div>
-                  <div class="row-tags"><a class="tag" href="/tag/case-breakdown/">case-breakdown</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/php/">php</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/vulnerability/">vulnerability</a></div>
-                </div>
+                <div class="article-meta"><div class="row-tags"><a class="tag" href="/tag/case-breakdown/">#case-breakdown</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/php/">#php</a> <span class="sep" aria-hidden="true">/</span> <a class="tag" href="/tag/vulnerability/">#vulnerability</a></div></div>
               </div>
               <img class="cover" src="/assets/covers/php2shell-runtime-rce.jpg" alt="PHP2Shell: When the Runtime Itself Is the Vulnerability — A Case Breakdown">
             </div></article>
@@ -83,7 +80,7 @@
 <p>The deeper lesson is less technical and more uncomfortable. Most teams have a process for updating their dependencies and almost no process for updating their runtime. Frameworks get Dependabot alerts and changelogs people read. PHP itself, the thing underneath the framework, gets updated when the host does it, or when a container base image is rebuilt, or never. PHP2Shell is what happens when that gap meets a flaw that needs no application bug at all.</p>
 <p>Your code can be secure. Your runtime may not be. Until you can answer, without guessing, which PHP version every one of your servers is actually running right now, that sentence applies to you.</p>
 <hr>
-<p><em>Sources: <a href="https://watchtowr.com/intelligence/php-cve-2026-109618-faq/">watchTowr PHP2Shell FAQ</a> (exploitation timeline and fixed versions); <a href="https://thehackernews.com/2026/10/php-issues-emergency-patches-for-two.html">The Hacker News, PHP emergency patches</a> (disclosure timeline and researchers); <a href="https://cve.tools/blog/php2shell-cve-2026-109618-cve-2026-109619">PHP2Shell patched versions and guide</a> (fixed releases, backports, and stopgap settings); <a href="https://www.siliconreport.com/hackers-attempted-to-exploit-php-flaws-before-patches">Amazon honeypot attempt, October 17</a> (pre-disclosure exploitation attempt); <a href="https://www.analyticsinsight.net/news/new-php-security-flaw-raises-concerns-after-emergency-patches">PHP October 23 session upload progress advisory</a> (CVE-2026-115560 conditions and mitigation).</em></p><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/zeabur-plaintext-secrets-breach/"><span class="dir">← Previous</span><span class="t">Zeabur: How Plaintext Secrets Killed a Hosting Platform — A Case Breakdown</span></a><a class="next" href="/artikel/arista-velocloud-zero-day-read-only-to-superuser/"><span class="dir">Next →</span><span class="t">Read-Only to Superuser: Arista&#x27;s VeloCloud Zero-Day and the Third Strike on SD-WAN&#x27;s Control Plane</span></a></div></div>
+<p><em>Sources: <a href="https://watchtowr.com/intelligence/php-cve-2026-109618-faq/">watchTowr PHP2Shell FAQ</a> (exploitation timeline and fixed versions); <a href="https://thehackernews.com/2026/10/php-issues-emergency-patches-for-two.html">The Hacker News, PHP emergency patches</a> (disclosure timeline and researchers); <a href="https://cve.tools/blog/php2shell-cve-2026-109618-cve-2026-109619">PHP2Shell patched versions and guide</a> (fixed releases, backports, and stopgap settings); <a href="https://www.siliconreport.com/hackers-attempted-to-exploit-php-flaws-before-patches">Amazon honeypot attempt, October 17</a> (pre-disclosure exploitation attempt); <a href="https://www.analyticsinsight.net/news/new-php-security-flaw-raises-concerns-after-emergency-patches">PHP October 23 session upload progress advisory</a> (CVE-2026-115560 conditions and mitigation).</em></p><div class="author-box rv"><div class="author-label">Author</div><p><strong>kou</strong> — field notes on threat intelligence, attack surface analysis, and practical defense.</p></div><nav class="pager rv" aria-label="Article navigation"><a class="pager-item" href="/artikel/zeabur-plaintext-secrets-breach/"><span class="dir">← Previous</span><span class="t">Zeabur: How Plaintext Secrets Killed a Hosting Platform — A Case Breakdown</span></a><a class="pager-item next" href="/artikel/arista-velocloud-zero-day-read-only-to-superuser/"><span class="dir">Next →</span><span class="t">Read-Only to Superuser: Arista&#x27;s VeloCloud Zero-Day and the Third Strike on SD-WAN&#x27;s Control Plane</span></a></nav></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#what-actually-broke">What actually broke</a></li><li><a href="#a-disclosure-that-fell-apart-in-public">A disclosure that fell apart in public</a></li><li><a href="#then-on-october-23-a-second-advisory">Then, on October 23, a second advisory</a></li><li><a href="#what-to-actually-do">What to actually do</a></li></ol></aside>
               </div>
             </div></div>
@@ -91,34 +88,35 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+    <div class="foot-row">
+      <div class="foot-left">
+        <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
+      </div>
       <div class="foot-links">
         <a href="/arsip/">Archive</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/tentang/">About</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/rss.xml">RSS</a>
-        <span class="sep" aria-hidden="true">·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© <span class="js-year">2027</span> llunaticsys</span>
-      <span class="foot-tag">Security notes from the dark side of the internet</span>
-    </div>
+    <div class="foot-note">Independent security research & field notes</div>
   </div>
 </footer>
 
 <button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
 <div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
   <div class="search-box">
-    <input type="text" placeholder="Search articles…" aria-label="search">
-    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K anywhere</div>
-    <div class="search-results" data-empty="Nothing found — try another keyword."></div>
+    <input type="text" placeholder="Search index…" aria-label="search">
+    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K</div>
+    <div class="search-results" data-empty="No matching entries."></div>
   </div>
 </div>
 

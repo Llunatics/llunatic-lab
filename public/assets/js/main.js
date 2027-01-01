@@ -195,11 +195,6 @@
     });
   }
 
-  /* ---------- ticker: duplicate track for seamless loop ---------- */
-  document.querySelectorAll(".ticker-track").forEach(function (t) {
-    t.innerHTML += t.innerHTML;
-  });
-
   /* ---------- footer year ---------- */
   document.querySelectorAll(".js-year").forEach(function (el) {
     el.textContent = new Date().getFullYear();

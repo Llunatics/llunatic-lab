@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>#php — llunatic-lab</title>
-<meta name="description" content="topic: php">
+<meta name="description" content="Topic: php">
 <meta property="og:title" content="#php">
-<meta property="og:description" content="topic: php">
+<meta property="og:description" content="Topic: php">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23ededed'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,49 +33,29 @@
 </nav>
 
 <main>
-<div class="page-head"><div class="wrap"><div class="kicker"><span class="dot"></span>topic</div><h1>#php</h1></div></div><div class="wrap"><ol class="index-list"><li class="index-row rv">
-      <span class="num">/01</span>
-      <div>
-        <h3><a href="/artikel/xmlseclibs-empty-hmac-key-signature-forgery/">Signed With Nothing: How an Empty HMAC Key Forged XML Signatures</a></h3>
-        <p class="excerpt">On 26 December 2026, xmlseclibs patched CVE-2026-160417: its signature check accepted an empty HMAC key, so anyone could sign forged XML - including login assertions - with a secret that is literally nothing. The bug is small; the lesson about what verification actually proves is not.</p>
-        <div class="meta"><span>28 December 2026</span><span>·</span>
-        <span>7 min read</span><a class="tag" href="/tag/concept/">concept</a> <a class="tag" href="/tag/xml-signature/">xml-signature</a> <a class="tag" href="/tag/saml/">saml</a> <a class="tag" href="/tag/php/">php</a></div>
-      </div>
-      <img class="thumb" src="/assets/covers/xmlseclibs-empty-hmac-key-signature-forgery.jpg" alt="" loading="lazy">
-      <span class="arrow">→</span>
+<div class="page-head"><div class="wrap"><div class="kicker"><span class="dot"></span>Topic</div><h1>#php</h1></div></div><div class="wrap"><ol class="index-list"><li class="index-row rv">
+      <div class="meta"><span>28 December 2026</span><span aria-hidden="true">·</span><span>7 min read</span></div>
+      <h3><a href="/artikel/xmlseclibs-empty-hmac-key-signature-forgery/">Signed With Nothing: How an Empty HMAC Key Forged XML Signatures</a></h3>
+      <p class="excerpt">On 26 December 2026, xmlseclibs patched CVE-2026-160417: its signature check accepted an empty HMAC key, so anyone could sign forged XML - including login assertions - with a secret that is literally nothing. The bug is small; the lesson about what verification actually proves is not.</p>
+      <div class="row-tags"><a class="tag" href="/tag/concept/">concept</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/xml-signature/">xml-signature</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/saml/">saml</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/php/">php</a></div>
     </li>
 <li class="index-row rv">
-      <span class="num">/02</span>
-      <div>
-        <h3><a href="/artikel/adminer-login-page-rce-nul-byte-audit/">The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</a></h3>
-        <p class="excerpt">Adminer 6.3.4, released 25 December 2026, fixes a critical flaw that let any visitor who could open the login page run code on the web server - no account, no password. The trap is the update path: the official Docker image still shipped the vulnerable 6.3.2, so pulling latest did not patch you. Here is how the chain works and how to audit every copy you own.</p>
-        <div class="meta"><span>27 December 2026</span><span>·</span>
-        <span>8 min read</span><a class="tag" href="/tag/hands-on/">hands-on</a> <a class="tag" href="/tag/adminer/">adminer</a> <a class="tag" href="/tag/php/">php</a> <a class="tag" href="/tag/database/">database</a></div>
-      </div>
-      <img class="thumb" src="/assets/covers/adminer-login-page-rce-nul-byte-audit.jpg" alt="" loading="lazy">
-      <span class="arrow">→</span>
+      <div class="meta"><span>27 December 2026</span><span aria-hidden="true">·</span><span>8 min read</span></div>
+      <h3><a href="/artikel/adminer-login-page-rce-nul-byte-audit/">The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</a></h3>
+      <p class="excerpt">Adminer 6.3.4, released 25 December 2026, fixes a critical flaw that let any visitor who could open the login page run code on the web server - no account, no password. The trap is the update path: the official Docker image still shipped the vulnerable 6.3.2, so pulling latest did not patch you. Here is how the chain works and how to audit every copy you own.</p>
+      <div class="row-tags"><a class="tag" href="/tag/hands-on/">hands-on</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/adminer/">adminer</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/php/">php</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/database/">database</a></div>
     </li>
 <li class="index-row rv">
-      <span class="num">/03</span>
-      <div>
-        <h3><a href="/artikel/phpaftershell-php-fleet-audit/">phpAfterShell: Audit Your PHP Fleet Before a Session Becomes a Shell</a></h3>
-        <p class="excerpt">On 19 November 2026, PHP shipped fixes for seven critical flaws rated 9.2 — and two of them turn the language&#x27;s own session handling into remote code execution. If you patched for PHP2Shell in October, you are still exposed. Here is a hands-on audit you can run today.</p>
-        <div class="meta"><span>23 November 2026</span><span>·</span>
-        <span>9 min read</span><a class="tag" href="/tag/hands-on/">hands-on</a> <a class="tag" href="/tag/php/">php</a> <a class="tag" href="/tag/vulnerability/">vulnerability</a> <a class="tag" href="/tag/patching/">patching</a></div>
-      </div>
-      <img class="thumb" src="/assets/covers/phpaftershell-php-fleet-audit.jpg" alt="" loading="lazy">
-      <span class="arrow">→</span>
+      <div class="meta"><span>23 November 2026</span><span aria-hidden="true">·</span><span>9 min read</span></div>
+      <h3><a href="/artikel/phpaftershell-php-fleet-audit/">phpAfterShell: Audit Your PHP Fleet Before a Session Becomes a Shell</a></h3>
+      <p class="excerpt">On 19 November 2026, PHP shipped fixes for seven critical flaws rated 9.2 — and two of them turn the language&#x27;s own session handling into remote code execution. If you patched for PHP2Shell in October, you are still exposed. Here is a hands-on audit you can run today.</p>
+      <div class="row-tags"><a class="tag" href="/tag/hands-on/">hands-on</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/php/">php</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/vulnerability/">vulnerability</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/patching/">patching</a></div>
     </li>
 <li class="index-row rv">
-      <span class="num">/04</span>
-      <div>
-        <h3><a href="/artikel/php2shell-runtime-rce/">PHP2Shell: When the Runtime Itself Is the Vulnerability — A Case Breakdown</a></h3>
-        <p class="excerpt">No plugin was broken. No password was guessed. Two flaws in PHP itself let an unauthenticated attacker run code on a web server — and the first exploit attempts arrived four days before the patch existed.</p>
-        <div class="meta"><span>24 October 2026</span><span>·</span>
-        <span>9 min read</span><a class="tag" href="/tag/case-breakdown/">case-breakdown</a> <a class="tag" href="/tag/php/">php</a> <a class="tag" href="/tag/vulnerability/">vulnerability</a></div>
-      </div>
-      <img class="thumb" src="/assets/covers/php2shell-runtime-rce.jpg" alt="" loading="lazy">
-      <span class="arrow">→</span>
+      <div class="meta"><span>24 October 2026</span><span aria-hidden="true">·</span><span>9 min read</span></div>
+      <h3><a href="/artikel/php2shell-runtime-rce/">PHP2Shell: When the Runtime Itself Is the Vulnerability — A Case Breakdown</a></h3>
+      <p class="excerpt">No plugin was broken. No password was guessed. Two flaws in PHP itself let an unauthenticated attacker run code on a web server — and the first exploit attempts arrived four days before the patch existed.</p>
+      <div class="row-tags"><a class="tag" href="/tag/case-breakdown/">case-breakdown</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/php/">php</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/vulnerability/">vulnerability</a></div>
     </li></ol></div>
 </main>
 
@@ -93,7 +73,7 @@
       </div>
       <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
     </div>
-    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — security notes from the dark side of the internet</div>
+    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Security notes from the dark side of the internet</div>
   </div>
 </footer>
 

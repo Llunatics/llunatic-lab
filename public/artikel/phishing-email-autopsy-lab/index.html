@@ -35,10 +35,10 @@
 <main>
 
             <article class="article-hero"><div class="wrap-narrow">
-              <div class="kicker"><span class="dot"></span>article</div>
+              <div class="kicker">Article</div>
               <h1>Dissect a Phishing Email Like an Analyst: A Hands-On Lab on the Fake Calendar Invite Wave</h1>
-              <div class="meta"><span>16 October 2026</span><span>·</span>
-              <span>8 min read</span><a class="tag" href="/tag/phishing/">phishing</a> <a class="tag" href="/tag/blue-team/">blue-team</a> <a class="tag" href="/tag/hands-on/">hands-on</a> <a class="tag" href="/tag/email-security/">email-security</a></div>
+              <div class="meta"><span>16 October 2026</span><span aria-hidden="true">·</span><span>8 min read</span></div>
+              <div class="row-tags"><a class="tag" href="/tag/phishing/">phishing</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/blue-team/">blue-team</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/hands-on/">hands-on</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/tag/email-security/">email-security</a></div>
               <img class="cover" src="/assets/covers/phishing-email-autopsy-lab.jpg" alt="Dissect a Phishing Email Like an Analyst: A Hands-On Lab on the Fake Calendar Invite Wave">
             </div></article>
             <div class="article-body"><div class="wrap">
@@ -144,8 +144,8 @@ END:VCALENDAR</code></pre>
 </ol>
 <h2 id="closing"><span class="hnum">09</span>Closing</h2>
 <p>The cleverest thing about the fake calendar invite wave is how little cleverness it needs. No zero-day. No exploit. Just a file format your mail client has trusted since the 1990s and a human reflex — <em>a meeting invite, must be important</em> — that bypasses every security awareness poster ever printed.</p>
-<p>That&#x27;s also why the autopsy matters. Phishing isn&#x27;t fought with sharper eyes; it&#x27;s fought with headers, authentication verdicts, and link inspection — evidence a script can check in milliseconds while your attention is still deciding whether the meeting is real. Save this lab. Run it on the next suspicious invite. The attackers are counting on you not to.</p><div class="author-box"><div class="kicker"><span class="dot"></span>written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/ivanti-cve-2026-104935-zero-day/"><span class="dir">← previous</span><span class="t">CVE-2026-104935: The VPN Zero-Day That Struck Before the Advisory</span></a><a class="next" href="/artikel/double-extortion-ransomware-playbook/"><span class="dir">next →</span><span class="t">Double Extortion: How Modern Ransomware Really Works</span></a></div></div>
-                <aside class="toc"><h4>Contents</h4><ol><li style="margin-left:0px"><a href="#step-0-the-ground-rule">Step 0: the ground rule</a></li><li style="margin-left:0px"><a href="#step-1-who-is-this-really-from">Step 1: who is this really from?</a></li><li style="margin-left:0px"><a href="#step-2-the-three-authentication-verdicts">Step 2: the three authentication verdicts</a></li><li style="margin-left:0px"><a href="#step-3-the-urls-that-don-t-match-their-clothes">Step 3: the URLs that don&#x27;t match their clothes</a></li><li style="margin-left:0px"><a href="#step-4-open-the-ics-the-actual-payload">Step 4: open the .ics — the actual payload</a></li><li style="margin-left:0px"><a href="#step-5-render-the-verdict-like-an-analyst">Step 5: render the verdict, like an analyst</a></li><li style="margin-left:0px"><a href="#the-uncomfortable-escalation-stolen-sessions-not-just-passwords">The uncomfortable escalation: stolen sessions, not just passwords</a></li><li style="margin-left:0px"><a href="#what-to-do-monday-morning">What to do Monday morning</a></li><li style="margin-left:0px"><a href="#closing">Closing</a></li></ol></aside>
+<p>That&#x27;s also why the autopsy matters. Phishing isn&#x27;t fought with sharper eyes; it&#x27;s fought with headers, authentication verdicts, and link inspection — evidence a script can check in milliseconds while your attention is still deciding whether the meeting is real. Save this lab. Run it on the next suspicious invite. The attackers are counting on you not to.</p><div class="author-box"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/ivanti-cve-2026-104935-zero-day/"><span class="dir">← Previous</span><span class="t">CVE-2026-104935: The VPN Zero-Day That Struck Before the Advisory</span></a><a class="next" href="/artikel/double-extortion-ransomware-playbook/"><span class="dir">Next →</span><span class="t">Double Extortion: How Modern Ransomware Really Works</span></a></div></div>
+                <aside class="toc"><h4>Contents</h4><ol><li><a href="#step-0-the-ground-rule">Step 0: the ground rule</a></li><li><a href="#step-1-who-is-this-really-from">Step 1: who is this really from?</a></li><li><a href="#step-2-the-three-authentication-verdicts">Step 2: the three authentication verdicts</a></li><li><a href="#step-3-the-urls-that-don-t-match-their-clothes">Step 3: the URLs that don&#x27;t match their clothes</a></li><li><a href="#step-4-open-the-ics-the-actual-payload">Step 4: open the .ics — the actual payload</a></li><li><a href="#step-5-render-the-verdict-like-an-analyst">Step 5: render the verdict, like an analyst</a></li><li><a href="#the-uncomfortable-escalation-stolen-sessions-not-just-passwords">The uncomfortable escalation: stolen sessions, not just passwords</a></li><li><a href="#what-to-do-monday-morning">What to do Monday morning</a></li><li><a href="#closing">Closing</a></li></ol></aside>
               </div>
             </div></div>
 </main>
@@ -164,7 +164,7 @@ END:VCALENDAR</code></pre>
       </div>
       <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
     </div>
-    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — security notes from the dark side of the internet</div>
+    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Security notes from the dark side of the internet</div>
   </div>
 </footer>
 

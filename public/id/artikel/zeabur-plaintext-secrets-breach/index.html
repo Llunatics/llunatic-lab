@@ -35,10 +35,10 @@
 <main>
 
             <article class="article-hero"><div class="wrap-narrow">
-              <div class="kicker"><span class="dot"></span>artikel</div>
+              <div class="kicker">Artikel</div>
               <h1>Zeabur: Ketika Secret Plaintext Membunuh Sebuah Hosting Platform — Bedah Kasus</h1>
-              <div class="meta"><span>23 Oktober 2026</span><span>·</span>
-              <span>7 mnt baca</span><a class="tag" href="/id/tag/case-breakdown/">case-breakdown</a> <a class="tag" href="/id/tag/secrets-management/">secrets-management</a> <a class="tag" href="/id/tag/cloud-security/">cloud-security</a></div>
+              <div class="meta"><span>23 Oktober 2026</span><span aria-hidden="true">·</span><span>7 mnt baca</span></div>
+              <div class="row-tags"><a class="tag" href="/id/tag/case-breakdown/">case-breakdown</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/secrets-management/">secrets-management</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/cloud-security/">cloud-security</a></div>
               <img class="cover" src="/assets/covers/zeabur-plaintext-secrets-breach.jpg" alt="Zeabur: Ketika Secret Plaintext Membunuh Sebuah Hosting Platform — Bedah Kasus">
             </div></article>
             <div class="article-body"><div class="wrap">
@@ -80,8 +80,8 @@
 <p>Kebenaran yang tidak nyaman adalah bahwa kegagalan-kegagalan di sini semuanya tidak glamor: plaintext di config repo, token tanpa kedaluwarsa, halaman admin di internet, secret tanpa alarm. Tidak ada exploit eksotis. Hanya hal-hal dasar, yang dilewatkan, selama bertahun-tahun — sampai seseorang datang menagih.</p>
 <p>Jadi audit plaintext-mu hari ini. Cari di repo-mu untuk <code>AKIA</code>, untuk <code>sk-</code>, untuk private key yang di-commit &quot;sementara&quot; tiga tahun lalu. Cek token mana di infrastrukturmu yang tidak punya tanggal kedaluwarsa. Karena kasus Zeabur membuktikan satu hal tanpa keraguan: <strong>penyerang yang menemukan kunci serep-mu tidak perlu membobol gembok.</strong> Kamu sudah menyerahkan pintunya.</p>
 <hr>
-<p><em>Sumber: <a href="https://zeabur.com/blogs/october-2026-security-incident">Laporan insiden keamanan Zeabur Oktober 2026</a> (primer, diterbitkan 19 Oktober 2026); <a href="https://breachhistory.com/blog/zeabur-second-breach-shutdown-october-2026">konteks insiden Agustus dan pengumuman penutupan</a>; buletin Exploit Security, 16–21 Oktober 2026.</em></p><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/mcp-server-audit-scan/"><span class="dir">← sebelumnya</span><span class="t">Plugin Agen AI-mu Adalah Attack Surface Baru: Mengaudit MCP Server dengan mcp-scan</span></a><a class="next" href="/id/artikel/php2shell-runtime-rce/"><span class="dir">berikutnya →</span><span class="t">PHP2Shell: Saat Runtime-nya Sendiri yang Jadi Celah — Bedah Kasus</span></a></div></div>
-                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#babak-satu-pembobolan-yang-tidak-selesai-diperbaiki">Babak satu: pembobolan yang tidak selesai diperbaiki</a></li><li style="margin-left:0px"><a href="#babak-dua-dua-jalur-satu-plaintext">Babak dua: dua jalur, satu plaintext</a></li><li style="margin-left:0px"><a href="#apa-yang-sebenarnya-diincar-penyerang">Apa yang sebenarnya diincar penyerang</a></li><li style="margin-left:0px"><a href="#checklist-mitigasi-untuk-semua-orang-bukan-cuma-pelanggan-zeabur">Checklist mitigasi (untuk semua orang, bukan cuma pelanggan Zeabur)</a></li><li style="margin-left:0px"><a href="#tembakan-penutup">Tembakan penutup</a></li></ol></aside>
+<p><em>Sumber: <a href="https://zeabur.com/blogs/october-2026-security-incident">Laporan insiden keamanan Zeabur Oktober 2026</a> (primer, diterbitkan 19 Oktober 2026); <a href="https://breachhistory.com/blog/zeabur-second-breach-shutdown-october-2026">konteks insiden Agustus dan pengumuman penutupan</a>; buletin Exploit Security, 16–21 Oktober 2026.</em></p><div class="author-box"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/mcp-server-audit-scan/"><span class="dir">← Sebelumnya</span><span class="t">Plugin Agen AI-mu Adalah Attack Surface Baru: Mengaudit MCP Server dengan mcp-scan</span></a><a class="next" href="/id/artikel/php2shell-runtime-rce/"><span class="dir">Berikutnya →</span><span class="t">PHP2Shell: Saat Runtime-nya Sendiri yang Jadi Celah — Bedah Kasus</span></a></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#babak-satu-pembobolan-yang-tidak-selesai-diperbaiki">Babak satu: pembobolan yang tidak selesai diperbaiki</a></li><li><a href="#babak-dua-dua-jalur-satu-plaintext">Babak dua: dua jalur, satu plaintext</a></li><li><a href="#apa-yang-sebenarnya-diincar-penyerang">Apa yang sebenarnya diincar penyerang</a></li><li><a href="#checklist-mitigasi-untuk-semua-orang-bukan-cuma-pelanggan-zeabur">Checklist mitigasi (untuk semua orang, bukan cuma pelanggan Zeabur)</a></li><li><a href="#tembakan-penutup">Tembakan penutup</a></li></ol></aside>
               </div>
             </div></div>
 </main>
@@ -100,7 +100,7 @@
       </div>
       <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
     </div>
-    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — catatan keamanan dari sisi gelap internet</div>
+    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Catatan keamanan dari sisi gelap internet</div>
   </div>
 </footer>
 

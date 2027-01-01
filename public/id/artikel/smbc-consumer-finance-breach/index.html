@@ -35,10 +35,10 @@
 <main>
 
             <article class="article-hero"><div class="wrap-narrow">
-              <div class="kicker"><span class="dot"></span>artikel</div>
+              <div class="kicker">Artikel</div>
               <h1>Satu Penjamin, 189 Bank: Pembobolan SMBC Consumer Finance</h1>
-              <div class="meta"><span>8 November 2026</span><span>·</span>
-              <span>8 mnt baca</span><a class="tag" href="/id/tag/case-breakdown/">case-breakdown</a> <a class="tag" href="/id/tag/data-breach/">data-breach</a> <a class="tag" href="/id/tag/third-party-risk/">third-party-risk</a> <a class="tag" href="/id/tag/japan/">japan</a></div>
+              <div class="meta"><span>8 November 2026</span><span aria-hidden="true">·</span><span>8 mnt baca</span></div>
+              <div class="row-tags"><a class="tag" href="/id/tag/case-breakdown/">case-breakdown</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/data-breach/">data-breach</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/third-party-risk/">third-party-risk</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/japan/">japan</a></div>
               <img class="cover" src="/assets/covers/smbc-consumer-finance-breach.jpg" alt="Satu Penjamin, 189 Bank: Pembobolan SMBC Consumer Finance">
             </div></article>
             <div class="article-body"><div class="wrap">
@@ -83,8 +83,8 @@
 <p><strong>Kalau kamu melakukan outsourcing atas sesuatu yang sensitif:</strong> pembobolan vendormu adalah pembobolanmu. Petakan setiap pihak ketiga yang memegang data nasabahmu, mintalah bukti isolasi tenant dan penegakan retensi mereka, dan latihlah hari ketika &quot;belum ada kehilangan data yang terkonfirmasi&quot; berubah menjadi ralat.</p>
 <p>Pembobolan SMBCCF tidak terjadi karena satu bank ceroboh. Ia terjadi karena 189 bank berbagi satu penjamin, satu database, dan satu asumsi: bahwa sistem orang lain adalah masalah orang lain. Padahal tidak pernah begitu.</p>
 <hr>
-<p><em>Sumber: Pemberitahuan SMBCCF 5 November 2026 sebagaimana dilaporkan The CyberSec Guru, Security Taisaku Lab, dan pemberitahuan bank mitra dari Resona Group, Bank of Yokohama, dan Docomo SMTB Net Bank; pemberitahuan NTT Docomo 5 November 2026.</em></p><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/cloudflare-security-audit-skill/"><span class="dir">← sebelumnya</span><span class="t">Ubah Agen Coding-mu Menjadi Auditor Keamanan: Mengenal Security-Audit Skill Open-Source dari Cloudflare</span></a><a class="next" href="/id/artikel/sshole-openssh-alpine-auth-bypass/"><span class="dir">berikutnya →</span><span class="t">sshole: Bug OpenSSH yang Membuatmu Login ke Akun Tanpa Password</span></a></div></div>
-                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#penjamin-di-balik-meja">Penjamin di balik meja</a></li><li style="margin-left:0px"><a href="#linimasa-kabar-aman-yang-bertahan-tiga-hari">Linimasa: kabar &quot;aman&quot; yang bertahan tiga hari</a></li><li style="margin-left:0px"><a href="#apa-yang-bocor-dan-apa-yang-tidak">Apa yang bocor — dan apa yang tidak</a></li><li style="margin-left:0px"><a href="#ekor-data-25-tahun">Ekor data 25 tahun</a></li><li style="margin-left:0px"><a href="#kenapa-dataset-ini-berbahaya">Kenapa dataset ini berbahaya</a></li><li style="margin-left:0px"><a href="#tiga-kegagalan-struktural">Tiga kegagalan struktural</a></li><li style="margin-left:0px"><a href="#apa-yang-harus-dilakukan-sekarang">Apa yang harus dilakukan sekarang</a></li></ol></aside>
+<p><em>Sumber: Pemberitahuan SMBCCF 5 November 2026 sebagaimana dilaporkan The CyberSec Guru, Security Taisaku Lab, dan pemberitahuan bank mitra dari Resona Group, Bank of Yokohama, dan Docomo SMTB Net Bank; pemberitahuan NTT Docomo 5 November 2026.</em></p><div class="author-box"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/cloudflare-security-audit-skill/"><span class="dir">← Sebelumnya</span><span class="t">Ubah Agen Coding-mu Menjadi Auditor Keamanan: Mengenal Security-Audit Skill Open-Source dari Cloudflare</span></a><a class="next" href="/id/artikel/sshole-openssh-alpine-auth-bypass/"><span class="dir">Berikutnya →</span><span class="t">sshole: Bug OpenSSH yang Membuatmu Login ke Akun Tanpa Password</span></a></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#penjamin-di-balik-meja">Penjamin di balik meja</a></li><li><a href="#linimasa-kabar-aman-yang-bertahan-tiga-hari">Linimasa: kabar &quot;aman&quot; yang bertahan tiga hari</a></li><li><a href="#apa-yang-bocor-dan-apa-yang-tidak">Apa yang bocor — dan apa yang tidak</a></li><li><a href="#ekor-data-25-tahun">Ekor data 25 tahun</a></li><li><a href="#kenapa-dataset-ini-berbahaya">Kenapa dataset ini berbahaya</a></li><li><a href="#tiga-kegagalan-struktural">Tiga kegagalan struktural</a></li><li><a href="#apa-yang-harus-dilakukan-sekarang">Apa yang harus dilakukan sekarang</a></li></ol></aside>
               </div>
             </div></div>
 </main>
@@ -103,7 +103,7 @@
       </div>
       <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
     </div>
-    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — catatan keamanan dari sisi gelap internet</div>
+    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Catatan keamanan dari sisi gelap internet</div>
   </div>
 </footer>
 

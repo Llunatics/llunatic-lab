@@ -35,10 +35,10 @@
 <main>
 
             <article class="article-hero"><div class="wrap-narrow">
-              <div class="kicker"><span class="dot"></span>artikel</div>
+              <div class="kicker">Artikel</div>
               <h1>Berburu Cryptominer Siluman: Lab Praktis dari Kampanye XMRig AhsayCBS</h1>
-              <div class="meta"><span>11 Oktober 2026</span><span>·</span>
-              <span>7 mnt baca</span><a class="tag" href="/id/tag/blue-team/">blue-team</a> <a class="tag" href="/id/tag/threat-hunting/">threat-hunting</a> <a class="tag" href="/id/tag/cryptojacking/">cryptojacking</a> <a class="tag" href="/id/tag/hands-on/">hands-on</a></div>
+              <div class="meta"><span>11 Oktober 2026</span><span aria-hidden="true">·</span><span>7 mnt baca</span></div>
+              <div class="row-tags"><a class="tag" href="/id/tag/blue-team/">blue-team</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/threat-hunting/">threat-hunting</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/cryptojacking/">cryptojacking</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/hands-on/">hands-on</a></div>
               <img class="cover" src="/assets/covers/hunting-ahsaycbs-xmrig-campaign.jpg" alt="Berburu Cryptominer Siluman: Lab Praktis dari Kampanye XMRig AhsayCBS">
             </div></article>
             <div class="article-body"><div class="wrap">
@@ -103,8 +103,8 @@ Get-WinEvent -FilterHashtable @{LogName=&#x27;Security&#x27;; Id=4688} |
 </ol>
 <h2 id="penutup-miner-adalah-masalah-terkecil"><span class="hnum">07</span>Penutup: miner adalah masalah terkecil</h2>
 <p>Ini bagian yang kadang luput dari defender. Cryptojacking terasa seperti gangguan — listrik dicuri, server lambat. Tapi kampanye ini berawal dari webshell di server backup. Server backup menyimpan kunci segalanya: kredensial, repositori, sistem penyimpanan untuk setiap pelanggan yang dilindungi MSP. Miner yang berisik dengan CPU 90 persen justru, ironisnya, adalah penyusup yang lantang. Yang sunyi — webshell, sesi yang dicuri, data backup yang disalin diam-diam — adalah payload sesungguhnya. Buru miner-nya, tapi tambal juga asumsi bahwa mining adalah satu-satunya yang mereka lakukan.</p>
-<p>Sumber: blog Huntress (primer, termasuk rule Sigma dan IoC yang dirilis), The Hacker News (9 Okt 2026), BleepingComputer (9 Okt 2026), Threadlinqs TL-2026-3109.</p><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/atlassian-cve-2026-21589-exploited-hours/"><span class="dir">← sebelumnya</span><span class="t">CVE-2026-21589: Satu Bug Atlassian di Delapan Produk, Dieksploitasi dalam Hitungan Jam</span></a><a class="next" href="/id/artikel/third-party-trust-denmark-breach/"><span class="dir">berikutnya →</span><span class="t">Kepercayaan Adalah Celahnya: Pelajaran dari Pembobolan Terbesar Denmark tentang Risiko Pihak Ketiga</span></a></div></div>
-                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#ringkasan-kampanye-30-detik">Ringkasan kampanye 30 detik</a></li><li style="margin-left:0px"><a href="#trik-1-penyamaran-nama">Trik 1: penyamaran nama</a></li><li style="margin-left:0px"><a href="#trik-2-persistence-yang-meniru-updater-asli">Trik 2: persistence yang meniru updater asli</a></li><li style="margin-left:0px"><a href="#trik-3-script-yang-mengawasi-balik">Trik 3: script yang mengawasi balik</a></li><li style="margin-left:0px"><a href="#trik-4-jalan-pintas-via-kernel-driver">Trik 4: jalan pintas via kernel driver</a></li><li style="margin-left:0px"><a href="#checklist-berburu-lengkap">Checklist berburu lengkap</a></li><li style="margin-left:0px"><a href="#penutup-miner-adalah-masalah-terkecil">Penutup: miner adalah masalah terkecil</a></li></ol></aside>
+<p>Sumber: blog Huntress (primer, termasuk rule Sigma dan IoC yang dirilis), The Hacker News (9 Okt 2026), BleepingComputer (9 Okt 2026), Threadlinqs TL-2026-3109.</p><div class="author-box"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/atlassian-cve-2026-21589-exploited-hours/"><span class="dir">← Sebelumnya</span><span class="t">CVE-2026-21589: Satu Bug Atlassian di Delapan Produk, Dieksploitasi dalam Hitungan Jam</span></a><a class="next" href="/id/artikel/third-party-trust-denmark-breach/"><span class="dir">Berikutnya →</span><span class="t">Kepercayaan Adalah Celahnya: Pelajaran dari Pembobolan Terbesar Denmark tentang Risiko Pihak Ketiga</span></a></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#ringkasan-kampanye-30-detik">Ringkasan kampanye 30 detik</a></li><li><a href="#trik-1-penyamaran-nama">Trik 1: penyamaran nama</a></li><li><a href="#trik-2-persistence-yang-meniru-updater-asli">Trik 2: persistence yang meniru updater asli</a></li><li><a href="#trik-3-script-yang-mengawasi-balik">Trik 3: script yang mengawasi balik</a></li><li><a href="#trik-4-jalan-pintas-via-kernel-driver">Trik 4: jalan pintas via kernel driver</a></li><li><a href="#checklist-berburu-lengkap">Checklist berburu lengkap</a></li><li><a href="#penutup-miner-adalah-masalah-terkecil">Penutup: miner adalah masalah terkecil</a></li></ol></aside>
               </div>
             </div></div>
 </main>
@@ -123,7 +123,7 @@ Get-WinEvent -FilterHashtable @{LogName=&#x27;Security&#x27;; Id=4688} |
       </div>
       <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
     </div>
-    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — catatan keamanan dari sisi gelap internet</div>
+    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Catatan keamanan dari sisi gelap internet</div>
   </div>
 </footer>
 

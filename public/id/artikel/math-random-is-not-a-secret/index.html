@@ -35,10 +35,10 @@
 <main>
 
             <article class="article-hero"><div class="wrap-narrow">
-              <div class="kicker"><span class="dot"></span>artikel</div>
+              <div class="kicker">Artikel</div>
               <h1>Math.random() Bukan Rahasia: Bagaimana Randomness yang Bisa Ditebak Memalsukan Sesi Admin</h1>
-              <div class="meta"><span>4 Desember 2026</span><span>·</span>
-              <span>7 mnt baca</span><a class="tag" href="/id/tag/concept/">concept</a> <a class="tag" href="/id/tag/randomness/">randomness</a> <a class="tag" href="/id/tag/session-security/">session-security</a> <a class="tag" href="/id/tag/cve/">cve</a></div>
+              <div class="meta"><span>4 Desember 2026</span><span aria-hidden="true">·</span><span>7 mnt baca</span></div>
+              <div class="row-tags"><a class="tag" href="/id/tag/concept/">concept</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/randomness/">randomness</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/session-security/">session-security</a> <span class="sep" aria-hidden="true">·</span> <a class="tag" href="/id/tag/cve/">cve</a></div>
               <img class="cover" src="/assets/covers/math-random-is-not-a-secret.jpg" alt="Math.random() Bukan Rahasia: Bagaimana Randomness yang Bisa Ditebak Memalsukan Sesi Admin">
             </div></article>
             <div class="article-body"><div class="wrap">
@@ -81,8 +81,8 @@ const sessionId = randomUUID();       // untuk identifier</code></pre>
 <li>Ostorlab — &quot;Rejetto HFS Session Forgery to RCE, Exploited (CVE-2026-61500)&quot; — https://blog.ostorlab.co/rejetto-hfs-session-forgery-rce-cve-2026-61500.html</li>
 <li>SecurityAffairs — &quot;U.S. CISA adds Rejetto HTTP File Server and TYPO3 CMS flaws to its Known Exploited Vulnerabilities catalog&quot; — https://securityaffairs.com/204439/security/u-s-cisa-adds-rejetto-http-file-server-and-typo3-cms-flaws-to-its-known-exploited-vulnerabilities-catalog.html</li>
 <li>Beazley Security Labs — &quot;Critical Remote Code Execution Vulnerability in Rejetto HTTP File Server Under Active Exploitation (CVE-2026-61500)&quot; — https://labs.beazley.security/advisories/BSL-A1255</li>
-</ul><div class="author-box"><div class="kicker"><span class="dot"></span>ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/wp-rocket-cve-2026-125812-fleet-audit/"><span class="dir">← sebelumnya</span><span class="t">Audit Armada WordPress-mu untuk CVE-2026-125812 WP Rocket Sebelum Bot yang Melakukannya</span></a><a class="next" href="/id/artikel/safe-anything-agent-config-scanner/"><span class="dir">berikutnya →</span><span class="t">safe-anything: Scanner yang Juga Memeriksa Apa yang Boleh Dilakukan AI Agent Kamu</span></a></div></div>
-                <aside class="toc"><h4>Daftar isi</h4><ol><li style="margin-left:0px"><a href="#terlihat-acak-bukan-berarti-tidak-bisa-ditebak">Terlihat acak bukan berarti tidak bisa ditebak</a></li><li style="margin-left:0px"><a href="#dua-kesalahan-yang-saling-mengalikan">Dua kesalahan yang saling mengalikan</a></li><li style="margin-left:0px"><a href="#kenapa-celah-patch-lebih-penting-daripada-bug-nya">Kenapa celah patch lebih penting daripada bug-nya</a></li><li style="margin-left:0px"><a href="#audit-kode-mu-sendiri-untuk-pola-ini">Audit kode-mu sendiri untuk pola ini</a></li><li style="margin-left:0px"><a href="#jika-kamu-menjalankan-hfs">Jika kamu menjalankan HFS</a></li><li style="margin-left:0px"><a href="#aturan-yang-perlu-dipegang">Aturan yang perlu dipegang</a></li><li style="margin-left:0px"><a href="#sumber">Sumber</a></li></ol></aside>
+</ul><div class="author-box"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/wp-rocket-cve-2026-125812-fleet-audit/"><span class="dir">← Sebelumnya</span><span class="t">Audit Armada WordPress-mu untuk CVE-2026-125812 WP Rocket Sebelum Bot yang Melakukannya</span></a><a class="next" href="/id/artikel/safe-anything-agent-config-scanner/"><span class="dir">Berikutnya →</span><span class="t">safe-anything: Scanner yang Juga Memeriksa Apa yang Boleh Dilakukan AI Agent Kamu</span></a></div></div>
+                <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#terlihat-acak-bukan-berarti-tidak-bisa-ditebak">Terlihat acak bukan berarti tidak bisa ditebak</a></li><li><a href="#dua-kesalahan-yang-saling-mengalikan">Dua kesalahan yang saling mengalikan</a></li><li><a href="#kenapa-celah-patch-lebih-penting-daripada-bug-nya">Kenapa celah patch lebih penting daripada bug-nya</a></li><li><a href="#audit-kode-mu-sendiri-untuk-pola-ini">Audit kode-mu sendiri untuk pola ini</a></li><li><a href="#jika-kamu-menjalankan-hfs">Jika kamu menjalankan HFS</a></li><li><a href="#aturan-yang-perlu-dipegang">Aturan yang perlu dipegang</a></li><li><a href="#sumber">Sumber</a></li></ol></aside>
               </div>
             </div></div>
 </main>
@@ -101,7 +101,7 @@ const sessionId = randomUUID();       // untuk identifier</code></pre>
       </div>
       <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
     </div>
-    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — catatan keamanan dari sisi gelap internet</div>
+    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Catatan keamanan dari sisi gelap internet</div>
   </div>
 </footer>
 

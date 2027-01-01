@@ -24,6 +24,7 @@ S = {
 "en": {
     "lang": "en", "other_lang": "id", "other_label": "ID",
     "nav_archive": "Archive", "nav_about": "About",
+    "rss_url": "/rss.xml",
     "search_ph": "search articles…",
     "search_hint": "type at least 2 characters · esc to close · ctrl+k anywhere",
     "search_empty": "nothing found — try another keyword.",
@@ -64,6 +65,7 @@ S = {
 "id": {
     "lang": "id", "other_lang": "en", "other_label": "EN",
     "nav_archive": "Arsip", "nav_about": "Tentang",
+    "rss_url": "/id/rss.xml",
     "search_ph": "cari artikel…",
     "search_hint": "ketik minimal 2 huruf · esc untuk tutup · ctrl+k dari mana saja",
     "search_empty": "nggak ketemu — coba kata kunci lain.",

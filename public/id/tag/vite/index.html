@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/tag/vite/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/tag/vite/">
 </head>
@@ -20,13 +21,13 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" href="/id/">LLUNATIC<span class="cursor">_</span></a>
+    <a class="brand" href="/id/">llunatic-lab</a>
     <div class="nav-links">
-      <a href="/id/arsip/">Arsip</a>
-      <a href="/id/tentang/">Tentang</a>
+      <a class="nav-archive" href="/id/arsip/">Arsip</a>
+      <a class="nav-about" href="/id/tentang/">Tentang</a>
       <a class="lang-toggle" href="/tag/vite/">EN</a>
       <button class="icon-btn search-toggle" aria-label="search"></button>
-      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
+      <button class="icon-btn theme-toggle nav-theme" aria-label="toggle theme"></button>
     </div>
   </div>
 </nav>
@@ -47,11 +48,19 @@
 
 <footer>
   <div class="wrap">
-    <div class="foot-row">
-      <span>© <span class="js-year">2026</span> llunaticsys</span>
-      <span>catatan keamanan dari sisi gelap internet</span>
-      <span><a href="/rss.xml">rss</a> · <a href="/sitemap.xml">sitemap</a></span>
+    <div class="foot-top">
+      <div class="foot-links">
+        <a href="/id/arsip/">Arsip</a>
+        <span aria-hidden="true">·</span>
+        <a href="/id/tentang/">Tentang</a>
+        <span aria-hidden="true">·</span>
+        <a href="/id/rss.xml">RSS</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+      <button class="icon-btn theme-toggle" aria-label="toggle theme"></button>
     </div>
+    <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — catatan keamanan dari sisi gelap internet</div>
   </div>
 </footer>
 

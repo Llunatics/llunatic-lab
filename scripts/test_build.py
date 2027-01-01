@@ -160,4 +160,17 @@ ok("q1<br>q2" in h, "blockquote baris digabung <br>")
 x = build.inline_md('[[TidakAda]] halo', G, "en")
 ok("TidakAda" in x and "halo" in x, "istilah tak dikenal tetap teks")
 
+# --- polish-blueprint Phase 3: shell, lang-toggle, template tokens ---
+leaked = [f for f in pub.rglob("*.html")
+          if re.search(r"\{\{(?:s:|title\}\}|description\}\}|content\}\}|extra_head\}\})",
+                       f.read_text(encoding="utf-8"))]
+ok(not leaked, "tidak ada token template {{s:...}} bocor di public/*.html")
+ok('class="lang-toggle" href="/id/"' in home, "home EN punya lang-toggle ke /id/")
+home_id = (pub / "id" / "index.html").read_text(encoding="utf-8")
+ok('class="lang-toggle" href="/"' in home_id, "home ID punya lang-toggle ke /")
+ok('href="/rss.xml"' in home and 'href="/id/rss.xml"' in home_id, "footer RSS mengikuti bahasa")
+build.page._cur = "/test/"
+no_lang_html = build.page("T", "D", "<p>x</p>", "en", lang_url=None)
+ok('class="lang-toggle"' not in no_lang_html, "halaman tanpa terjemahan tidak merender lang-toggle")
+
 print(f"\n{n} asersi lolos.")

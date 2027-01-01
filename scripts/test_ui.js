@@ -27,6 +27,8 @@ const BASE = `http://127.0.0.1:${PORT}`;
 
   // 1. theme toggle: klik sungguhan
   ok(document.documentElement.getAttribute("data-theme") === "dark", "tema awal dark");
+  const langToggle = document.querySelector(".lang-toggle");
+  ok(langToggle !== null && langToggle.getAttribute("href") === "/id/", "lang-toggle ada dan mengarah ke /id/");
   document.querySelector(".theme-toggle").click();
   ok(document.documentElement.getAttribute("data-theme") === "light", "toggle -> light");
   ok(win.localStorage.getItem("llunatic-theme") === "light", "tema tersimpan");

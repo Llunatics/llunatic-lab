@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graph — llunatic-lab</title>
+<meta name="description" content="Interactive node graph connecting security notes, CVEs, and topics on llunatic-lab.">
+<meta property="og:title" content="Graph">
+<meta property="og:description" content="Interactive node graph connecting security notes, CVEs, and topics on llunatic-lab.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/graph/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/graph/">
+</head>
+<body class="is-graph">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+    <div class="nav-links">
+      <a class="nav-link" href="/graph/">Graph</a>
+      <a class="nav-link" href="/arsip/">Archive</a>
+      <a class="nav-link" href="/tentang/">About</a>
+      <a class="lang-toggle" href="/id/graph/" aria-label="Switch language">ID</a>
+      <button type="button" class="icon-btn search-toggle" aria-label="Search"></button>
+      <button type="button" class="icon-btn theme-toggle" aria-label="Toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content">
+
+        <div class="page-head graph-page-head"><div class="wrap">
+          <div class="hero-path"><span>Graph</span><span class="sep" aria-hidden="true">/</span><span>52 entries</span><span class="sep" aria-hidden="true">·</span><span>109 topics</span></div>
+          <h1>Knowledge <em>graph.</em></h1>
+        </div></div>
+        <div class="wrap graph-page-wrap">
+          <div class="graph-shell graph-mode-page" data-graph-mount data-graph-src="/graph.json" data-graph-mode="page" data-label-open-article="Open entry →" data-label-open-tag="View topic →" data-label-nodes="nodes" data-label-links="links">
+      <div class="graph-toolbar">
+        <div class="graph-search-wrap">
+          <input type="search" class="graph-search" placeholder="Filter articles or #tags…" aria-label="Filter articles or #tags…">
+        </div>
+        <div class="graph-controls">
+          <button type="button" class="graph-btn is-active" data-graph-toggle="tags" aria-pressed="true">Tags</button>
+          <button type="button" class="graph-btn is-active" data-graph-toggle="related" aria-pressed="true">Shared</button>
+          <span class="graph-sep" aria-hidden="true"></span>
+          <button type="button" class="graph-btn graph-icon" data-graph-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" class="graph-btn graph-icon" data-graph-zoom="out" aria-label="Zoom out" title="Zoom out">−</button>
+          <button type="button" class="graph-btn" data-graph-zoom="fit" aria-label="Fit" title="Fit">Fit</button>
+          
+        </div>
+      </div>
+      <div class="graph-stage">
+        <canvas class="graph-canvas" aria-label="Graph"></canvas>
+        <div class="graph-hud" data-graph-hud aria-live="polite">
+          <div class="graph-hud-title" data-graph-hud-title>161 nodes · 233 links</div>
+          <div class="graph-hud-meta" data-graph-hud-meta>Drag nodes · scroll or pinch to zoom · click article to open</div>
+          <a class="graph-hud-link" data-graph-hud-link hidden href="#"></a>
+        </div>
+      </div>
+      <div class="graph-legend">
+        <span class="legend-item"><span class="legend-dot legend-article" aria-hidden="true"></span>Entry</span>
+        <span class="legend-item"><span class="legend-dot legend-tag" aria-hidden="true"></span>Topic</span>
+        <span class="legend-stats" data-graph-stats>161 nodes · 233 links</span>
+      </div>
+    </div>
+        </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-left">
+        <a class="foot-brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
+      </div>
+      <div class="foot-links">
+        <a href="/graph/">Graph</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="/arsip/">Archive</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="/tentang/">About</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="/rss.xml">RSS</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="foot-note">Independent security research & field notes</div>
+  </div>
+</footer>
+
+<button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-box">
+    <input type="text" placeholder="Search index…" aria-label="search">
+    <div class="search-hint">Type 2+ characters · Esc to close · Ctrl K</div>
+    <div class="search-results" data-empty="No matching entries."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/graph.js"></script>
+</body>
+</html>

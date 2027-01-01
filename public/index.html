@@ -24,6 +24,7 @@
   <div class="nav-inner">
     <a class="brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
     <div class="nav-links">
+      <a class="nav-link" href="/graph/">Graph</a>
       <a class="nav-link" href="/arsip/">Archive</a>
       <a class="nav-link" href="/tentang/">About</a>
       <a class="lang-toggle" href="/id/" aria-label="Switch language">ID</a>
@@ -46,30 +47,34 @@
                   <div class="hero-actions hero-in" style="--d:200ms">
                     <a class="hero-scroll-link" href="#latest"><span>Scroll to entries</span><span class="scroll-arrow" aria-hidden="true">↓</span></a>
                     <span class="sep" aria-hidden="true">/</span>
+                    <a class="hero-meta-link" href="/graph/">Knowledge graph</a>
+                    <span class="sep" aria-hidden="true">/</span>
                     <a class="hero-meta-link" href="/arsip/">Full archive →</a>
                   </div>
                 </div>
-                <aside class="hero-term hero-in" style="--d:180ms" aria-label="Interactive lab terminal">
-                  <div class="term-bar">
-                    <div class="term-tabs" role="tablist" aria-label="Interactive lab terminal"><button type="button" class="term-tab is-active" role="tab" id="term-tab-recon" aria-selected="true" aria-controls="term-panel" data-term-tab="recon">recon</button><button type="button" class="term-tab" role="tab" id="term-tab-scan" aria-selected="false" aria-controls="term-panel" data-term-tab="scan">scan</button><button type="button" class="term-tab" role="tab" id="term-tab-logs" aria-selected="false" aria-controls="term-panel" data-term-tab="logs">logs</button></div>
-                    <div class="term-meta">
-                      <span class="session-dot" aria-hidden="true"></span>
-                      <span class="term-clock" data-clock>--:--:--</span>
+                <div class="hero-term-wrap">
+                  <aside class="hero-term hero-in" style="--d:180ms" aria-label="Lab shell session">
+                    <div class="term-bar">
+                      <div class="term-tabs" role="tablist" aria-label="Lab shell session"><button type="button" class="term-tab is-active" role="tab" id="term-tab-recon" aria-selected="true" aria-controls="term-panel" data-term-tab="recon">recon</button><button type="button" class="term-tab" role="tab" id="term-tab-scan" aria-selected="false" aria-controls="term-panel" data-term-tab="scan">scan</button><button type="button" class="term-tab" role="tab" id="term-tab-logs" aria-selected="false" aria-controls="term-panel" data-term-tab="logs">logs</button></div>
+                      <div class="term-meta">
+                        <span class="session-dot" aria-hidden="true"></span>
+                        <span class="term-clock" data-clock>--:--:--</span>
+                      </div>
                     </div>
-                  </div>
-                  <div class="term-body" id="term-panel" role="tabpanel" aria-labelledby="term-tab-recon">
-                    <div class="term-line">
-                      <span class="term-prompt" data-term-prompt aria-hidden="true">kou@lab:~$</span>
-                      <span class="term-cmd" data-term-cmd>subfinder -d target.lab | httpx -sc</span><span class="term-cursor" aria-hidden="true"></span>
+                    <div class="term-body" id="term-panel" role="tabpanel" aria-labelledby="term-tab-recon">
+                      <div class="term-line">
+                        <span class="term-prompt" data-term-prompt aria-hidden="true">kou@lab:~$</span>
+                        <span class="term-cmd" data-term-cmd>crtsh -d target.lab | dnsx -silent -a -cname</span><span class="term-cursor" aria-hidden="true"></span>
+                      </div>
+                      <div class="term-out" data-term-out aria-live="polite"><div class="term-out-row tone-ok">[01:14:02] api.target.lab      A     203.0.113.14  ct:ok</div><div class="term-out-row tone-warn">[01:14:03] vpn.target.lab      A     198.51.100.22 asa</div><div class="term-out-row tone-crit">[01:14:04] stage.target.lab    CNAME unclaimed     dangling</div><div class="term-out-row tone-warn">[01:14:05] *.dev.target.lab    SAN   rogue-ca      ct-alert</div><div class="term-out-row tone-dim"># 4 hosts · 1 rogue CT SAN · 1 dangling CNAME</div></div>
                     </div>
-                    <div class="term-out" data-term-out aria-live="polite"><div class="term-out-row tone-ok">https://api.target.lab   [200]  v2-gateway</div><div class="term-out-row tone-normal">https://auth.target.lab  [302]  sso-portal</div><div class="term-out-row tone-warn">https://dev.target.lab   [403]  nginx/1.26</div><div class="term-out-row tone-ok">https://cdn.target.lab   [200]  edge-cache</div><div class="term-out-row tone-dim"># 4 live hosts · 1 tls mismatch · 0.8s</div></div>
-                  </div>
-                  <div class="term-foot">
-                    <span>tty0 // lab</span>
-                    <span>static sample · click tabs</span>
-                  </div>
-                  <script type="application/json" class="term-data">[{"id": "recon", "label": "recon", "prompt": "kou@lab:~$", "cmd": "subfinder -d target.lab | httpx -sc", "out": [{"text": "https://api.target.lab   [200]  v2-gateway", "tone": "ok"}, {"text": "https://auth.target.lab  [302]  sso-portal", "tone": "normal"}, {"text": "https://dev.target.lab   [403]  nginx/1.26", "tone": "warn"}, {"text": "https://cdn.target.lab   [200]  edge-cache", "tone": "ok"}, {"text": "# 4 live hosts · 1 tls mismatch · 0.8s", "tone": "dim"}]}, {"id": "scan", "label": "scan", "prompt": "kou@lab:~$", "cmd": "nuclei -l hosts.txt -t cves/2026/", "out": [{"text": "[high]   middleware-bypass   dev.target.lab", "tone": "warn"}, {"text": "[medium] metrics-exposed     api.target.lab", "tone": "ok"}, {"text": "[info]   tls-cert-expiry     auth.target.lab", "tone": "normal"}, {"text": "[info]   csp-header-missing  cdn.target.lab", "tone": "normal"}, {"text": "# 2 findings · 0 false positives · 412 tmpl", "tone": "dim"}]}, {"id": "logs", "label": "logs", "prompt": "kou@lab:~$", "cmd": "tail -n 4 /var/log/lab/audit.log", "out": [{"text": "01:14:02  POST /oauth/token  401  198.51.100.42", "tone": "warn"}, {"text": "01:14:09  GET  /.git/HEAD    404  203.0.113.19", "tone": "normal"}, {"text": "01:14:15  GET  /api/health   200  10.24.0.8", "tone": "ok"}, {"text": "01:14:21  SSH  invalid-user  403  192.0.2.77", "tone": "warn"}, {"text": "# stream: read-only · filter: anomaly · 4 rows", "tone": "dim"}]}]</script>
-                </aside>
+                    <div class="term-foot">
+                      <span data-term-tty>tty0 · easm</span>
+                      <span data-term-status>stream: live</span>
+                    </div>
+                    <script type="application/json" class="term-data">[{"id": "recon", "label": "recon", "tty": "tty0 · easm", "prompt": "kou@lab:~$", "sessions": [{"cmd": "crtsh -d target.lab | dnsx -silent -a -cname", "out": [{"text": "[{{ts}}] api.target.lab      A     203.0.113.14  ct:ok", "tone": "ok"}, {"text": "[{{ts}}] vpn.target.lab      A     198.51.100.22 asa", "tone": "warn"}, {"text": "[{{ts}}] stage.target.lab    CNAME unclaimed     dangling", "tone": "crit"}, {"text": "[{{ts}}] *.dev.target.lab    SAN   rogue-ca      ct-alert", "tone": "warn"}, {"text": "# 4 hosts · 1 rogue CT SAN · 1 dangling CNAME", "tone": "dim"}]}, {"cmd": "subfinder -d corp.lab -silent | httpx -sc -td", "out": [{"text": "[{{ts}}] db.corp.lab/adminer.php  [200] Adminer 4.8", "tone": "crit"}, {"text": "[{{ts}}] itsm.corp.lab/login      [302] Ivanti ITSM", "tone": "warn"}, {"text": "[{{ts}}] app.corp.lab             [200] Next.js 14", "tone": "normal"}, {"text": "[{{ts}}] dev.corp.lab:5173        [200] Vite Dev", "tone": "warn"}, {"text": "# 4 endpoints fingerprinted · 2 exposed (1.1s)", "tone": "dim"}]}, {"cmd": "agrus-scan --cidr 10.42.0.0/24 --mcp --ai", "out": [{"text": "[{{ts}}] 10.42.0.19:3001  mcp-sse     unauth-tools", "tone": "crit"}, {"text": "[{{ts}}] 10.42.0.27:11434 ollama-api  llama3 open", "tone": "warn"}, {"text": "[{{ts}}] 10.42.0.44:8080  agent-gw    bearer-ok", "tone": "ok"}, {"text": "[{{ts}}] 10.42.0.51:443   halopsa     v2.164 cve", "tone": "warn"}, {"text": "# 254 hosts · 2 shadow AI · 1 unauth MCP", "tone": "dim"}]}]}, {"id": "scan", "label": "scan", "tty": "tty1 · cve-audit", "prompt": "kou@lab:~$", "sessions": [{"cmd": "cve-audit --host prod-03 --cve CVE-2026-136270", "out": [{"text": "[{{ts}}] glibc 2.40 · GLIBC-SA-2026-0033 (glib*hit)", "tone": "normal"}, {"text": "[{{ts}}] unsecvars.h: OUTPUT_CHARSET not stripped", "tone": "crit"}, {"text": "[{{ts}}] setuid: /usr/bin/su reachable via UTF-7", "tone": "warn"}, {"text": "[{{ts}}] fix: upgrade libc6 >= 2.40-4+deb13u1", "tone": "ok"}, {"text": "# CVSS 7.8 local privesc · exploit public", "tone": "dim"}]}, {"cmd": "nuclei -l edge.txt -id CVE-2025-29927,CVE-2026-160778", "out": [{"text": "[{{ts}}] [crit] CVE-2025-29927  app.corp  middleware", "tone": "crit"}, {"text": "[{{ts}}] [crit] CVE-2026-160778 itsm.corp halo2shell", "tone": "crit"}, {"text": "[{{ts}}] [high] CVE-2026-131524 vpn.corp  asa-ftd", "tone": "warn"}, {"text": "[{{ts}}] [ok]   CVE-2026-140097 dev.corp  vite clean", "tone": "ok"}, {"text": "# 3 matched · 1 clean · 384 templates (2.1s)", "tone": "dim"}]}, {"cmd": "fleet-audit -l php.txt --check adminer,xmlseclibs", "out": [{"text": "[{{ts}}] [crit] db.corp   Adminer <6.3.4 NUL RCE", "tone": "crit"}, {"text": "[{{ts}}] [high] sso.corp  CVE-2026-160417 empty HMAC", "tone": "warn"}, {"text": "[{{ts}}] [ok]   web.corp  php-8.3.15 patched", "tone": "ok"}, {"text": "[{{ts}}] [warn] wp.corp   wp-rocket CVE-2026-125812", "tone": "warn"}, {"text": "# 4 hosts · 1 RCE · 1 SAML forgery · 1 plugin", "tone": "dim"}]}, {"cmd": "entra-ioc --tenant corp.lab --hunt storm-3429", "out": [{"text": "[{{ts}}] [crit] app 9c4f..1a self-issued secret", "tone": "crit"}, {"text": "[{{ts}}] [warn] ivanti-itsm  CVE-2026-104935 lag", "tone": "warn"}, {"text": "[{{ts}}] [ok]   ca-policy    legacy-auth blocked", "tone": "ok"}, {"text": "[{{ts}}] [warn] token-audit  2 stale spn secrets", "tone": "warn"}, {"text": "# storm-3429 · rotate secrets + revoke tokens", "tone": "dim"}]}]}, {"id": "logs", "label": "logs", "tty": "tty2 · telemetry", "prompt": "kou@lab:~$", "sessions": [{"cmd": "journalctl -u auditd -f | grep OUTPUT_CHARSET", "out": [{"text": "[{{ts}}] ALERT uid=1004 /usr/bin/su OUTPUT_CHARSET", "tone": "crit"}, {"text": "[{{ts}}] WAF   POST /adminer.php%00  403  nul-rce", "tone": "warn"}, {"text": "[{{ts}}] EDGE  x-middleware-subrequest -> 403", "tone": "warn"}, {"text": "[{{ts}}] AUTH  SAML HMAC='' blocked CVE-2026-160417", "tone": "ok"}, {"text": "# auditd stream · 4 matched · 0 bypassed", "tone": "dim"}]}, {"cmd": "certstream-watch --org corp.lab --rules ct.yml", "out": [{"text": "[{{ts}}] CT-LOG  api.corp.lab     LetsEncrypt ok", "tone": "ok"}, {"text": "[{{ts}}] CT-WARN vpn-sso.corp.lab unknown-ca rogue", "tone": "crit"}, {"text": "[{{ts}}] DNS-MON _dmarc.corp.lab  p=reject valid", "tone": "ok"}, {"text": "[{{ts}}] CT-LOG  cdn.corp.lab     DigiCert sct3", "tone": "normal"}, {"text": "# ct-ledger: 18,412 certs/min · 1 anomaly", "tone": "dim"}]}, {"cmd": "siem-tail --feed intel --filter kev,storm-3429", "out": [{"text": "[{{ts}}] KEV-ADD CVE-2026-136270 glib*hit active", "tone": "crit"}, {"text": "[{{ts}}] ENTRA   Add-AppSecret   svc-itsm-sync", "tone": "crit"}, {"text": "[{{ts}}] NETFLOW halopsa webhook blocked-ebpf", "tone": "warn"}, {"text": "[{{ts}}] SHIRUDO ebpf-shield CVE-2026-114938 ok", "tone": "ok"}, {"text": "# intel feed synced · ebpf shield active", "tone": "dim"}]}]}]</script>
+                  </aside>
+                </div>
               </div>
             </div>
           </div>
@@ -79,9 +84,16 @@
         <section id="latest" class="home-section home-first-section"><div class="wrap">
           <div class="sec-head rv">
             <h2><span class="idx">01</span>Latest entries</h2>
-            <a class="more" href="/arsip/">Full archive →</a>
+            <div class="sec-head-actions">
+              <div class="view-toggle" role="tablist" aria-label="View mode">
+                <button type="button" class="view-btn is-active" role="tab" aria-selected="true" data-view-switch="list">List</button>
+                <button type="button" class="view-btn" role="tab" aria-selected="false" data-view-switch="graph">Graph</button>
+              </div>
+              <span class="sep" aria-hidden="true">/</span>
+              <a class="more" href="/arsip/">Full archive →</a>
+            </div>
           </div>
-          <ol class="index-list home-list"><li class="index-row rv">
+          <ol class="index-list home-list" data-view-panel="list"><li class="index-row rv">
       <div class="row-num" aria-hidden="true">01</div>
       <div class="row-meta">
         <a class="row-cat" href="/tag/linux/">/linux</a>
@@ -273,6 +285,35 @@
       </div>
       <a class="row-thumb" href="/artikel/vite-dev-server-cve-2026-140097-havoc/" tabindex="-1" aria-hidden="true"><img src="/assets/covers/vite-dev-server-cve-2026-140097-havoc.jpg" alt="" loading="lazy"></a>
     </li></ol>
+          <div class="home-graph-panel" data-view-panel="graph" hidden><div class="graph-shell graph-mode-inline" data-graph-mount data-graph-src="/graph.json" data-graph-mode="inline" data-label-open-article="Open entry →" data-label-open-tag="View topic →" data-label-nodes="nodes" data-label-links="links">
+      <div class="graph-toolbar">
+        <div class="graph-search-wrap">
+          <input type="search" class="graph-search" placeholder="Filter articles or #tags…" aria-label="Filter articles or #tags…">
+        </div>
+        <div class="graph-controls">
+          <button type="button" class="graph-btn is-active" data-graph-toggle="tags" aria-pressed="true">Tags</button>
+          <button type="button" class="graph-btn is-active" data-graph-toggle="related" aria-pressed="true">Shared</button>
+          <span class="graph-sep" aria-hidden="true"></span>
+          <button type="button" class="graph-btn graph-icon" data-graph-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" class="graph-btn graph-icon" data-graph-zoom="out" aria-label="Zoom out" title="Zoom out">−</button>
+          <button type="button" class="graph-btn" data-graph-zoom="fit" aria-label="Fit" title="Fit">Fit</button>
+          <a class="graph-full-link" href="/graph/">Open full graph →</a>
+        </div>
+      </div>
+      <div class="graph-stage">
+        <canvas class="graph-canvas" aria-label="Graph"></canvas>
+        <div class="graph-hud" data-graph-hud aria-live="polite">
+          <div class="graph-hud-title" data-graph-hud-title>161 nodes · 233 links</div>
+          <div class="graph-hud-meta" data-graph-hud-meta>Drag nodes · scroll or pinch to zoom · click article to open</div>
+          <a class="graph-hud-link" data-graph-hud-link hidden href="#"></a>
+        </div>
+      </div>
+      <div class="graph-legend">
+        <span class="legend-item"><span class="legend-dot legend-article" aria-hidden="true"></span>Entry</span>
+        <span class="legend-item"><span class="legend-dot legend-tag" aria-hidden="true"></span>Topic</span>
+        <span class="legend-stats" data-graph-stats>161 nodes · 233 links</span>
+      </div>
+    </div></div>
         </div></section>
 
         <section class="home-section topics-section"><div class="wrap">
@@ -356,6 +397,8 @@
         <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
       </div>
       <div class="foot-links">
+        <a href="/graph/">Graph</a>
+        <span class="sep" aria-hidden="true">/</span>
         <a href="/arsip/">Archive</a>
         <span class="sep" aria-hidden="true">/</span>
         <a href="/tentang/">About</a>
@@ -382,5 +425,6 @@
 </div>
 
 <script src="/assets/js/main.js"></script>
+
 </body>
 </html>

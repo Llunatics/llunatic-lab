@@ -23,6 +23,8 @@ class LocalResources extends ResourceLoader {
     // jsdom tidak punya IntersectionObserver (ada di browser asli) — stub minimal
     beforeParse(window) {
       window.requestAnimationFrame = cb => { cb(); return 1; };
+      window.cancelAnimationFrame = () => {};
+      window.HTMLCanvasElement.prototype.getContext = () => null;
       window.IntersectionObserver = class {
         constructor(cb) { this.cb = cb; revealObs = this; }
         observe(el) { this.cb([{ isIntersecting: true, target: el }], this); }
@@ -44,8 +46,11 @@ class LocalResources extends ResourceLoader {
   const clockEl = document.querySelector("[data-clock]");
   ok(clockEl !== null && /\d{2}:\d{2}:\d{2}/.test(clockEl.textContent), "jam lokal live terformat HH:MM:SS");
   const heroTerm = document.querySelector(".hero-term");
-  ok(heroTerm !== null && ["typing", "showing"].includes(heroTerm.getAttribute("data-term-state")),
-    "hero terminal hidup berjalan");
+  ok(heroTerm !== null && ["typing", "streaming", "showing"].includes(heroTerm.getAttribute("data-term-state")),
+    "hero terminal hidup berjalan terus-menerus");
+  ok(!heroTerm.textContent.toLowerCase().includes("static sample") &&
+     !heroTerm.textContent.toLowerCase().includes("click tabs"),
+    "terminal bebas teks disclaimer static sample / click tabs");
   const termTabs = document.querySelectorAll("[data-term-tab]");
   ok(termTabs.length === 3 && [...termTabs].map(b => b.getAttribute("data-term-tab")).join(",") === "recon,scan,logs",
     "terminal memiliki tab recon, scan, logs");
@@ -53,18 +58,23 @@ class LocalResources extends ResourceLoader {
   scanTab.click();
   ok(scanTab.getAttribute("aria-selected") === "true" && heroTerm.getAttribute("data-term-active") === "scan",
     "klik tab scan mengaktifkan tab scan");
-  ok(heroTerm.getAttribute("data-term-state") === "typing", "klik tab memicu animasi mengetik");
+  ok(["typing", "streaming", "showing"].includes(heroTerm.getAttribute("data-term-state")),
+    "sesi tab scan hidup berjalan mandiri");
+  const scanCmd = document.querySelector("[data-term-cmd]").textContent;
   const logsTab = document.querySelector('[data-term-tab="logs"]');
   logsTab.click();
   ok(logsTab.getAttribute("aria-selected") === "true" && heroTerm.getAttribute("data-term-active") === "logs",
     "klik tab logs mengaktifkan tab logs");
+  const logsCmd = document.querySelector("[data-term-cmd]").textContent;
+  ok(scanCmd !== logsCmd || document.querySelector("[data-term-tty]").textContent.includes("telemetry"),
+    "setiap tab punya sesi terminal independen");
   ok(document.body.classList.contains("is-home"), "beranda memiliki class is-home");
   document.querySelector(".theme-toggle").click();
   ok(document.documentElement.getAttribute("data-theme") === "light", "toggle -> light");
   ok(win.localStorage.getItem("llunatic-theme") === "light", "tema tersimpan");
   document.querySelector(".theme-toggle").click();
 
-  // 1b. UX scroll: topbar transparent->solid, reversible reveal, back-to-top
+  // 1b. UX scroll: fluid --nav-p / --hero-p interpolation, staggered reversible reveal, back-to-top
   const nav = document.querySelector(".nav");
   const backTop = document.querySelector(".back-to-top");
   ok(nav !== null && !nav.classList.contains("is-scrolled"), "topbar transparan di paling atas");
@@ -74,17 +84,47 @@ class LocalResources extends ResourceLoader {
   ok(firstRv !== null && firstRv.classList.contains("in"), "elemen reveal masuk viewport -> .in");
   revealObs.cb([{ isIntersecting: false, target: firstRv }], revealObs);
   ok(!firstRv.classList.contains("in"), "reveal reversible saat keluar viewport");
-  revealObs.cb([{ isIntersecting: true, target: firstRv }], revealObs);
-  ok(firstRv.classList.contains("in"), "reveal muncul kembali saat masuk viewport lagi");
+  revealObs.cb([
+    { isIntersecting: true, target: firstRv },
+    { isIntersecting: true, target: document.querySelectorAll(".index-row.rv")[1] },
+  ], revealObs);
+  ok(firstRv.classList.contains("in") &&
+     document.querySelectorAll(".index-row.rv")[1].style.getPropertyValue("--rv-d") !== "",
+    "reveal staggered memberi delay --rv-d saat elemen masuk bersamaan");
 
+  Object.defineProperty(win, "scrollY", { value: 110, configurable: true });
+  win.dispatchEvent(new win.Event("scroll"));
+  const midNavP = parseFloat(document.documentElement.style.getPropertyValue("--nav-p"));
+  const midHeroP = parseFloat(document.documentElement.style.getPropertyValue("--hero-p"));
+  ok(midNavP > 0 && midNavP < 1 && midHeroP > 0 && midHeroP < 1,
+    `scroll mid interpolasi fluid (--nav-p=${midNavP}, --hero-p=${midHeroP})`);
   Object.defineProperty(win, "scrollY", { value: 420, configurable: true });
   win.dispatchEvent(new win.Event("scroll"));
   ok(nav.classList.contains("is-scrolled"), "topbar jadi solid saat scroll");
+  ok(parseFloat(document.documentElement.style.getPropertyValue("--nav-p")) === 1, "--nav-p mencapai 1");
   ok(backTop.classList.contains("is-visible"), "back-to-top muncul saat scroll");
   Object.defineProperty(win, "scrollY", { value: 0, configurable: true });
   win.dispatchEvent(new win.Event("scroll"));
   ok(!nav.classList.contains("is-scrolled"), "topbar kembali transparan di atas");
+  ok(parseFloat(document.documentElement.style.getPropertyValue("--nav-p")) === 0, "--nav-p kembali ke 0");
   ok(!backTop.classList.contains("is-visible"), "back-to-top sembunyi lagi di atas");
+
+  // 1c. Homepage List/Graph view toggle (lazy load graph.js + fetch graph.json)
+  const graphSwitchBtn = document.querySelector('[data-view-switch="graph"]');
+  const listSwitchBtn = document.querySelector('[data-view-switch="list"]');
+  const listPanel = document.querySelector('[data-view-panel="list"]');
+  const graphPanel = document.querySelector('[data-view-panel="graph"]');
+  ok(graphSwitchBtn && listPanel && graphPanel && graphPanel.hidden === true,
+    "beranda default pada List view, Graph panel tersembunyi (lazy)");
+  win.fetch = (u) => fetch(new URL(u, BASE).href);
+  graphSwitchBtn.click();
+  await new Promise(r => setTimeout(r, 900));
+  ok(listPanel.hidden === true && graphPanel.hidden === false, "klik Graph menampilkan panel graf beranda");
+  const homeGraphMount = graphPanel.querySelector("[data-graph-mount]");
+  ok(homeGraphMount && homeGraphMount.getAttribute("data-graph-ready") === "1",
+    "graf beranda ter-mount lazy dengan graph.json");
+  listSwitchBtn.click();
+  ok(listPanel.hidden === false && graphPanel.hidden === true, "klik List kembali ke daftar artikel");
 
   // 2. search dengan judul jahat: stub fetch -> hasil harus teks, bukan elemen
   const evil = [{ title: '<img src=x onerror="window.__xss=1">', excerpt: "e", tags: ["t"], date: "1 Jan", url: "/artikel/x/" }];
@@ -182,11 +222,42 @@ class LocalResources extends ResourceLoader {
   const staticLogsTab = dom3.window.document.querySelector('[data-term-tab="logs"]');
   staticLogsTab.click();
   ok(staticTerm.getAttribute("data-term-active") === "logs" &&
-     dom3.window.document.querySelector("[data-term-cmd]").textContent.includes("audit.log"),
+     dom3.window.document.querySelector("[data-term-cmd]").textContent.includes("OUTPUT_CHARSET"),
     "prefers-reduced-motion tetap mengizinkan ganti tab secara instan");
+  ok(dom3.window.document.documentElement.style.getPropertyValue("--hero-p") === "0",
+    "prefers-reduced-motion menahan --hero-p pada 0");
+
+  // 6. Halaman /graph/ mandiri: load data, zoom, filter, select node
+  const dom4 = await JSDOM.fromURL(BASE + "/graph/", {
+    runScripts: "dangerously", resources: new LocalResources(),
+    beforeParse(window) {
+      window.fetch = (u) => fetch(new URL(u, BASE).href);
+      window.requestAnimationFrame = () => 1;
+      window.cancelAnimationFrame = () => {};
+      window.HTMLCanvasElement.prototype.getContext = () => null;
+    },
+  });
+  await new Promise(r => setTimeout(r, 900));
+  const d4 = dom4.window.document;
+  const gMount = d4.querySelector("[data-graph-mount]");
+  ok(gMount !== null && gMount.getAttribute("data-graph-ready") === "1", "halaman /graph/ siap ter-render");
+  const gApi = gMount.__graph;
+  const st0 = gApi.getState();
+  ok(st0.nodeCount >= 50 && st0.edgeCount >= 100, `graf memuat ${st0.nodeCount} node & ${st0.edgeCount} edge`);
+  const sBefore = st0.scale;
+  d4.querySelector('[data-graph-zoom="in"]').click();
+  ok(gApi.getState().scale > sBefore, "tombol zoom in memperbesar skala graf");
+  d4.querySelector('[data-graph-zoom="out"]').click();
+  d4.querySelector('[data-graph-zoom="fit"]').click();
+  const sampleArt = gApi.nodes().find(x => x.type === "article");
+  gApi.selectNodeById(sampleArt.id);
+  ok(d4.querySelector("[data-graph-hud-title]").textContent === sampleArt.label &&
+     d4.querySelector("[data-graph-hud-link]").getAttribute("href") === sampleArt.url,
+    "memilih node artikel menampilkan judul dan tautan artikel di HUD");
 
   dom.window.close();
   dom2.window.close();
   dom3.window.close();
+  dom4.window.close();
   console.log("\n" + n + " asersi UI lolos.");
 })().catch(e => { console.error(e); process.exit(1); });

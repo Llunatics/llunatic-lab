@@ -27,13 +27,21 @@
     });
   });
 
-  /* ---------- reversible scroll reveal ---------- */
+  /* ---------- staggered reversible scroll reveal ---------- */
   var rvEls = document.querySelectorAll(".rv");
   if (!reduceMotion && rvEls.length && "IntersectionObserver" in window) {
     root.classList.add("has-reveal");
     var io = new IntersectionObserver(function (entries) {
+      var shown = 0;
       entries.forEach(function (en) {
-        en.target.classList.toggle("in", en.isIntersecting);
+        if (en.isIntersecting) {
+          en.target.style.setProperty("--rv-d", Math.min(shown * 52, 260) + "ms");
+          en.target.classList.add("in");
+          shown++;
+        } else {
+          en.target.style.removeProperty("--rv-d");
+          en.target.classList.remove("in");
+        }
       });
     }, { threshold: 0.06, rootMargin: "0px 0px -24px 0px" });
     rvEls.forEach(function (el) { io.observe(el); });
@@ -41,8 +49,9 @@
     rvEls.forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* ---------- scroll: topbar, reading progress, back-to-top ---------- */
+  /* ---------- fluid scroll: interpolated sticky nav, hero parallax, progress ---------- */
   var nav = document.querySelector(".nav");
+  var heroLanding = document.querySelector(".hero-landing");
   var prog = document.querySelector(".progress");
   var backTop = document.querySelector(".back-to-top");
   var prose = document.querySelector(".prose");
@@ -53,6 +62,23 @@
     var y = window.scrollY || window.pageYOffset || root.scrollTop || 0;
     if (nav) nav.classList.toggle("is-scrolled", y > 24);
     if (backTop) backTop.classList.toggle("is-visible", y > 320);
+
+    if (reduceMotion) {
+      root.style.setProperty("--nav-p", y > 24 ? "1" : "0");
+      root.style.setProperty("--hero-p", "0");
+    } else {
+      var navRange = heroLanding ? 220 : 120;
+      var navP = Math.min(1, Math.max(0, y / navRange));
+      root.style.setProperty("--nav-p", navP.toFixed(4));
+      if (heroLanding) {
+        var heroH = Math.max(heroLanding.offsetHeight || window.innerHeight || 640, 320);
+        var heroP = Math.min(1, Math.max(0, y / (heroH * 0.85)));
+        root.style.setProperty("--hero-p", heroP.toFixed(4));
+      } else {
+        root.style.setProperty("--hero-p", "0");
+      }
+    }
+
     if (prog) {
       var max;
       if (prose) {
@@ -75,6 +101,7 @@
     }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
   syncScroll();
 
   if (backTop) {
@@ -312,12 +339,14 @@
     window.setInterval(tickClock, 1000);
   }
 
-  /* ---------- interactive hero terminal (tabs + typing + cursor) ---------- */
+  /* ---------- live multi-session hero terminal (continuous loop per tab) ---------- */
   var heroTerm = document.querySelector(".hero-term");
   if (heroTerm) {
     var cmdEl = heroTerm.querySelector("[data-term-cmd]");
     var promptEl = heroTerm.querySelector("[data-term-prompt]");
     var outEl = heroTerm.querySelector("[data-term-out]");
+    var ttyEl = heroTerm.querySelector("[data-term-tty]");
+    var statusEl = heroTerm.querySelector("[data-term-status]");
     var panelEl = heroTerm.querySelector("[role='tabpanel']");
     var dataEl = heroTerm.querySelector(".term-data");
     var tabButtons = Array.prototype.slice.call(heroTerm.querySelectorAll("[data-term-tab]"));
@@ -325,24 +354,67 @@
     if (dataEl) {
       try { tabs = JSON.parse(dataEl.textContent || "[]"); } catch (e) { tabs = []; }
     }
-    var tabMap = {};
-    tabs.forEach(function (t) { tabMap[t.id] = t; });
 
-    var termTimer = null;
+    function pad2t(n) { return n < 10 ? "0" + n : String(n); }
+    function nowHms() {
+      var d = new Date();
+      return pad2t(d.getHours()) + ":" + pad2t(d.getMinutes()) + ":" + pad2t(d.getSeconds());
+    }
+    function stampLine(text) {
+      return String(text || "").replace(/\{\{ts\}\}/g, nowHms());
+    }
+
+    var sessionsById = {};
+    tabs.forEach(function (t, idx) {
+      var list = Array.isArray(t.sessions) && t.sessions.length
+        ? t.sessions
+        : [{ cmd: t.cmd || "", out: t.out || [] }];
+      sessionsById[t.id] = {
+        id: t.id,
+        label: t.label || t.id,
+        tty: t.tty || ("tty" + idx + " · " + t.id),
+        prompt: t.prompt || "kou@lab:~$",
+        sessions: list,
+        sessionIdx: 0,
+        phase: "typing",
+        charPos: 0,
+        lineIdx: 0,
+        rendered: [],
+        timer: null,
+        cycles: 0,
+      };
+    });
+
     var activeTabId = tabs.length ? tabs[0].id : "";
 
-    function renderOut(lines, animate) {
-      if (!outEl) return;
+    function makeRowEl(entry, animate) {
+      var row = document.createElement("div");
+      var text = typeof entry === "string" ? entry : (entry.text || "");
+      var tone = typeof entry === "string" ? "normal" : (entry.tone || "normal");
+      row.className = "term-out-row tone-" + tone + (animate ? " is-new" : "");
+      row.textContent = text;
+      return row;
+    }
+
+    function syncActiveDOM(st) {
+      if (!st || !cmdEl || !outEl) return;
+      var cur = st.sessions[st.sessionIdx] || st.sessions[0];
+      if (promptEl) promptEl.textContent = st.prompt;
+      if (ttyEl) ttyEl.textContent = st.tty;
+      if (statusEl) {
+        var idxLabel = (st.sessionIdx + 1) + "/" + st.sessions.length;
+        statusEl.textContent = reduceMotion
+          ? ("cmd " + idxLabel)
+          : (st.phase === "typing" ? "exec " + idxLabel : "live " + idxLabel);
+      }
+      cmdEl.textContent = (cur.cmd || "").slice(0, st.charPos);
       outEl.textContent = "";
-      (lines || []).forEach(function (entry, idx) {
-        var row = document.createElement("div");
-        var text = typeof entry === "string" ? entry : (entry.text || "");
-        var tone = typeof entry === "string" ? "normal" : (entry.tone || "normal");
-        row.className = "term-out-row tone-" + tone + (animate ? " is-new" : "");
-        row.textContent = text;
-        if (animate) row.style.animationDelay = (idx * 50) + "ms";
-        outEl.appendChild(row);
+      st.rendered.forEach(function (entry) {
+        outEl.appendChild(makeRowEl(entry, false));
       });
+      var stateAttr = reduceMotion ? "static" : (st.phase === "holding" ? "showing" : st.phase);
+      heroTerm.setAttribute("data-term-state", stateAttr);
+      heroTerm.setAttribute("data-term-cmd-index", String(st.sessionIdx));
     }
 
     function setActiveTabUI(id) {
@@ -355,56 +427,106 @@
         btn.setAttribute("tabindex", selected ? "0" : "-1");
       });
       if (panelEl) panelEl.setAttribute("aria-labelledby", "term-tab-" + id);
+      var st = sessionsById[id];
+      if (st) syncActiveDOM(st);
     }
 
-    function scheduleTerm(fn, ms) {
-      clearTimeout(termTimer);
-      termTimer = window.setTimeout(function () {
+    function scheduleSession(st, fn, ms) {
+      clearTimeout(st.timer);
+      st.timer = window.setTimeout(function () {
         if (document.visibilityState === "hidden") {
-          scheduleTerm(fn, 400);
+          scheduleSession(st, fn, 500);
           return;
         }
         fn();
       }, ms);
     }
 
-    function showTab(id, animate) {
-      var item = tabMap[id] || tabs[0];
-      if (!item || !cmdEl || !outEl) return;
-      clearTimeout(termTimer);
-      setActiveTabUI(item.id);
-      if (promptEl && item.prompt) promptEl.textContent = item.prompt;
+    function tickSession(st) {
+      var cur = st.sessions[st.sessionIdx] || st.sessions[0];
+      var cmdText = cur.cmd || "";
+      var outList = cur.out || [];
+      var isActive = st.id === activeTabId;
 
-      if (reduceMotion || !animate) {
-        cmdEl.textContent = item.cmd || "";
-        renderOut(item.out || [], false);
-        heroTerm.setAttribute("data-term-state", reduceMotion ? "static" : "showing");
+      if (st.phase === "typing") {
+        st.charPos = Math.min(cmdText.length, st.charPos + 1);
+        if (isActive) {
+          cmdEl.textContent = cmdText.slice(0, st.charPos);
+          heroTerm.setAttribute("data-term-state", "typing");
+          if (statusEl) statusEl.textContent = "exec " + (st.sessionIdx + 1) + "/" + st.sessions.length;
+        }
+        if (st.charPos < cmdText.length) {
+          var delay = 20 + ((st.charPos * 11 + st.sessionIdx * 7) % 20);
+          scheduleSession(st, function () { tickSession(st); }, delay);
+        } else {
+          st.phase = "streaming";
+          st.lineIdx = 0;
+          st.rendered = [];
+          if (isActive) outEl.textContent = "";
+          scheduleSession(st, function () { tickSession(st); }, 210);
+        }
         return;
       }
 
-      var cmdText = item.cmd || "";
-      outEl.textContent = "";
-      cmdEl.textContent = "";
-      heroTerm.setAttribute("data-term-state", "typing");
-
-      function step(pos) {
-        cmdEl.textContent = cmdText.slice(0, pos);
-        if (pos < cmdText.length) {
-          var delay = 22 + ((pos * 13) % 18);
-          scheduleTerm(function () { step(pos + 1); }, delay);
+      if (st.phase === "streaming") {
+        if (st.lineIdx < outList.length) {
+          var raw = outList[st.lineIdx];
+          var stamped = {
+            text: stampLine(typeof raw === "string" ? raw : raw.text),
+            tone: typeof raw === "string" ? "normal" : (raw.tone || "normal"),
+          };
+          st.rendered.push(stamped);
+          st.lineIdx += 1;
+          if (isActive) {
+            outEl.appendChild(makeRowEl(stamped, true));
+            heroTerm.setAttribute("data-term-state", "streaming");
+            if (statusEl) statusEl.textContent = "live " + (st.sessionIdx + 1) + "/" + st.sessions.length;
+          }
+          if (st.lineIdx < outList.length) {
+            var lineDelay = 210 + ((st.lineIdx * 73) % 170);
+            scheduleSession(st, function () { tickSession(st); }, lineDelay);
+          } else {
+            st.phase = "holding";
+            if (isActive) heroTerm.setAttribute("data-term-state", "showing");
+            scheduleSession(st, function () { tickSession(st); }, 3400);
+          }
         } else {
-          scheduleTerm(function () {
-            heroTerm.setAttribute("data-term-state", "showing");
-            renderOut(item.out || [], true);
-          }, 130);
+          st.phase = "holding";
+          if (isActive) heroTerm.setAttribute("data-term-state", "showing");
+          scheduleSession(st, function () { tickSession(st); }, 3400);
         }
+        return;
       }
-      step(1);
+
+      /* holding -> advance to next command in loop */
+      st.sessionIdx = (st.sessionIdx + 1) % st.sessions.length;
+      st.cycles += 1;
+      st.phase = "typing";
+      st.charPos = 0;
+      st.lineIdx = 0;
+      st.rendered = [];
+      if (isActive) {
+        cmdEl.textContent = "";
+        outEl.textContent = "";
+        heroTerm.setAttribute("data-term-cmd-index", String(st.sessionIdx));
+        heroTerm.setAttribute("data-term-state", "typing");
+      }
+      scheduleSession(st, function () { tickSession(st); }, 180);
+    }
+
+    function selectTab(id) {
+      var st = sessionsById[id];
+      if (!st) return;
+      setActiveTabUI(id);
+      /* If user switches to a tab that was mid-hold, keep it responsive without resetting its live session */
+      if (!reduceMotion && st.phase === "holding") {
+        scheduleSession(st, function () { tickSession(st); }, 1800);
+      }
     }
 
     tabButtons.forEach(function (btn, idx) {
       btn.addEventListener("click", function () {
-        showTab(btn.getAttribute("data-term-tab"), !reduceMotion);
+        selectTab(btn.getAttribute("data-term-tab"));
       });
       btn.addEventListener("keydown", function (e) {
         var nextIdx = -1;
@@ -415,21 +537,95 @@
         if (nextIdx !== -1) {
           e.preventDefault();
           tabButtons[nextIdx].focus();
-          showTab(tabButtons[nextIdx].getAttribute("data-term-tab"), !reduceMotion);
+          selectTab(tabButtons[nextIdx].getAttribute("data-term-tab"));
         }
       });
     });
 
     if (reduceMotion || !cmdEl || !outEl || !tabs.length) {
       heroTerm.classList.add("is-static");
-      heroTerm.setAttribute("data-term-state", "static");
+      tabs.forEach(function (t) {
+        var st = sessionsById[t.id];
+        var cur = st.sessions[0];
+        st.charPos = (cur.cmd || "").length;
+        st.rendered = (cur.out || []).map(function (entry) {
+          return {
+            text: stampLine(typeof entry === "string" ? entry : entry.text),
+            tone: typeof entry === "string" ? "normal" : (entry.tone || "normal"),
+          };
+        });
+        st.phase = "holding";
+      });
       if (tabs.length) setActiveTabUI(tabs[0].id);
     } else {
       setActiveTabUI(tabs[0].id);
-      scheduleTerm(function () {
-        showTab(tabs[0].id, true);
-      }, 260);
+      /* Start all tab sessions independently so each tab has a live ongoing session */
+      tabs.forEach(function (t, idx) {
+        var st = sessionsById[t.id];
+        st.charPos = 0;
+        st.rendered = [];
+        st.phase = "typing";
+        scheduleSession(st, function () { tickSession(st); }, 180 + idx * 320);
+      });
     }
+  }
+
+  /* ---------- homepage List / Graph view toggle (lazy-loads graph.js) ---------- */
+  var viewButtons = Array.prototype.slice.call(document.querySelectorAll("[data-view-switch]"));
+  if (viewButtons.length) {
+    var listPanel = document.querySelector('[data-view-panel="list"]');
+    var graphPanel = document.querySelector('[data-view-panel="graph"]');
+    var graphScriptPromise = null;
+
+    function ensureGraphScript() {
+      if (window.LlunaticGraph) return Promise.resolve(window.LlunaticGraph);
+      if (graphScriptPromise) return graphScriptPromise;
+      graphScriptPromise = new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = "/assets/js/graph.js";
+        s.onload = function () { resolve(window.LlunaticGraph); };
+        s.onerror = reject;
+        document.body.appendChild(s);
+      });
+      return graphScriptPromise;
+    }
+
+    function setViewMode(mode) {
+      var showGraph = mode === "graph";
+      viewButtons.forEach(function (btn) {
+        var active = btn.getAttribute("data-view-switch") === mode;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      if (listPanel) listPanel.hidden = showGraph;
+      if (graphPanel) graphPanel.hidden = !showGraph;
+
+      var mountEl = graphPanel ? graphPanel.querySelector("[data-graph-mount]") : null;
+      if (showGraph && mountEl) {
+        ensureGraphScript().then(function (api) {
+          if (api && typeof api.mount === "function") {
+            api.mount(mountEl);
+            if (typeof api.resume === "function") api.resume(mountEl);
+          }
+        }).catch(function () {});
+      } else if (!showGraph && mountEl && window.LlunaticGraph && typeof window.LlunaticGraph.pause === "function") {
+        window.LlunaticGraph.pause(mountEl);
+      }
+    }
+
+    viewButtons.forEach(function (btn, idx) {
+      btn.addEventListener("click", function () {
+        setViewMode(btn.getAttribute("data-view-switch"));
+      });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var next = viewButtons[(idx + 1) % viewButtons.length];
+          next.focus();
+          setViewMode(next.getAttribute("data-view-switch"));
+        }
+      });
+    });
   }
 
   /* ---------- page fade transitions ---------- */

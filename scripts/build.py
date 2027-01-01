@@ -43,7 +43,7 @@ MONTHS_SHORT = {
 S = {
 "en": {
     "lang": "en", "other_lang": "id", "other_label": "ID",
-    "nav_archive": "Archive", "nav_about": "About",
+    "nav_graph": "Graph", "nav_archive": "Archive", "nav_about": "About",
     "skip_to_content": "Skip to content",
     "back_to_top": "Back to top",
     "rss_url": "/rss.xml",
@@ -52,16 +52,18 @@ S = {
     "search_empty": "No matching entries.",
     "foot_tag": "Independent security research & field notes",
     "hero_path": "llunatic-lab // index",
-    "term_label": "Interactive lab terminal",
-    "term_session": "tty0 // lab",
-    "term_note": "static sample · click tabs",
+    "term_label": "Lab shell session",
+    "term_session": "tty0 · easm",
+    "term_status": "stream: live",
     "hero_scroll": "Scroll to entries",
+    "hero_cta_graph": "Knowledge graph",
     "hero_cta_archive": "Full archive",
     "hero_h1": "Security <em>notes</em> for those who refuse to be the <em>next victim.</em>",
     "lede": ("Threat intel, hands-on tutorials, and case breakdowns. "
              "Technical terms carry inline definitions — <strong>hover</strong> "
              "or tap any dotted word."),
     "latest": "Latest entries", "all_archive": "Full archive →",
+    "view_list": "List", "view_graph": "Graph", "view_graph_open": "Open full graph →",
     "topics_head": "Topics", "topics_all": "All {n} topics",
     "cat_archive_head": "Archive by category", "cat_all": "view all →",
     "min_read": "min read", "min_short": "min", "article": "Entry",
@@ -69,6 +71,15 @@ S = {
     "contents": "Contents",
     "archive_kicker": "Archive", "archive_h1": "All <em>writings.</em>",
     "archive_title": "Archive", "archive_desc": "Every article on llunatic-lab.",
+    "graph_kicker": "Graph", "graph_h1": "Knowledge <em>graph.</em>",
+    "graph_title": "Graph",
+    "graph_desc": "Interactive node graph connecting security notes, CVEs, and topics on llunatic-lab.",
+    "graph_search_ph": "Filter articles or #tags…",
+    "graph_zoom_in": "Zoom in", "graph_zoom_out": "Zoom out", "graph_fit": "Fit",
+    "graph_tags_toggle": "Tags", "graph_links_toggle": "Shared",
+    "graph_hint": "Drag nodes · scroll or pinch to zoom · click article to open",
+    "graph_nodes": "nodes", "graph_links": "links",
+    "graph_open_article": "Open entry →", "graph_open_tag": "View topic →",
     "topic_kicker": "Topic",
     "about_kicker": "About", "about_h1": "A small lab for <em>cybersecurity.</em>",
     "about_title": "About", "about_desc": "About llunatic-lab.",
@@ -88,7 +99,7 @@ S = {
 },
 "id": {
     "lang": "id", "other_lang": "en", "other_label": "EN",
-    "nav_archive": "Arsip", "nav_about": "Tentang",
+    "nav_graph": "Graf", "nav_archive": "Arsip", "nav_about": "Tentang",
     "skip_to_content": "Langsung ke konten",
     "back_to_top": "Kembali ke atas",
     "rss_url": "/id/rss.xml",
@@ -97,16 +108,18 @@ S = {
     "search_empty": "Tidak ada entri yang cocok.",
     "foot_tag": "Riset keamanan independen & catatan teknis",
     "hero_path": "llunatic-lab // indeks",
-    "term_label": "Terminal lab interaktif",
-    "term_session": "tty0 // lab",
-    "term_note": "contoh statis · klik tab",
+    "term_label": "Sesi shell lab",
+    "term_session": "tty0 · easm",
+    "term_status": "stream: aktif",
     "hero_scroll": "Gulir ke tulisan",
+    "hero_cta_graph": "Graf pengetahuan",
     "hero_cta_archive": "Semua arsip",
     "hero_h1": "Catatan <em>keamanan</em> untuk yang tidak mau jadi korban <em>berikutnya.</em>",
     "lede": ("Threat intel, tutorial praktis, dan bedah kasus keamanan siber. "
              "Istilah teknis dilengkapi definisi — <strong>arahkan kursor</strong> "
              "atau ketuk kata bergaris titik."),
     "latest": "Tulisan terbaru", "all_archive": "Semua arsip →",
+    "view_list": "Daftar", "view_graph": "Graf", "view_graph_open": "Buka graf penuh →",
     "topics_head": "Topik", "topics_all": "Semua {n} topik",
     "cat_archive_head": "Arsip per kategori", "cat_all": "lihat semua →",
     "min_read": "mnt baca", "min_short": "mnt", "article": "Catatan",
@@ -114,6 +127,15 @@ S = {
     "contents": "Daftar isi",
     "archive_kicker": "Arsip", "archive_h1": "Semua <em>tulisan.</em>",
     "archive_title": "Arsip", "archive_desc": "Semua artikel di llunatic-lab.",
+    "graph_kicker": "Graf", "graph_h1": "Graf <em>pengetahuan.</em>",
+    "graph_title": "Graf",
+    "graph_desc": "Graf node interaktif yang menghubungkan catatan keamanan, CVE, dan topik di llunatic-lab.",
+    "graph_search_ph": "Saring artikel atau #tag…",
+    "graph_zoom_in": "Perbesar", "graph_zoom_out": "Perkecil", "graph_fit": "Pas",
+    "graph_tags_toggle": "Tag", "graph_links_toggle": "Terkait",
+    "graph_hint": "Seret node · gulir atau cubit untuk zoom · klik artikel untuk buka",
+    "graph_nodes": "node", "graph_links": "tautan",
+    "graph_open_article": "Buka catatan →", "graph_open_tag": "Lihat topik →",
     "topic_kicker": "Topik",
     "about_kicker": "Tentang", "about_h1": "Lab kecil untuk <em>keamanan siber.</em>",
     "about_title": "Tentang", "about_desc": "Tentang llunatic-lab.",
@@ -329,9 +351,10 @@ def md_to_html(body, glossary, lang):
     return "\n".join(out), toc
 
 # ---------------- templates ----------------
-def page(title, desc, content, lang, lang_url=None, extra="", body_class=""):
+def page(title, desc, content, lang, lang_url=None, extra="", body_class="", extra_scripts=""):
     t = (TEMPLATES / "base.html").read_text(encoding="utf-8")
     st = dict(S[lang])
+    st["nav_graph_url"] = f"/{pfx(lang)}graph/"
     st["nav_archive_url"] = f"/{pfx(lang)}arsip/"
     st["nav_about_url"] = f"/{pfx(lang)}tentang/"
     st["home_url"] = f"/{pfx(lang)}"
@@ -344,7 +367,8 @@ def page(title, desc, content, lang, lang_url=None, extra="", body_class=""):
           .replace("{{description}}", html.escape(desc))
           .replace("{{content}}", content)
           .replace("{{extra_head}}", extra + hreflang)
-          .replace("{{body_class}}", html.escape(body_class)))
+          .replace("{{body_class}}", html.escape(body_class))
+          .replace("{{extra_scripts}}", extra_scripts))
     for k, v in st.items():
         t = t.replace("{{s:" + k + "}}", v)
     if lang_url:
@@ -440,6 +464,88 @@ def author_box(lang):
     return (f'<div class="author-box rv"><div class="author-label">{st["author_kicker"]}</div>'
             f'<p>{st["author_bio"]}</p></div>')
 
+def build_graph_data(arts, lang):
+    tag_counts = Counter(t for a in arts for t in a["tags"])
+    nodes = []
+    for a in arts:
+        nodes.append({
+            "id": f"a:{a['slug']}",
+            "type": "article",
+            "label": a["title"],
+            "date": tgl_short(lang, a["date"]),
+            "isoDate": a["date"],
+            "mins": a["mins"],
+            "tags": a["tags"],
+            "primaryTag": a["tags"][0] if a["tags"] else "",
+            "url": art_url(a["slug"], lang),
+        })
+    for t, c in sorted(tag_counts.items(), key=lambda kv: (-kv[1], kv[0])):
+        nodes.append({
+            "id": f"t:{t}",
+            "type": "tag",
+            "label": f"#{t}",
+            "tag": t,
+            "count": c,
+            "url": tag_url(t, lang),
+        })
+    edges = []
+    for a in arts:
+        src = f"a:{a['slug']}"
+        for t in a["tags"]:
+            edges.append({"source": src, "target": f"t:{t}", "type": "tag"})
+    for i in range(len(arts)):
+        s1 = set(arts[i]["tags"])
+        if len(s1) < 2:
+            continue
+        for j in range(i + 1, len(arts)):
+            shared = sorted(s1 & set(arts[j]["tags"]))
+            if len(shared) >= 2:
+                edges.append({
+                    "source": f"a:{arts[i]['slug']}",
+                    "target": f"a:{arts[j]['slug']}",
+                    "type": "related",
+                    "weight": len(shared),
+                    "shared": shared,
+                })
+    return {"nodes": nodes, "edges": edges}
+
+def graph_widget_html(lang, node_count, edge_count, mode="page"):
+    st = S[lang]
+    graph_json_url = f"/{pfx(lang)}graph.json"
+    open_full = (
+        f'<a class="graph-full-link" href="/{pfx(lang)}graph/">{st["view_graph_open"]}</a>'
+        if mode == "inline" else ""
+    )
+    return f"""<div class="graph-shell graph-mode-{mode}" data-graph-mount data-graph-src="{graph_json_url}" data-graph-mode="{mode}" data-label-open-article="{html.escape(st['graph_open_article'])}" data-label-open-tag="{html.escape(st['graph_open_tag'])}" data-label-nodes="{html.escape(st['graph_nodes'])}" data-label-links="{html.escape(st['graph_links'])}">
+      <div class="graph-toolbar">
+        <div class="graph-search-wrap">
+          <input type="search" class="graph-search" placeholder="{html.escape(st['graph_search_ph'])}" aria-label="{html.escape(st['graph_search_ph'])}">
+        </div>
+        <div class="graph-controls">
+          <button type="button" class="graph-btn is-active" data-graph-toggle="tags" aria-pressed="true">{st['graph_tags_toggle']}</button>
+          <button type="button" class="graph-btn is-active" data-graph-toggle="related" aria-pressed="true">{st['graph_links_toggle']}</button>
+          <span class="graph-sep" aria-hidden="true"></span>
+          <button type="button" class="graph-btn graph-icon" data-graph-zoom="in" aria-label="{html.escape(st['graph_zoom_in'])}" title="{html.escape(st['graph_zoom_in'])}">+</button>
+          <button type="button" class="graph-btn graph-icon" data-graph-zoom="out" aria-label="{html.escape(st['graph_zoom_out'])}" title="{html.escape(st['graph_zoom_out'])}">−</button>
+          <button type="button" class="graph-btn" data-graph-zoom="fit" aria-label="{html.escape(st['graph_fit'])}" title="{html.escape(st['graph_fit'])}">{st['graph_fit']}</button>
+          {open_full}
+        </div>
+      </div>
+      <div class="graph-stage">
+        <canvas class="graph-canvas" aria-label="{html.escape(st['graph_title'])}"></canvas>
+        <div class="graph-hud" data-graph-hud aria-live="polite">
+          <div class="graph-hud-title" data-graph-hud-title>{node_count} {st['graph_nodes']} · {edge_count} {st['graph_links']}</div>
+          <div class="graph-hud-meta" data-graph-hud-meta>{st['graph_hint']}</div>
+          <a class="graph-hud-link" data-graph-hud-link hidden href="#"></a>
+        </div>
+      </div>
+      <div class="graph-legend">
+        <span class="legend-item"><span class="legend-dot legend-article" aria-hidden="true"></span>{st['article']}</span>
+        <span class="legend-item"><span class="legend-dot legend-tag" aria-hidden="true"></span>{st['topic_kicker']}</span>
+        <span class="legend-stats" data-graph-stats>{node_count} {st['graph_nodes']} · {edge_count} {st['graph_links']}</span>
+      </div>
+    </div>"""
+
 # ---------------- build ----------------
 def main():
     glossary = json.loads(GLOSSARY.read_text(encoding="utf-8"))
@@ -490,45 +596,133 @@ def main():
             if len(ranked_tags) > HOME_TOPICS_VISIBLE else ""
         )
         cat_archive = category_archive_html(arts, lang)
+        graph_data = build_graph_data(arts, lang)
+        node_count = len(graph_data["nodes"])
+        edge_count = len(graph_data["edges"])
         latest_date = tgl_short(lang, arts[0]["date"]) if arts else ""
         term_tabs = [
             {
                 "id": "recon",
                 "label": "recon",
+                "tty": "tty0 · easm",
                 "prompt": "kou@lab:~$",
-                "cmd": "subfinder -d target.lab | httpx -sc",
-                "out": [
-                    {"text": "https://api.target.lab   [200]  v2-gateway", "tone": "ok"},
-                    {"text": "https://auth.target.lab  [302]  sso-portal", "tone": "normal"},
-                    {"text": "https://dev.target.lab   [403]  nginx/1.26", "tone": "warn"},
-                    {"text": "https://cdn.target.lab   [200]  edge-cache", "tone": "ok"},
-                    {"text": "# 4 live hosts · 1 tls mismatch · 0.8s", "tone": "dim"},
+                "sessions": [
+                    {
+                        "cmd": "crtsh -d target.lab | dnsx -silent -a -cname",
+                        "out": [
+                            {"text": "[{{ts}}] api.target.lab      A     203.0.113.14  ct:ok", "tone": "ok"},
+                            {"text": "[{{ts}}] vpn.target.lab      A     198.51.100.22 asa", "tone": "warn"},
+                            {"text": "[{{ts}}] stage.target.lab    CNAME unclaimed     dangling", "tone": "crit"},
+                            {"text": "[{{ts}}] *.dev.target.lab    SAN   rogue-ca      ct-alert", "tone": "warn"},
+                            {"text": "# 4 hosts · 1 rogue CT SAN · 1 dangling CNAME", "tone": "dim"},
+                        ],
+                    },
+                    {
+                        "cmd": "subfinder -d corp.lab -silent | httpx -sc -td",
+                        "out": [
+                            {"text": "[{{ts}}] db.corp.lab/adminer.php  [200] Adminer 4.8", "tone": "crit"},
+                            {"text": "[{{ts}}] itsm.corp.lab/login      [302] Ivanti ITSM", "tone": "warn"},
+                            {"text": "[{{ts}}] app.corp.lab             [200] Next.js 14", "tone": "normal"},
+                            {"text": "[{{ts}}] dev.corp.lab:5173        [200] Vite Dev", "tone": "warn"},
+                            {"text": "# 4 endpoints fingerprinted · 2 exposed (1.1s)", "tone": "dim"},
+                        ],
+                    },
+                    {
+                        "cmd": "agrus-scan --cidr 10.42.0.0/24 --mcp --ai",
+                        "out": [
+                            {"text": "[{{ts}}] 10.42.0.19:3001  mcp-sse     unauth-tools", "tone": "crit"},
+                            {"text": "[{{ts}}] 10.42.0.27:11434 ollama-api  llama3 open", "tone": "warn"},
+                            {"text": "[{{ts}}] 10.42.0.44:8080  agent-gw    bearer-ok", "tone": "ok"},
+                            {"text": "[{{ts}}] 10.42.0.51:443   halopsa     v2.164 cve", "tone": "warn"},
+                            {"text": "# 254 hosts · 2 shadow AI · 1 unauth MCP", "tone": "dim"},
+                        ],
+                    },
                 ],
             },
             {
                 "id": "scan",
                 "label": "scan",
+                "tty": "tty1 · cve-audit",
                 "prompt": "kou@lab:~$",
-                "cmd": "nuclei -l hosts.txt -t cves/2026/",
-                "out": [
-                    {"text": "[high]   middleware-bypass   dev.target.lab", "tone": "warn"},
-                    {"text": "[medium] metrics-exposed     api.target.lab", "tone": "ok"},
-                    {"text": "[info]   tls-cert-expiry     auth.target.lab", "tone": "normal"},
-                    {"text": "[info]   csp-header-missing  cdn.target.lab", "tone": "normal"},
-                    {"text": "# 2 findings · 0 false positives · 412 tmpl", "tone": "dim"},
+                "sessions": [
+                    {
+                        "cmd": "cve-audit --host prod-03 --cve CVE-2026-136270",
+                        "out": [
+                            {"text": "[{{ts}}] glibc 2.40 · GLIBC-SA-2026-0033 (glib*hit)", "tone": "normal"},
+                            {"text": "[{{ts}}] unsecvars.h: OUTPUT_CHARSET not stripped", "tone": "crit"},
+                            {"text": "[{{ts}}] setuid: /usr/bin/su reachable via UTF-7", "tone": "warn"},
+                            {"text": "[{{ts}}] fix: upgrade libc6 >= 2.40-4+deb13u1", "tone": "ok"},
+                            {"text": "# CVSS 7.8 local privesc · exploit public", "tone": "dim"},
+                        ],
+                    },
+                    {
+                        "cmd": "nuclei -l edge.txt -id CVE-2025-29927,CVE-2026-160778",
+                        "out": [
+                            {"text": "[{{ts}}] [crit] CVE-2025-29927  app.corp  middleware", "tone": "crit"},
+                            {"text": "[{{ts}}] [crit] CVE-2026-160778 itsm.corp halo2shell", "tone": "crit"},
+                            {"text": "[{{ts}}] [high] CVE-2026-131524 vpn.corp  asa-ftd", "tone": "warn"},
+                            {"text": "[{{ts}}] [ok]   CVE-2026-140097 dev.corp  vite clean", "tone": "ok"},
+                            {"text": "# 3 matched · 1 clean · 384 templates (2.1s)", "tone": "dim"},
+                        ],
+                    },
+                    {
+                        "cmd": "fleet-audit -l php.txt --check adminer,xmlseclibs",
+                        "out": [
+                            {"text": "[{{ts}}] [crit] db.corp   Adminer <6.3.4 NUL RCE", "tone": "crit"},
+                            {"text": "[{{ts}}] [high] sso.corp  CVE-2026-160417 empty HMAC", "tone": "warn"},
+                            {"text": "[{{ts}}] [ok]   web.corp  php-8.3.15 patched", "tone": "ok"},
+                            {"text": "[{{ts}}] [warn] wp.corp   wp-rocket CVE-2026-125812", "tone": "warn"},
+                            {"text": "# 4 hosts · 1 RCE · 1 SAML forgery · 1 plugin", "tone": "dim"},
+                        ],
+                    },
+                    {
+                        "cmd": "entra-ioc --tenant corp.lab --hunt storm-3429",
+                        "out": [
+                            {"text": "[{{ts}}] [crit] app 9c4f..1a self-issued secret", "tone": "crit"},
+                            {"text": "[{{ts}}] [warn] ivanti-itsm  CVE-2026-104935 lag", "tone": "warn"},
+                            {"text": "[{{ts}}] [ok]   ca-policy    legacy-auth blocked", "tone": "ok"},
+                            {"text": "[{{ts}}] [warn] token-audit  2 stale spn secrets", "tone": "warn"},
+                            {"text": "# storm-3429 · rotate secrets + revoke tokens", "tone": "dim"},
+                        ],
+                    },
                 ],
             },
             {
                 "id": "logs",
                 "label": "logs",
+                "tty": "tty2 · telemetry",
                 "prompt": "kou@lab:~$",
-                "cmd": "tail -n 4 /var/log/lab/audit.log",
-                "out": [
-                    {"text": "01:14:02  POST /oauth/token  401  198.51.100.42", "tone": "warn"},
-                    {"text": "01:14:09  GET  /.git/HEAD    404  203.0.113.19", "tone": "normal"},
-                    {"text": "01:14:15  GET  /api/health   200  10.24.0.8", "tone": "ok"},
-                    {"text": "01:14:21  SSH  invalid-user  403  192.0.2.77", "tone": "warn"},
-                    {"text": "# stream: read-only · filter: anomaly · 4 rows", "tone": "dim"},
+                "sessions": [
+                    {
+                        "cmd": "journalctl -u auditd -f | grep OUTPUT_CHARSET",
+                        "out": [
+                            {"text": "[{{ts}}] ALERT uid=1004 /usr/bin/su OUTPUT_CHARSET", "tone": "crit"},
+                            {"text": "[{{ts}}] WAF   POST /adminer.php%00  403  nul-rce", "tone": "warn"},
+                            {"text": "[{{ts}}] EDGE  x-middleware-subrequest -> 403", "tone": "warn"},
+                            {"text": "[{{ts}}] AUTH  SAML HMAC='' blocked CVE-2026-160417", "tone": "ok"},
+                            {"text": "# auditd stream · 4 matched · 0 bypassed", "tone": "dim"},
+                        ],
+                    },
+                    {
+                        "cmd": "certstream-watch --org corp.lab --rules ct.yml",
+                        "out": [
+                            {"text": "[{{ts}}] CT-LOG  api.corp.lab     LetsEncrypt ok", "tone": "ok"},
+                            {"text": "[{{ts}}] CT-WARN vpn-sso.corp.lab unknown-ca rogue", "tone": "crit"},
+                            {"text": "[{{ts}}] DNS-MON _dmarc.corp.lab  p=reject valid", "tone": "ok"},
+                            {"text": "[{{ts}}] CT-LOG  cdn.corp.lab     DigiCert sct3", "tone": "normal"},
+                            {"text": "# ct-ledger: 18,412 certs/min · 1 anomaly", "tone": "dim"},
+                        ],
+                    },
+                    {
+                        "cmd": "siem-tail --feed intel --filter kev,storm-3429",
+                        "out": [
+                            {"text": "[{{ts}}] KEV-ADD CVE-2026-136270 glib*hit active", "tone": "crit"},
+                            {"text": "[{{ts}}] ENTRA   Add-AppSecret   svc-itsm-sync", "tone": "crit"},
+                            {"text": "[{{ts}}] NETFLOW halopsa webhook blocked-ebpf", "tone": "warn"},
+                            {"text": "[{{ts}}] SHIRUDO ebpf-shield CVE-2026-114938 ok", "tone": "ok"},
+                            {"text": "# intel feed synced · ebpf shield active", "tone": "dim"},
+                        ],
+                    },
                 ],
             },
         ]
@@ -539,10 +733,14 @@ def main():
             f'aria-controls="term-panel" data-term-tab="{tab["id"]}">{tab["label"]}</button>'
             for idx, tab in enumerate(term_tabs)
         )
+        default_session = term_tabs[0]["sessions"][0]
+        fallback_ts = ["01:14:02", "01:14:03", "01:14:04", "01:14:05", "01:14:06"]
         default_term_out = "".join(
-            f'<div class="term-out-row tone-{html.escape(line["tone"])}">{html.escape(line["text"])}</div>'
-            for line in term_tabs[0]["out"]
+            f'<div class="term-out-row tone-{html.escape(line["tone"])}">'
+            f'{html.escape(line["text"].replace("{{ts}}", fallback_ts[idx % len(fallback_ts)]))}</div>'
+            for idx, line in enumerate(default_session["out"])
         )
+        inline_graph_html = graph_widget_html(lang, node_count, edge_count, mode="inline")
         home = f"""
         <section class="hero hero-landing">
           <div class="hero-stage">
@@ -555,30 +753,34 @@ def main():
                   <div class="hero-actions hero-in" style="--d:200ms">
                     <a class="hero-scroll-link" href="#latest"><span>{st['hero_scroll']}</span><span class="scroll-arrow" aria-hidden="true">↓</span></a>
                     <span class="sep" aria-hidden="true">/</span>
+                    <a class="hero-meta-link" href="/{pfx(lang)}graph/">{st['hero_cta_graph']}</a>
+                    <span class="sep" aria-hidden="true">/</span>
                     <a class="hero-meta-link" href="/{pfx(lang)}arsip/">{st['hero_cta_archive']} →</a>
                   </div>
                 </div>
-                <aside class="hero-term hero-in" style="--d:180ms" aria-label="{st['term_label']}">
-                  <div class="term-bar">
-                    <div class="term-tabs" role="tablist" aria-label="{st['term_label']}">{tab_buttons}</div>
-                    <div class="term-meta">
-                      <span class="session-dot" aria-hidden="true"></span>
-                      <span class="term-clock" data-clock>--:--:--</span>
+                <div class="hero-term-wrap">
+                  <aside class="hero-term hero-in" style="--d:180ms" aria-label="{st['term_label']}">
+                    <div class="term-bar">
+                      <div class="term-tabs" role="tablist" aria-label="{st['term_label']}">{tab_buttons}</div>
+                      <div class="term-meta">
+                        <span class="session-dot" aria-hidden="true"></span>
+                        <span class="term-clock" data-clock>--:--:--</span>
+                      </div>
                     </div>
-                  </div>
-                  <div class="term-body" id="term-panel" role="tabpanel" aria-labelledby="term-tab-recon">
-                    <div class="term-line">
-                      <span class="term-prompt" data-term-prompt aria-hidden="true">{html.escape(term_tabs[0]['prompt'])}</span>
-                      <span class="term-cmd" data-term-cmd>{html.escape(term_tabs[0]['cmd'])}</span><span class="term-cursor" aria-hidden="true"></span>
+                    <div class="term-body" id="term-panel" role="tabpanel" aria-labelledby="term-tab-recon">
+                      <div class="term-line">
+                        <span class="term-prompt" data-term-prompt aria-hidden="true">{html.escape(term_tabs[0]['prompt'])}</span>
+                        <span class="term-cmd" data-term-cmd>{html.escape(default_session['cmd'])}</span><span class="term-cursor" aria-hidden="true"></span>
+                      </div>
+                      <div class="term-out" data-term-out aria-live="polite">{default_term_out}</div>
                     </div>
-                    <div class="term-out" data-term-out aria-live="polite">{default_term_out}</div>
-                  </div>
-                  <div class="term-foot">
-                    <span>{st['term_session']}</span>
-                    <span>{st['term_note']}</span>
-                  </div>
-                  <script type="application/json" class="term-data">{term_json}</script>
-                </aside>
+                    <div class="term-foot">
+                      <span data-term-tty>{st['term_session']}</span>
+                      <span data-term-status>{st['term_status']}</span>
+                    </div>
+                    <script type="application/json" class="term-data">{term_json}</script>
+                  </aside>
+                </div>
               </div>
             </div>
           </div>
@@ -588,9 +790,17 @@ def main():
         <section id="latest" class="home-section home-first-section"><div class="wrap">
           <div class="sec-head rv">
             <h2><span class="idx">01</span>{st['latest']}</h2>
-            <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a>
+            <div class="sec-head-actions">
+              <div class="view-toggle" role="tablist" aria-label="View mode">
+                <button type="button" class="view-btn is-active" role="tab" aria-selected="true" data-view-switch="list">{st['view_list']}</button>
+                <button type="button" class="view-btn" role="tab" aria-selected="false" data-view-switch="graph">{st['view_graph']}</button>
+              </div>
+              <span class="sep" aria-hidden="true">/</span>
+              <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a>
+            </div>
           </div>
-          <ol class="index-list home-list">{rows}</ol>
+          <ol class="index-list home-list" data-view-panel="list">{rows}</ol>
+          <div class="home-graph-panel" data-view-panel="graph" hidden>{inline_graph_html}</div>
         </div></section>
 
         <section class="home-section topics-section"><div class="wrap">
@@ -715,6 +925,26 @@ def main():
             page(st["about_title"], st["about_desc"], about, lang,
                  lang_url=f"/{'id/' if lang == 'en' else ''}tentang/"), encoding="utf-8")
 
+        # ---- graph.json + dedicated /graph/ page ----
+        (pre / "graph.json").write_text(
+            json.dumps(graph_data, ensure_ascii=False), encoding="utf-8")
+        graph_page_html = f"""
+        <div class="page-head graph-page-head"><div class="wrap">
+          <div class="hero-path"><span>{st['graph_kicker']}</span><span class="sep" aria-hidden="true">/</span><span>{len(arts):02d} {st['about_s1'].lower()}</span><span class="sep" aria-hidden="true">·</span><span>{len(all_tags):02d} {st['about_s2'].lower()}</span></div>
+          <h1>{st['graph_h1']}</h1>
+        </div></div>
+        <div class="wrap graph-page-wrap">
+          {graph_widget_html(lang, node_count, edge_count, mode="page")}
+        </div>"""
+        d = pre / "graph"; d.mkdir(parents=True)
+        page._cur = f"/{pfx(lang)}graph/"
+        (d / "index.html").write_text(
+            page(st["graph_title"], st["graph_desc"], graph_page_html, lang,
+                 lang_url=f"/{'id/' if lang == 'en' else ''}graph/",
+                 body_class="is-graph",
+                 extra_scripts='<script src="/assets/js/graph.js"></script>'),
+            encoding="utf-8")
+
         # ---- search.json ----
         (pre / "search.json").write_text(json.dumps(
             [{"title": a["title"], "excerpt": a["excerpt"], "tags": a["tags"],
@@ -747,6 +977,7 @@ def main():
         if not arts:
             continue
         urls.append((f"{pfx(lang)}", newest))
+        urls.append((f"{pfx(lang)}graph/", newest))
         urls.append((f"{pfx(lang)}arsip/", newest))
         urls.append((f"{pfx(lang)}tentang/", newest))
         urls += [(f"{pfx(lang)}artikel/{a['slug']}/", a["date"]) for a in arts]

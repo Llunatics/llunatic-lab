@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graf — llunatic-lab</title>
+<meta name="description" content="Graf node interaktif yang menghubungkan catatan keamanan, CVE, dan topik di llunatic-lab.">
+<meta property="og:title" content="Graf">
+<meta property="og:description" content="Graf node interaktif yang menghubungkan catatan keamanan, CVE, dan topik di llunatic-lab.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/graph/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/graph/">
+</head>
+<body class="is-graph">
+<a class="skip-link" href="#main-content">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="/id/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+    <div class="nav-links">
+      <a class="nav-link" href="/id/graph/">Graf</a>
+      <a class="nav-link" href="/id/arsip/">Arsip</a>
+      <a class="nav-link" href="/id/tentang/">Tentang</a>
+      <a class="lang-toggle" href="/graph/" aria-label="Switch language">EN</a>
+      <button type="button" class="icon-btn search-toggle" aria-label="Search"></button>
+      <button type="button" class="icon-btn theme-toggle" aria-label="Toggle theme"></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content">
+
+        <div class="page-head graph-page-head"><div class="wrap">
+          <div class="hero-path"><span>Graf</span><span class="sep" aria-hidden="true">/</span><span>52 tulisan</span><span class="sep" aria-hidden="true">·</span><span>109 topik</span></div>
+          <h1>Graf <em>pengetahuan.</em></h1>
+        </div></div>
+        <div class="wrap graph-page-wrap">
+          <div class="graph-shell graph-mode-page" data-graph-mount data-graph-src="/id/graph.json" data-graph-mode="page" data-label-open-article="Buka catatan →" data-label-open-tag="Lihat topik →" data-label-nodes="node" data-label-links="tautan">
+      <div class="graph-toolbar">
+        <div class="graph-search-wrap">
+          <input type="search" class="graph-search" placeholder="Saring artikel atau #tag…" aria-label="Saring artikel atau #tag…">
+        </div>
+        <div class="graph-controls">
+          <button type="button" class="graph-btn is-active" data-graph-toggle="tags" aria-pressed="true">Tag</button>
+          <button type="button" class="graph-btn is-active" data-graph-toggle="related" aria-pressed="true">Terkait</button>
+          <span class="graph-sep" aria-hidden="true"></span>
+          <button type="button" class="graph-btn graph-icon" data-graph-zoom="in" aria-label="Perbesar" title="Perbesar">+</button>
+          <button type="button" class="graph-btn graph-icon" data-graph-zoom="out" aria-label="Perkecil" title="Perkecil">−</button>
+          <button type="button" class="graph-btn" data-graph-zoom="fit" aria-label="Pas" title="Pas">Pas</button>
+          
+        </div>
+      </div>
+      <div class="graph-stage">
+        <canvas class="graph-canvas" aria-label="Graf"></canvas>
+        <div class="graph-hud" data-graph-hud aria-live="polite">
+          <div class="graph-hud-title" data-graph-hud-title>161 node · 233 tautan</div>
+          <div class="graph-hud-meta" data-graph-hud-meta>Seret node · gulir atau cubit untuk zoom · klik artikel untuk buka</div>
+          <a class="graph-hud-link" data-graph-hud-link hidden href="#"></a>
+        </div>
+      </div>
+      <div class="graph-legend">
+        <span class="legend-item"><span class="legend-dot legend-article" aria-hidden="true"></span>Catatan</span>
+        <span class="legend-item"><span class="legend-dot legend-tag" aria-hidden="true"></span>Topik</span>
+        <span class="legend-stats" data-graph-stats>161 node · 233 tautan</span>
+      </div>
+    </div>
+        </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-left">
+        <a class="foot-brand" href="/id/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
+      </div>
+      <div class="foot-links">
+        <a href="/id/graph/">Graf</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="/id/arsip/">Arsip</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="/id/tentang/">Tentang</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="/id/rss.xml">RSS</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="foot-note">Riset keamanan independen & catatan teknis</div>
+  </div>
+</footer>
+
+<button type="button" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="search-box">
+    <input type="text" placeholder="Cari di indeks…" aria-label="search">
+    <div class="search-hint">Ketik 2+ huruf · Esc untuk tutup · Ctrl K</div>
+    <div class="search-results" data-empty="Tidak ada entri yang cocok."></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/graph.js"></script>
+</body>
+</html>

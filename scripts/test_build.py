@@ -170,7 +170,7 @@ ok("TidakAda" in x and "halo" in x, "istilah tak dikenal tetap teks")
 
 # --- polish-blueprint Phase 3: shell, lang-toggle, template tokens ---
 leaked = [f for f in pub.rglob("*.html")
-          if re.search(r"\{\{(?:s:|title\}\}|description\}\}|content\}\}|extra_head\}\}|body_class\}\})",
+          if re.search(r"\{\{(?:s:|title\}\}|description\}\}|content\}\}|extra_head\}\}|extra_scripts\}\}|body_class\}\})",
                        f.read_text(encoding="utf-8"))]
 ok(not leaked, "tidak ada token template {{s:...}} bocor di public/*.html")
 ok('class="lang-toggle" href="/id/"' in home, "home EN punya lang-toggle ke /id/")
@@ -180,5 +180,35 @@ ok('href="/rss.xml"' in home and 'href="/id/rss.xml"' in home_id, "footer RSS me
 build.page._cur = "/test/"
 no_lang_html = build.page("T", "D", "<p>x</p>", "en", lang_url=None)
 ok('class="lang-toggle"' not in no_lang_html, "halaman tanpa terjemahan tidak merender lang-toggle")
+
+# --- fluid scroll, live terminal, justified prose, obsidian graph ---
+for bad_phrase in ("static sample", "click tabs", "contoh statis", "klik tab"):
+    ok(bad_phrase not in home.lower() and bad_phrase not in home_id.lower(),
+       f"tidak ada label disclaimer '{bad_phrase}' di terminal")
+ok("CVE-2026-136270" in home and "Adminer" in home and "storm-3429" in home and "crtsh" in home,
+   "terminal memuat perintah nyata relevan konten (glibc CVE, Adminer, Ivanti/storm-3429, CT/EASM)")
+ok('data-view-switch="list"' in home and 'data-view-switch="graph"' in home,
+   "beranda menyediakan toggle List/Graph")
+ok((pub / "graph.json").exists() and (pub / "id" / "graph.json").exists(),
+   "graph.json EN+ID terbangun")
+gj = json.loads((pub / "graph.json").read_text(encoding="utf-8"))
+g_articles = [x for x in gj["nodes"] if x["type"] == "article"]
+g_tags = [x for x in gj["nodes"] if x["type"] == "tag"]
+g_rel = [x for x in gj["edges"] if x["type"] == "related"]
+ok(len(g_articles) == en_count and len(g_tags) >= 20 and len(g_rel) >= 10,
+   f"graph.json valid ({len(g_articles)} artikel, {len(g_tags)} tag, {len(gj['edges'])} edge)")
+ok((pub / "graph" / "index.html").exists() and (pub / "id" / "graph" / "index.html").exists(),
+   "halaman /graph/ EN+ID terbangun")
+graph_html = (pub / "graph" / "index.html").read_text(encoding="utf-8")
+ok('data-graph-mount' in graph_html and '/assets/js/graph.js' in graph_html,
+   "halaman /graph/ memuat mount dan graph.js")
+ok('hreflang="id"' in graph_html and 'href="/graph/"' in home and 'href="/id/graph/"' in home_id,
+   "navigasi dan hreflang halaman /graph/ terpasang")
+ok("https://lab.llunaticsys.web.id/graph/" in sm and "https://lab.llunaticsys.web.id/id/graph/" in sm,
+   "sitemap menyertakan /graph/ dan /id/graph/")
+css_text = (pub / "assets" / "css" / "style.css").read_text(encoding="utf-8")
+ok("--nav-p" in css_text and "--hero-p" in css_text, "CSS variabel scroll fluid --nav-p & --hero-p ada")
+ok("text-align: justify" in css_text and "hyphens: auto" in css_text,
+   "CSS article prose justify + hyphens: auto terpasang")
 
 print(f"\n{n} asersi lolos.")

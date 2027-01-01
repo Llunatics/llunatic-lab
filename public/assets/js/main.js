@@ -51,7 +51,7 @@
   function syncScroll() {
     rafPending = false;
     var y = window.scrollY || window.pageYOffset || root.scrollTop || 0;
-    if (nav) nav.classList.toggle("is-scrolled", y > 12);
+    if (nav) nav.classList.toggle("is-scrolled", y > 24);
     if (backTop) backTop.classList.toggle("is-visible", y > 320);
     if (prog) {
       var max;
@@ -312,77 +312,123 @@
     window.setInterval(tickClock, 1000);
   }
 
-  /* ---------- live hero terminal typing ---------- */
+  /* ---------- interactive hero terminal (tabs + typing + cursor) ---------- */
   var heroTerm = document.querySelector(".hero-term");
   if (heroTerm) {
     var cmdEl = heroTerm.querySelector("[data-term-cmd]");
+    var promptEl = heroTerm.querySelector("[data-term-prompt]");
     var outEl = heroTerm.querySelector("[data-term-out]");
+    var panelEl = heroTerm.querySelector("[role='tabpanel']");
     var dataEl = heroTerm.querySelector(".term-data");
-    var cmds = [];
+    var tabButtons = Array.prototype.slice.call(heroTerm.querySelectorAll("[data-term-tab]"));
+    var tabs = [];
     if (dataEl) {
-      try { cmds = JSON.parse(dataEl.textContent || "[]"); } catch (e) { cmds = []; }
+      try { tabs = JSON.parse(dataEl.textContent || "[]"); } catch (e) { tabs = []; }
     }
-    if (reduceMotion || !cmdEl || !outEl || !cmds.length) {
+    var tabMap = {};
+    tabs.forEach(function (t) { tabMap[t.id] = t; });
+
+    var termTimer = null;
+    var activeTabId = tabs.length ? tabs[0].id : "";
+
+    function renderOut(lines, animate) {
+      if (!outEl) return;
+      outEl.textContent = "";
+      (lines || []).forEach(function (entry, idx) {
+        var row = document.createElement("div");
+        var text = typeof entry === "string" ? entry : (entry.text || "");
+        var tone = typeof entry === "string" ? "normal" : (entry.tone || "normal");
+        row.className = "term-out-row tone-" + tone + (animate ? " is-new" : "");
+        row.textContent = text;
+        if (animate) row.style.animationDelay = (idx * 50) + "ms";
+        outEl.appendChild(row);
+      });
+    }
+
+    function setActiveTabUI(id) {
+      activeTabId = id;
+      heroTerm.setAttribute("data-term-active", id);
+      tabButtons.forEach(function (btn) {
+        var selected = btn.getAttribute("data-term-tab") === id;
+        btn.classList.toggle("is-active", selected);
+        btn.setAttribute("aria-selected", selected ? "true" : "false");
+        btn.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+      if (panelEl) panelEl.setAttribute("aria-labelledby", "term-tab-" + id);
+    }
+
+    function scheduleTerm(fn, ms) {
+      clearTimeout(termTimer);
+      termTimer = window.setTimeout(function () {
+        if (document.visibilityState === "hidden") {
+          scheduleTerm(fn, 400);
+          return;
+        }
+        fn();
+      }, ms);
+    }
+
+    function showTab(id, animate) {
+      var item = tabMap[id] || tabs[0];
+      if (!item || !cmdEl || !outEl) return;
+      clearTimeout(termTimer);
+      setActiveTabUI(item.id);
+      if (promptEl && item.prompt) promptEl.textContent = item.prompt;
+
+      if (reduceMotion || !animate) {
+        cmdEl.textContent = item.cmd || "";
+        renderOut(item.out || [], false);
+        heroTerm.setAttribute("data-term-state", reduceMotion ? "static" : "showing");
+        return;
+      }
+
+      var cmdText = item.cmd || "";
+      outEl.textContent = "";
+      cmdEl.textContent = "";
+      heroTerm.setAttribute("data-term-state", "typing");
+
+      function step(pos) {
+        cmdEl.textContent = cmdText.slice(0, pos);
+        if (pos < cmdText.length) {
+          var delay = 22 + ((pos * 13) % 18);
+          scheduleTerm(function () { step(pos + 1); }, delay);
+        } else {
+          scheduleTerm(function () {
+            heroTerm.setAttribute("data-term-state", "showing");
+            renderOut(item.out || [], true);
+          }, 130);
+        }
+      }
+      step(1);
+    }
+
+    tabButtons.forEach(function (btn, idx) {
+      btn.addEventListener("click", function () {
+        showTab(btn.getAttribute("data-term-tab"), !reduceMotion);
+      });
+      btn.addEventListener("keydown", function (e) {
+        var nextIdx = -1;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = tabButtons.length - 1;
+        if (nextIdx !== -1) {
+          e.preventDefault();
+          tabButtons[nextIdx].focus();
+          showTab(tabButtons[nextIdx].getAttribute("data-term-tab"), !reduceMotion);
+        }
+      });
+    });
+
+    if (reduceMotion || !cmdEl || !outEl || !tabs.length) {
       heroTerm.classList.add("is-static");
       heroTerm.setAttribute("data-term-state", "static");
+      if (tabs.length) setActiveTabUI(tabs[0].id);
     } else {
-      var cmdIdx = 0;
-      var termTimer = null;
-
-      function renderOut(lines) {
-        outEl.textContent = "";
-        lines.forEach(function (line, idx) {
-          var row = document.createElement("div");
-          row.className = "term-out-row is-new";
-          row.textContent = line;
-          row.style.animationDelay = (idx * 55) + "ms";
-          outEl.appendChild(row);
-        });
-      }
-
-      function schedule(fn, ms) {
-        clearTimeout(termTimer);
-        termTimer = window.setTimeout(function () {
-          if (document.visibilityState === "hidden") {
-            schedule(fn, 600);
-            return;
-          }
-          fn();
-        }, ms);
-      }
-
-      function typeCommand(item, pos) {
-        heroTerm.setAttribute("data-term-state", "typing");
-        cmdEl.textContent = item.cmd.slice(0, pos);
-        if (pos < item.cmd.length) {
-          var jitter = 42 + ((pos * 17) % 28);
-          schedule(function () { typeCommand(item, pos + 1); }, jitter);
-        } else {
-          schedule(function () {
-            heroTerm.setAttribute("data-term-state", "showing");
-            renderOut(item.out || []);
-            schedule(function () { eraseCommand(item.cmd, item.cmd.length); }, 2500);
-          }, 160);
-        }
-      }
-
-      function eraseCommand(text, pos) {
-        heroTerm.setAttribute("data-term-state", "erasing");
-        if (pos > 0) {
-          cmdEl.textContent = text.slice(0, pos - 1);
-          schedule(function () { eraseCommand(text, pos - 1); }, 24);
-        } else {
-          outEl.textContent = "";
-          cmdIdx = (cmdIdx + 1) % cmds.length;
-          schedule(function () { typeCommand(cmds[cmdIdx], 1); }, 200);
-        }
-      }
-
-      schedule(function () {
-        outEl.textContent = "";
-        cmdEl.textContent = "";
-        typeCommand(cmds[0], 1);
-      }, 420);
+      setActiveTabUI(tabs[0].id);
+      scheduleTerm(function () {
+        showTab(tabs[0].id, true);
+      }, 260);
     }
   }
 

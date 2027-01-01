@@ -150,8 +150,11 @@ home = (pub / "index.html").read_text(encoding="utf-8")
 ok(home.count('class="index-row rv"') >= 12, "beranda minimal 12 index-row terbaru")
 ok('class="topic-list"' in home and 'class="chip"' not in home, "topics sebagai daftar teks tanpa chip pill")
 ok('class="cat-grid"' in home and 'class="cat-group rv"' in home, "arsip per kategori tampil di beranda")
-ok('class="hero-term' in home and 'data-clock' in home and 'data-term-cmd' in home and 'ls entries/' in home,
-   "hero terminal hidup dengan clock dan perintah nyata terpasang")
+ok('class="hero-term' in home and 'data-clock' in home and 'data-term-cmd' in home
+   and 'data-term-tab="recon"' in home and 'data-term-tab="scan"' in home and 'data-term-tab="logs"' in home,
+   "hero terminal dengan tab recon/scan/logs, clock, dan perintah shell terpasang")
+ok('class="is-home"' in home and 'class="hero hero-landing"' in home,
+   "beranda memakai layout landing 100svh dan body.is-home")
 ok("published 3" not in home.lower() and "terbit 3" not in home.lower(), "tidak ada teks filler cadence di beranda EN")
 # LB18: lastmod artikel di sitemap = tanggal artikel itu sendiri
 _dates = {build.parse_md(md)["slug"]: build.parse_md(md)["date"] for md in p.glob("*.md") if not md.name.endswith(".id.md")}
@@ -167,7 +170,7 @@ ok("TidakAda" in x and "halo" in x, "istilah tak dikenal tetap teks")
 
 # --- polish-blueprint Phase 3: shell, lang-toggle, template tokens ---
 leaked = [f for f in pub.rglob("*.html")
-          if re.search(r"\{\{(?:s:|title\}\}|description\}\}|content\}\}|extra_head\}\})",
+          if re.search(r"\{\{(?:s:|title\}\}|description\}\}|content\}\}|extra_head\}\}|body_class\}\})",
                        f.read_text(encoding="utf-8"))]
 ok(not leaked, "tidak ada token template {{s:...}} bocor di public/*.html")
 ok('class="lang-toggle" href="/id/"' in home, "home EN punya lang-toggle ke /id/")

@@ -52,11 +52,11 @@ S = {
     "search_empty": "No matching entries.",
     "foot_tag": "Independent security research & field notes",
     "hero_path": "llunatic-lab // index",
-    "term_label": "Live lab terminal",
-    "term_session": "tty0 // session: live",
-    "term_whoami": "independent security research & field notes",
-    "term_status_line": "tty0  read-only  //  en · id",
-    "term_glossary_line": "glossary: inline  //  feed: /rss.xml",
+    "term_label": "Interactive lab terminal",
+    "term_session": "tty0 // lab",
+    "term_note": "static sample · click tabs",
+    "hero_scroll": "Scroll to entries",
+    "hero_cta_archive": "Full archive",
     "hero_h1": "Security <em>notes</em> for those who refuse to be the <em>next victim.</em>",
     "lede": ("Threat intel, hands-on tutorials, and case breakdowns. "
              "Technical terms carry inline definitions — <strong>hover</strong> "
@@ -97,11 +97,11 @@ S = {
     "search_empty": "Tidak ada entri yang cocok.",
     "foot_tag": "Riset keamanan independen & catatan teknis",
     "hero_path": "llunatic-lab // indeks",
-    "term_label": "Terminal lab langsung",
-    "term_session": "tty0 // sesi: aktif",
-    "term_whoami": "riset keamanan independen & catatan teknis",
-    "term_status_line": "tty0  read-only  //  id · en",
-    "term_glossary_line": "glosarium: inline  //  umpan: /id/rss.xml",
+    "term_label": "Terminal lab interaktif",
+    "term_session": "tty0 // lab",
+    "term_note": "contoh statis · klik tab",
+    "hero_scroll": "Gulir ke tulisan",
+    "hero_cta_archive": "Semua arsip",
     "hero_h1": "Catatan <em>keamanan</em> untuk yang tidak mau jadi korban <em>berikutnya.</em>",
     "lede": ("Threat intel, tutorial praktis, dan bedah kasus keamanan siber. "
              "Istilah teknis dilengkapi definisi — <strong>arahkan kursor</strong> "
@@ -329,7 +329,7 @@ def md_to_html(body, glossary, lang):
     return "\n".join(out), toc
 
 # ---------------- templates ----------------
-def page(title, desc, content, lang, lang_url=None, extra=""):
+def page(title, desc, content, lang, lang_url=None, extra="", body_class=""):
     t = (TEMPLATES / "base.html").read_text(encoding="utf-8")
     st = dict(S[lang])
     st["nav_archive_url"] = f"/{pfx(lang)}arsip/"
@@ -343,7 +343,8 @@ def page(title, desc, content, lang, lang_url=None, extra=""):
     t = (t.replace("{{title}}", html.escape(title))
           .replace("{{description}}", html.escape(desc))
           .replace("{{content}}", content)
-          .replace("{{extra_head}}", extra + hreflang))
+          .replace("{{extra_head}}", extra + hreflang)
+          .replace("{{body_class}}", html.escape(body_class)))
     for k, v in st.items():
         t = t.replace("{{s:" + k + "}}", v)
     if lang_url:
@@ -490,67 +491,101 @@ def main():
         )
         cat_archive = category_archive_html(arts, lang)
         latest_date = tgl_short(lang, arts[0]["date"]) if arts else ""
-        recent_entries = [
-            f"{a['date']}  {a['slug']}" for a in arts[:3]
+        term_tabs = [
+            {
+                "id": "recon",
+                "label": "recon",
+                "prompt": "kou@lab:~$",
+                "cmd": "subfinder -d target.lab | httpx -sc",
+                "out": [
+                    {"text": "https://api.target.lab   [200]  v2-gateway", "tone": "ok"},
+                    {"text": "https://auth.target.lab  [302]  sso-portal", "tone": "normal"},
+                    {"text": "https://dev.target.lab   [403]  nginx/1.26", "tone": "warn"},
+                    {"text": "https://cdn.target.lab   [200]  edge-cache", "tone": "ok"},
+                    {"text": "# 4 live hosts · 1 tls mismatch · 0.8s", "tone": "dim"},
+                ],
+            },
+            {
+                "id": "scan",
+                "label": "scan",
+                "prompt": "kou@lab:~$",
+                "cmd": "nuclei -l hosts.txt -t cves/2026/",
+                "out": [
+                    {"text": "[high]   middleware-bypass   dev.target.lab", "tone": "warn"},
+                    {"text": "[medium] metrics-exposed     api.target.lab", "tone": "ok"},
+                    {"text": "[info]   tls-cert-expiry     auth.target.lab", "tone": "normal"},
+                    {"text": "[info]   csp-header-missing  cdn.target.lab", "tone": "normal"},
+                    {"text": "# 2 findings · 0 false positives · 412 tmpl", "tone": "dim"},
+                ],
+            },
+            {
+                "id": "logs",
+                "label": "logs",
+                "prompt": "kou@lab:~$",
+                "cmd": "tail -n 4 /var/log/lab/audit.log",
+                "out": [
+                    {"text": "01:14:02  POST /oauth/token  401  198.51.100.42", "tone": "warn"},
+                    {"text": "01:14:09  GET  /.git/HEAD    404  203.0.113.19", "tone": "normal"},
+                    {"text": "01:14:15  GET  /api/health   200  10.24.0.8", "tone": "ok"},
+                    {"text": "01:14:21  SSH  invalid-user  403  192.0.2.77", "tone": "warn"},
+                    {"text": "# stream: read-only · filter: anomaly · 4 rows", "tone": "dim"},
+                ],
+            },
         ]
-        term_commands = [
-            {
-                "cmd": "whoami",
-                "out": [
-                    "kou@llunatic-lab",
-                    st["term_whoami"],
-                ],
-            },
-            {
-                "cmd": "ls entries/",
-                "out": recent_entries,
-            },
-            {
-                "cmd": "ls categories/",
-                "out": [
-                    "/threat-intel  /hands-on  /tools",
-                    "/case-breakdown  /concept  /cve",
-                ],
-            },
-            {
-                "cmd": "cat .session",
-                "out": [
-                    st["term_status_line"],
-                    st["term_glossary_line"],
-                ],
-            },
-        ]
-        term_json = json.dumps(term_commands, ensure_ascii=False).replace("</", "<\\/")
+        term_json = json.dumps(term_tabs, ensure_ascii=False).replace("</", "<\\/")
+        tab_buttons = "".join(
+            f'<button type="button" class="term-tab{" is-active" if idx == 0 else ""}" '
+            f'role="tab" id="term-tab-{tab["id"]}" aria-selected="{"true" if idx == 0 else "false"}" '
+            f'aria-controls="term-panel" data-term-tab="{tab["id"]}">{tab["label"]}</button>'
+            for idx, tab in enumerate(term_tabs)
+        )
         default_term_out = "".join(
-            f'<div class="term-out-row">{html.escape(line)}</div>'
-            for line in term_commands[0]["out"]
+            f'<div class="term-out-row tone-{html.escape(line["tone"])}">{html.escape(line["text"])}</div>'
+            for line in term_tabs[0]["out"]
         )
         home = f"""
-        <section class="hero"><div class="wrap">
-          <div class="hero-grid">
-            <div class="hero-main">
-              <div class="hero-path hero-in" style="--d:0ms"><span>{st['hero_path']}</span><span class="sep" aria-hidden="true">/</span><span>{latest_date}</span></div>
-              <h1 class="hero-in" style="--d:70ms">{st['hero_h1']}</h1>
-              <p class="lede hero-in" style="--d:140ms">{st['lede']}</p>
+        <section class="hero hero-landing">
+          <div class="hero-stage">
+            <div class="wrap">
+              <div class="hero-grid">
+                <div class="hero-main">
+                  <div class="hero-path hero-in" style="--d:0ms"><span>{st['hero_path']}</span><span class="sep" aria-hidden="true">/</span><span>{latest_date}</span><span class="sep" aria-hidden="true">·</span><span>{len(arts):02d} {st['about_s1'].lower()}</span></div>
+                  <h1 class="hero-in" style="--d:70ms">{st['hero_h1']}</h1>
+                  <p class="lede hero-in" style="--d:140ms">{st['lede']}</p>
+                  <div class="hero-actions hero-in" style="--d:200ms">
+                    <a class="hero-scroll-link" href="#latest"><span>{st['hero_scroll']}</span><span class="scroll-arrow" aria-hidden="true">↓</span></a>
+                    <span class="sep" aria-hidden="true">/</span>
+                    <a class="hero-meta-link" href="/{pfx(lang)}arsip/">{st['hero_cta_archive']} →</a>
+                  </div>
+                </div>
+                <aside class="hero-term hero-in" style="--d:180ms" aria-label="{st['term_label']}">
+                  <div class="term-bar">
+                    <div class="term-tabs" role="tablist" aria-label="{st['term_label']}">{tab_buttons}</div>
+                    <div class="term-meta">
+                      <span class="session-dot" aria-hidden="true"></span>
+                      <span class="term-clock" data-clock>--:--:--</span>
+                    </div>
+                  </div>
+                  <div class="term-body" id="term-panel" role="tabpanel" aria-labelledby="term-tab-recon">
+                    <div class="term-line">
+                      <span class="term-prompt" data-term-prompt aria-hidden="true">{html.escape(term_tabs[0]['prompt'])}</span>
+                      <span class="term-cmd" data-term-cmd>{html.escape(term_tabs[0]['cmd'])}</span><span class="term-cursor" aria-hidden="true"></span>
+                    </div>
+                    <div class="term-out" data-term-out aria-live="polite">{default_term_out}</div>
+                  </div>
+                  <div class="term-foot">
+                    <span>{st['term_session']}</span>
+                    <span>{st['term_note']}</span>
+                  </div>
+                  <script type="application/json" class="term-data">{term_json}</script>
+                </aside>
+              </div>
             </div>
-            <aside class="hero-term hero-in" style="--d:190ms" aria-label="{st['term_label']}">
-              <div class="term-status">
-                <span class="term-session"><span class="session-dot" aria-hidden="true"></span><span>{st['term_session']}</span></span>
-                <span class="term-clock" data-clock>--:--:--</span>
-              </div>
-              <div class="term-line">
-                <span class="term-prompt" aria-hidden="true">kou@lab:~$</span>
-                <span class="term-cmd" data-term-cmd>{html.escape(term_commands[0]['cmd'])}</span><span class="term-cursor" aria-hidden="true"></span>
-              </div>
-              <div class="term-out" data-term-out aria-live="off">{default_term_out}</div>
-              <script type="application/json" class="term-data">{term_json}</script>
-            </aside>
           </div>
-        </div>
-        <div class="ticker hero-in" style="--d:250ms" role="region" aria-label="{st['latest']}"><div class="ticker-track">{ticker_items}</div></div>
+          <div class="ticker hero-in" style="--d:260ms" role="region" aria-label="{st['latest']}"><div class="ticker-track">{ticker_items}</div></div>
         </section>
 
-        <section class="home-section"><div class="wrap">
+        <section id="latest" class="home-section home-first-section"><div class="wrap">
           <div class="sec-head rv">
             <h2><span class="idx">01</span>{st['latest']}</h2>
             <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a>
@@ -577,7 +612,7 @@ def main():
         page._cur = f"/{pfx(lang)}"
         (pre / "index.html").write_text(
             page(st["home_title"], st["home_desc"], home, lang,
-                 lang_url=f"/{'id/' if lang == 'en' else ''}"), encoding="utf-8")
+                 lang_url=f"/{'id/' if lang == 'en' else ''}", body_class="is-home"), encoding="utf-8")
 
         # ---- article pages ----
         for idx, slug in enumerate([s for s in slugs if lang in pairs[s]]):

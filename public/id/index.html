@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/">
 </head>
-<body>
+<body class="is-home">
 <a class="skip-link" href="#main-content">Langsung ke konten</a>
 <div class="progress" aria-hidden="true"></div>
 
@@ -35,31 +35,48 @@
 
 <main id="main-content">
 
-        <section class="hero"><div class="wrap">
-          <div class="hero-grid">
-            <div class="hero-main">
-              <div class="hero-path hero-in" style="--d:0ms"><span>llunatic-lab // indeks</span><span class="sep" aria-hidden="true">/</span><span>01 Jan 2027</span></div>
-              <h1 class="hero-in" style="--d:70ms">Catatan <em>keamanan</em> untuk yang tidak mau jadi korban <em>berikutnya.</em></h1>
-              <p class="lede hero-in" style="--d:140ms">Threat intel, tutorial praktis, dan bedah kasus keamanan siber. Istilah teknis dilengkapi definisi — <strong>arahkan kursor</strong> atau ketuk kata bergaris titik.</p>
+        <section class="hero hero-landing">
+          <div class="hero-stage">
+            <div class="wrap">
+              <div class="hero-grid">
+                <div class="hero-main">
+                  <div class="hero-path hero-in" style="--d:0ms"><span>llunatic-lab // indeks</span><span class="sep" aria-hidden="true">/</span><span>01 Jan 2027</span><span class="sep" aria-hidden="true">·</span><span>52 tulisan</span></div>
+                  <h1 class="hero-in" style="--d:70ms">Catatan <em>keamanan</em> untuk yang tidak mau jadi korban <em>berikutnya.</em></h1>
+                  <p class="lede hero-in" style="--d:140ms">Threat intel, tutorial praktis, dan bedah kasus keamanan siber. Istilah teknis dilengkapi definisi — <strong>arahkan kursor</strong> atau ketuk kata bergaris titik.</p>
+                  <div class="hero-actions hero-in" style="--d:200ms">
+                    <a class="hero-scroll-link" href="#latest"><span>Gulir ke tulisan</span><span class="scroll-arrow" aria-hidden="true">↓</span></a>
+                    <span class="sep" aria-hidden="true">/</span>
+                    <a class="hero-meta-link" href="/id/arsip/">Semua arsip →</a>
+                  </div>
+                </div>
+                <aside class="hero-term hero-in" style="--d:180ms" aria-label="Terminal lab interaktif">
+                  <div class="term-bar">
+                    <div class="term-tabs" role="tablist" aria-label="Terminal lab interaktif"><button type="button" class="term-tab is-active" role="tab" id="term-tab-recon" aria-selected="true" aria-controls="term-panel" data-term-tab="recon">recon</button><button type="button" class="term-tab" role="tab" id="term-tab-scan" aria-selected="false" aria-controls="term-panel" data-term-tab="scan">scan</button><button type="button" class="term-tab" role="tab" id="term-tab-logs" aria-selected="false" aria-controls="term-panel" data-term-tab="logs">logs</button></div>
+                    <div class="term-meta">
+                      <span class="session-dot" aria-hidden="true"></span>
+                      <span class="term-clock" data-clock>--:--:--</span>
+                    </div>
+                  </div>
+                  <div class="term-body" id="term-panel" role="tabpanel" aria-labelledby="term-tab-recon">
+                    <div class="term-line">
+                      <span class="term-prompt" data-term-prompt aria-hidden="true">kou@lab:~$</span>
+                      <span class="term-cmd" data-term-cmd>subfinder -d target.lab | httpx -sc</span><span class="term-cursor" aria-hidden="true"></span>
+                    </div>
+                    <div class="term-out" data-term-out aria-live="polite"><div class="term-out-row tone-ok">https://api.target.lab   [200]  v2-gateway</div><div class="term-out-row tone-normal">https://auth.target.lab  [302]  sso-portal</div><div class="term-out-row tone-warn">https://dev.target.lab   [403]  nginx/1.26</div><div class="term-out-row tone-ok">https://cdn.target.lab   [200]  edge-cache</div><div class="term-out-row tone-dim"># 4 live hosts · 1 tls mismatch · 0.8s</div></div>
+                  </div>
+                  <div class="term-foot">
+                    <span>tty0 // lab</span>
+                    <span>contoh statis · klik tab</span>
+                  </div>
+                  <script type="application/json" class="term-data">[{"id": "recon", "label": "recon", "prompt": "kou@lab:~$", "cmd": "subfinder -d target.lab | httpx -sc", "out": [{"text": "https://api.target.lab   [200]  v2-gateway", "tone": "ok"}, {"text": "https://auth.target.lab  [302]  sso-portal", "tone": "normal"}, {"text": "https://dev.target.lab   [403]  nginx/1.26", "tone": "warn"}, {"text": "https://cdn.target.lab   [200]  edge-cache", "tone": "ok"}, {"text": "# 4 live hosts · 1 tls mismatch · 0.8s", "tone": "dim"}]}, {"id": "scan", "label": "scan", "prompt": "kou@lab:~$", "cmd": "nuclei -l hosts.txt -t cves/2026/", "out": [{"text": "[high]   middleware-bypass   dev.target.lab", "tone": "warn"}, {"text": "[medium] metrics-exposed     api.target.lab", "tone": "ok"}, {"text": "[info]   tls-cert-expiry     auth.target.lab", "tone": "normal"}, {"text": "[info]   csp-header-missing  cdn.target.lab", "tone": "normal"}, {"text": "# 2 findings · 0 false positives · 412 tmpl", "tone": "dim"}]}, {"id": "logs", "label": "logs", "prompt": "kou@lab:~$", "cmd": "tail -n 4 /var/log/lab/audit.log", "out": [{"text": "01:14:02  POST /oauth/token  401  198.51.100.42", "tone": "warn"}, {"text": "01:14:09  GET  /.git/HEAD    404  203.0.113.19", "tone": "normal"}, {"text": "01:14:15  GET  /api/health   200  10.24.0.8", "tone": "ok"}, {"text": "01:14:21  SSH  invalid-user  403  192.0.2.77", "tone": "warn"}, {"text": "# stream: read-only · filter: anomaly · 4 rows", "tone": "dim"}]}]</script>
+                </aside>
+              </div>
             </div>
-            <aside class="hero-term hero-in" style="--d:190ms" aria-label="Terminal lab langsung">
-              <div class="term-status">
-                <span class="term-session"><span class="session-dot" aria-hidden="true"></span><span>tty0 // sesi: aktif</span></span>
-                <span class="term-clock" data-clock>--:--:--</span>
-              </div>
-              <div class="term-line">
-                <span class="term-prompt" aria-hidden="true">kou@lab:~$</span>
-                <span class="term-cmd" data-term-cmd>whoami</span><span class="term-cursor" aria-hidden="true"></span>
-              </div>
-              <div class="term-out" data-term-out aria-live="off"><div class="term-out-row">kou@llunatic-lab</div><div class="term-out-row">riset keamanan independen &amp; catatan teknis</div></div>
-              <script type="application/json" class="term-data">[{"cmd": "whoami", "out": ["kou@llunatic-lab", "riset keamanan independen & catatan teknis"]}, {"cmd": "ls entries/", "out": ["2027-01-01  glibhit-glibc-output-charset-cve-2026-136270", "2026-12-30  halo2shell-halopsa-cve-2026-160777", "2026-12-28  xmlseclibs-empty-hmac-key-signature-forgery"]}, {"cmd": "ls categories/", "out": ["/threat-intel  /hands-on  /tools", "/case-breakdown  /concept  /cve"]}, {"cmd": "cat .session", "out": ["tty0  read-only  //  id · en", "glosarium: inline  //  umpan: /id/rss.xml"]}]</script>
-            </aside>
           </div>
-        </div>
-        <div class="ticker hero-in" style="--d:250ms" role="region" aria-label="Tulisan terbaru"><div class="ticker-track"><a class="ticker-item" href="/id/artikel/glibhit-glibc-output-charset-cve-2026-136270/">glib*hit: Bug glibc Berusia 26 Tahun yang Mengubah Terjemahan Jadi Root</a><a class="ticker-item" href="/id/artikel/halo2shell-halopsa-cve-2026-160777/">Halo2Shell: Flag Slack Mengubah Tiket Anonim Jadi SYSTEM</a><a class="ticker-item" href="/id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/">Ditandatangani dengan Ketiadaan: Bagaimana HMAC Key Kosong Memalsukan XML Signature</a><a class="ticker-item" href="/id/artikel/adminer-login-page-rce-nul-byte-audit/">Halaman Login-nya yang Jadi Exploit: Audit Adminer Setelah RCE NUL Byte 9.8</a><a class="ticker-item" href="/id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/">Rotasi Secret-nya, Penyusupnya Tetap Tinggal: Storm-3429 dan Breach Ivanti ITSM</a><a class="ticker-item" href="/id/artikel/openhack-2-1-pentest-reproduction-gate/">OpenHack 2.1: AI Pentester yang Harus Membuktikan Dua Kali</a><a class="ticker-item" href="/id/artikel/popup-maker-poisoned-notice-feed/">Jangan Buka wp-admin: Feed Notifikasi Popup Maker yang Diracuni Memasang Backdoor</a><a class="ticker-item" href="/id/artikel/nextjs-middleware-bypass-cve-2025-29927-audit/">Satu Header Melewati Gerbang Login: Audit Hands-On Bypass Middleware Next.js</a><a class="ticker-item" href="/id/artikel/cisco-asa-ftd-cve-2026-131524-silent-fix/">Diperbaiki September, Dieksploitasi November: Celah VPN ASA/FTD Cisco yang Diam-Diam Ditambal</a><a class="ticker-item" href="/id/artikel/operation-dystopia-akira-ransomware-takedown/">Operation Dystopia: Polisi Mengambil 300 Server Akira, Bukan Bisnisnya</a></div></div>
+          <div class="ticker hero-in" style="--d:260ms" role="region" aria-label="Tulisan terbaru"><div class="ticker-track"><a class="ticker-item" href="/id/artikel/glibhit-glibc-output-charset-cve-2026-136270/">glib*hit: Bug glibc Berusia 26 Tahun yang Mengubah Terjemahan Jadi Root</a><a class="ticker-item" href="/id/artikel/halo2shell-halopsa-cve-2026-160777/">Halo2Shell: Flag Slack Mengubah Tiket Anonim Jadi SYSTEM</a><a class="ticker-item" href="/id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/">Ditandatangani dengan Ketiadaan: Bagaimana HMAC Key Kosong Memalsukan XML Signature</a><a class="ticker-item" href="/id/artikel/adminer-login-page-rce-nul-byte-audit/">Halaman Login-nya yang Jadi Exploit: Audit Adminer Setelah RCE NUL Byte 9.8</a><a class="ticker-item" href="/id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/">Rotasi Secret-nya, Penyusupnya Tetap Tinggal: Storm-3429 dan Breach Ivanti ITSM</a><a class="ticker-item" href="/id/artikel/openhack-2-1-pentest-reproduction-gate/">OpenHack 2.1: AI Pentester yang Harus Membuktikan Dua Kali</a><a class="ticker-item" href="/id/artikel/popup-maker-poisoned-notice-feed/">Jangan Buka wp-admin: Feed Notifikasi Popup Maker yang Diracuni Memasang Backdoor</a><a class="ticker-item" href="/id/artikel/nextjs-middleware-bypass-cve-2025-29927-audit/">Satu Header Melewati Gerbang Login: Audit Hands-On Bypass Middleware Next.js</a><a class="ticker-item" href="/id/artikel/cisco-asa-ftd-cve-2026-131524-silent-fix/">Diperbaiki September, Dieksploitasi November: Celah VPN ASA/FTD Cisco yang Diam-Diam Ditambal</a><a class="ticker-item" href="/id/artikel/operation-dystopia-akira-ransomware-takedown/">Operation Dystopia: Polisi Mengambil 300 Server Akira, Bukan Bisnisnya</a></div></div>
         </section>
 
-        <section class="home-section"><div class="wrap">
+        <section id="latest" class="home-section home-first-section"><div class="wrap">
           <div class="sec-head rv">
             <h2><span class="idx">01</span>Tulisan terbaru</h2>
             <a class="more" href="/id/arsip/">Semua arsip →</a>

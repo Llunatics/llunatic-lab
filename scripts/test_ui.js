@@ -44,8 +44,21 @@ class LocalResources extends ResourceLoader {
   const clockEl = document.querySelector("[data-clock]");
   ok(clockEl !== null && /\d{2}:\d{2}:\d{2}/.test(clockEl.textContent), "jam lokal live terformat HH:MM:SS");
   const heroTerm = document.querySelector(".hero-term");
-  ok(heroTerm !== null && ["typing", "showing", "erasing"].includes(heroTerm.getAttribute("data-term-state")),
+  ok(heroTerm !== null && ["typing", "showing"].includes(heroTerm.getAttribute("data-term-state")),
     "hero terminal hidup berjalan");
+  const termTabs = document.querySelectorAll("[data-term-tab]");
+  ok(termTabs.length === 3 && [...termTabs].map(b => b.getAttribute("data-term-tab")).join(",") === "recon,scan,logs",
+    "terminal memiliki tab recon, scan, logs");
+  const scanTab = document.querySelector('[data-term-tab="scan"]');
+  scanTab.click();
+  ok(scanTab.getAttribute("aria-selected") === "true" && heroTerm.getAttribute("data-term-active") === "scan",
+    "klik tab scan mengaktifkan tab scan");
+  ok(heroTerm.getAttribute("data-term-state") === "typing", "klik tab memicu animasi mengetik");
+  const logsTab = document.querySelector('[data-term-tab="logs"]');
+  logsTab.click();
+  ok(logsTab.getAttribute("aria-selected") === "true" && heroTerm.getAttribute("data-term-active") === "logs",
+    "klik tab logs mengaktifkan tab logs");
+  ok(document.body.classList.contains("is-home"), "beranda memiliki class is-home");
   document.querySelector(".theme-toggle").click();
   ok(document.documentElement.getAttribute("data-theme") === "light", "toggle -> light");
   ok(win.localStorage.getItem("llunatic-theme") === "light", "tema tersimpan");
@@ -166,6 +179,11 @@ class LocalResources extends ResourceLoader {
   const staticTerm = dom3.window.document.querySelector(".hero-term");
   ok(staticTerm !== null && staticTerm.classList.contains("is-static"),
     "prefers-reduced-motion membekukan animasi typing terminal");
+  const staticLogsTab = dom3.window.document.querySelector('[data-term-tab="logs"]');
+  staticLogsTab.click();
+  ok(staticTerm.getAttribute("data-term-active") === "logs" &&
+     dom3.window.document.querySelector("[data-term-cmd]").textContent.includes("audit.log"),
+    "prefers-reduced-motion tetap mengizinkan ganti tab secara instan");
 
   dom.window.close();
   dom2.window.close();

@@ -20,6 +20,12 @@ MONTHS = {
     "id": ["", "Januari", "Februari", "Maret", "April", "Mei", "Juni",
            "Juli", "Agustus", "September", "Oktober", "November", "Desember"],
 }
+MONTHS_SHORT = {
+    "en": ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "id": ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+           "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+}
 
 S = {
 "en": {
@@ -39,9 +45,11 @@ S = {
              "dotted-underlined words."),
     "stats_articles": "articles", "stats_topics": "topics",
     "stats_freq": "published 3–4× a week",
+    "stats_cadence": "per week", "stats_updated": "Latest entry",
+    "lab_index": "lab.index", "lab_lang": "EN / ID bilingual",
     "latest": "Latest writings", "all_archive": "Full archive →",
     "topics_head": "Topics", "topics_all": "All {n} topics",
-    "min_read": "min read", "article": "Article",
+    "min_read": "min read", "min_short": "min", "article": "Article",
     "prev": "← Previous", "next": "Next →",
     "contents": "Contents",
     "archive_kicker": "Archive", "archive_h1": "All <em>writings.</em>",
@@ -82,9 +90,11 @@ S = {
              "kata bergaris titik-titik. Istilah teknis dibiarkan dalam bahasa Inggris."),
     "stats_articles": "artikel", "stats_topics": "topik",
     "stats_freq": "terbit 3–4× seminggu",
+    "stats_cadence": "per minggu", "stats_updated": "Terbaru",
+    "lab_index": "lab.index", "lab_lang": "Bilingual ID / EN",
     "latest": "Tulisan terbaru", "all_archive": "Semua arsip →",
     "topics_head": "Topik", "topics_all": "Semua {n} topik",
-    "min_read": "mnt baca", "article": "Artikel",
+    "min_read": "mnt baca", "min_short": "mnt", "article": "Artikel",
     "prev": "← Sebelumnya", "next": "Berikutnya →",
     "contents": "Daftar isi",
     "archive_kicker": "Arsip", "archive_h1": "Semua <em>tulisan.</em>",
@@ -145,6 +155,10 @@ def parse_md(path):
 def tgl(lang, d):
     dt = datetime.strptime(d, "%Y-%m-%d")
     return f"{dt.day} {MONTHS[lang][dt.month]} {dt.year}"
+
+def tgl_short(lang, d):
+    dt = datetime.strptime(d, "%Y-%m-%d")
+    return f"{dt.day} {MONTHS_SHORT[lang][dt.month]} {dt.year}"
 
 # ---------------- urls ----------------
 def pfx(lang):
@@ -330,7 +344,13 @@ def tag_links(tags, lang):
 
 def index_row(a, n, lang):
     url = art_url(a["slug"], lang)
-    tags = tag_links(a["tags"], lang)
+    cat = a["tags"][0] if a["tags"] else ""
+    rest_tags = a["tags"][1:] if len(a["tags"]) > 1 else a["tags"]
+    cat_html = (
+        f'<a class="row-cat" href="{tag_url(cat, lang)}">{cat}</a>'
+        if cat else ""
+    )
+    tags = tag_links(rest_tags, lang)
     tags_html = f'<div class="row-tags">{tags}</div>' if tags else ""
     thumb_html = (
         f'<a class="row-thumb" href="{url}" tabindex="-1" aria-hidden="true">'
@@ -338,13 +358,18 @@ def index_row(a, n, lang):
         if a["cover"] else ""
     )
     return f"""<li class="index-row rv">
-      <div class="row-body">
-        <div class="meta"><span class="row-num" aria-hidden="true">{n:02d}</span><span class="meta-sep" aria-hidden="true">·</span><span>{tgl(lang, a['date'])}</span><span aria-hidden="true">·</span><span>{a['mins']} {S[lang]['min_read']}</span></div>
-        <h3><a href="{url}">{html.escape(a['title'])}</a></h3>
-        <p class="excerpt">{html.escape(a['excerpt'])}</p>
-        {tags_html}
+      <div class="row-head">
+        <div class="row-head-left"><span class="row-num" aria-hidden="true">{n:02d}</span>{cat_html}</div>
+        <div class="meta"><span>{tgl_short(lang, a['date'])}</span><span aria-hidden="true">·</span><span>{a['mins']} {S[lang]['min_short']}</span></div>
       </div>
-      {thumb_html}
+      <div class="row-main">
+        <div class="row-body">
+          <h3><a href="{url}">{html.escape(a['title'])}</a></h3>
+          <p class="excerpt">{html.escape(a['excerpt'])}</p>
+        </div>
+        {thumb_html}
+      </div>
+      {tags_html}
     </li>"""
 
 def toc_html(toc, lang):
@@ -414,12 +439,31 @@ def main():
             f'<div class="chips">{more_chips}</div></details>'
             if more_chips else ""
         )
+        latest_date = tgl_short(lang, arts[0]["date"]) if arts else ""
         home = f"""
         <section class="hero"><div class="wrap">
-          <div class="kicker"><span class="dot" aria-hidden="true"></span>{st['kicker_hero']}</div>
-          <h1>{st['hero_h1']}</h1>
-          <p class="lede">{st['lede']}</p>
-          <div class="hero-meta"><span><b>{len(arts)}</b> {st['stats_articles']}</span><span aria-hidden="true">·</span><span><b>{len(all_tags)}</b> {st['stats_topics']}</span><span aria-hidden="true">·</span><span>{st['stats_freq']}</span></div>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="kicker"><span class="dot" aria-hidden="true"></span>{st['kicker_hero']}</div>
+              <h1>{st['hero_h1']}</h1>
+              <p class="lede">{st['lede']}</p>
+            </div>
+            <aside class="lab-panel" aria-label="Lab overview">
+              <div class="lab-panel-head">
+                <span class="lab-id">{st['lab_index']}</span>
+                <span class="lab-date">{latest_date}</span>
+              </div>
+              <div class="lab-stats">
+                <div class="lab-stat"><b>{len(arts)}</b><span>{st['stats_articles']}</span></div>
+                <div class="lab-stat"><b>{len(all_tags)}</b><span>{st['stats_topics']}</span></div>
+                <div class="lab-stat"><b>3–4×</b><span>{st['stats_cadence']}</span></div>
+              </div>
+              <div class="lab-panel-foot">
+                <span>{st['lab_lang']}</span>
+                <a href="/{pfx(lang)}arsip/">{st['all_archive']}</a>
+              </div>
+            </aside>
+          </div>
         </div>
         <div class="ticker" role="region" aria-label="{st['latest']}"><div class="ticker-track">{ticker_items}</div></div>
         </section>

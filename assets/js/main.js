@@ -24,14 +24,6 @@
     });
   });
 
-  /* ---------- reveal on scroll ---------- */
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-    });
-  }, { threshold: 0.08 });
-  document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
-
   /* ---------- reading progress ---------- */
   var prog = document.querySelector(".progress");
   if (prog) {
@@ -68,17 +60,24 @@
     var lang = (code.className.match(/language-(\w+)/) || [null, "code"])[1];
     var head = document.createElement("div");
     head.className = "code-head";
-    head.innerHTML = '<span class="dots"><i></i><i></i><i></i></span><span>' + lang + '</span>';
+    var label = document.createElement("span");
+    label.textContent = lang;
+    head.appendChild(label);
     var btn = document.createElement("button");
     btn.className = "copy-btn";
-    btn.textContent = "copy";
+    btn.textContent = "Copy";
     btn.addEventListener("click", function () {
       navigator.clipboard.writeText(code.innerText).then(function () {
-        btn.textContent = "copied ✓";
-        setTimeout(function () { btn.textContent = "copy"; }, 1600);
+        btn.classList.remove("is-error");
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1600);
       }).catch(function () {
-        btn.textContent = "copy failed";
-        setTimeout(function () { btn.textContent = "copy"; }, 1600);
+        btn.classList.add("is-error");
+        btn.textContent = "Copy failed";
+        setTimeout(function () {
+          btn.classList.remove("is-error");
+          btn.textContent = "Copy";
+        }, 1600);
       });
     });
     head.appendChild(btn);
@@ -100,6 +99,13 @@
     pop.appendChild(b);
     pop.appendChild(document.createTextNode(def));
     pop.classList.add("show");
+    var isMobile = window.matchMedia && window.matchMedia("(max-width: 639px)").matches;
+    if (isMobile) {
+      pop.style.left = "";
+      pop.style.top = "";
+      pop.style.maxWidth = "";
+      return;
+    }
     var r = anchor.getBoundingClientRect();
     var pw = Math.min(300, window.innerWidth - 32);
     var x = Math.max(16, Math.min(window.innerWidth - pw - 16, r.left + r.width / 2 - pw / 2));
@@ -130,6 +136,16 @@
   });
   pop.addEventListener("mouseenter", function () { clearTimeout(hideTimer); });
   pop.addEventListener("mouseleave", function () { hidePop(); });
+  window.addEventListener("scroll", hidePop, { passive: true });
+  document.addEventListener("pointerdown", function (e) {
+    if (!pop.classList.contains("show")) return;
+    if (!pop.contains(e.target) && !(e.target.closest && e.target.closest(".gterm"))) {
+      hidePop();
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") hidePop();
+  });
 
   /* ---------- search ---------- */
   var overlay = document.querySelector(".search-overlay");
@@ -144,8 +160,18 @@
     setTimeout(function () { input.focus(); }, 60);
     if (!index) {
       var searchUrl = document.documentElement.lang === "id" ? "/id/search.json" : "/search.json";
-      fetch(searchUrl).then(function (r) { return r.json(); })
-        .then(function (j) { index = j; });
+      fetch(searchUrl).then(function (r) {
+        if (r.ok === false) throw new Error("search failed");
+        return r.json();
+      }).then(function (j) { index = j; }).catch(function () {
+        results.textContent = "";
+        var err = document.createElement("div");
+        err.className = "empty is-error";
+        err.textContent = document.documentElement.lang === "id"
+          ? "Gagal memuat indeks pencarian."
+          : "Failed to load search index.";
+        results.appendChild(err);
+      });
     }
   }
   function closeSearch() { overlay.classList.remove("open"); }

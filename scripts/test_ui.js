@@ -87,6 +87,14 @@ const BASE = `http://127.0.0.1:${PORT}`;
     await new Promise(r => setTimeout(r, 100));
     ok(pop.querySelector("img") === null, "definisi jahat tidak jadi elemen");
     ok(pop.textContent.includes("<img src=x"), "definisi jahat tampil sebagai teks");
+    // popover closes on Escape and scroll
+    d2.dispatchEvent(new dom2.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    ok(!pop.classList.contains("show"), "Escape menutup popover");
+    g.dispatchEvent(new dom2.window.Event("mouseenter", { bubbles: true }));
+    await new Promise(r => setTimeout(r, 50));
+    ok(pop.classList.contains("show"), "popover buka lagi sebelum scroll");
+    dom2.window.dispatchEvent(new dom2.window.Event("scroll"));
+    ok(!pop.classList.contains("show"), "scroll menutup popover");
   } else {
     console.log("(skip tooltip: tidak ada .gterm di artikel)");
   }
@@ -95,6 +103,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
   const pres = d2.querySelectorAll("pre");
   ok(pres.length > 0, "artikel punya code block");
   ok(d2.querySelector(".copy-btn") !== null, "tombol copy terpasang");
+  ok(d2.querySelector(".code-head .dots") === null, "tidak ada faux macOS dots di code-head");
   const tocLinks = d2.querySelectorAll(".toc a");
   const ids = [...tocLinks].map(a => a.getAttribute("href").slice(1));
   ok(ids.length > 0 && new Set(ids).size === ids.length, "TOC link unik");

@@ -378,6 +378,7 @@ a.tag[href$="/kev/"]::before {
   z-index: 1000;
 }
 .article-hero { padding: calc(var(--nav-h) + var(--s-10)) 0 0; }
+.article-hero .wrap-narrow > * { max-width: var(--w-prose); }
 .article-hero .cover {
   width: 100%;
   aspect-ratio: 2 / 1;
@@ -470,11 +471,14 @@ a.tag[href$="/kev/"]::before {
 }
 .prose pre {
   background: var(--bg-inset);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-inline: 0;
+  border-radius: 0;
   overflow: hidden;
   margin-top: var(--s-6);
-  max-width: 100%;
+  margin-inline: calc(-1 * var(--gutter));
+  max-width: none;
 }
 .prose p code, .prose li code, .prose td code { overflow-wrap: anywhere; }
 .prose pre .code-head {
@@ -590,6 +594,7 @@ a.tag[href$="/kev/"]::before {
 }
 .toc ol { list-style: none; }
 .toc li { margin-bottom: var(--s-2); line-height: 1.45; }
+.toc li.toc-sub { padding-left: var(--s-3); }
 .toc a {
   display: block;
   font-size: var(--fs-sm);
@@ -782,6 +787,7 @@ footer {
   font-family: var(--font-sans);
   font-size: var(--fs-base);
 }
+.empty.is-error { color: var(--red); }
 
 /* ============ LANG TOGGLE + AUTHOR BOX ============ */
 .lang-toggle {
@@ -812,6 +818,17 @@ footer {
 }
 .author-box p strong { color: var(--fg); font-weight: 500; }
 
+/* Mobile popover bottom-sheet dock (overrides JS inline coords on resize) */
+@media (max-width: 639px) {
+  .gloss-pop {
+    left: var(--s-3) !important;
+    right: var(--s-3);
+    top: auto !important;
+    bottom: calc(var(--s-3) + env(safe-area-inset-bottom));
+    max-width: none !important;
+  }
+}
+
 /* ============ RESPONSIVE (mobile-first) ============ */
 @media (min-width: 640px) {
   :root { --gutter: 24px; }
@@ -819,6 +836,12 @@ footer {
   .nav-about { display: inline-flex; }
   .nav-theme { display: grid; }
   .index-row .excerpt { -webkit-line-clamp: 3; }
+  .prose pre {
+    margin-inline: 0;
+    border-inline: 1px solid var(--border);
+    border-radius: var(--r-md);
+    max-width: 100%;
+  }
   .pager { grid-template-columns: 1fr 1fr; }
   .pager .next { text-align: right; }
   .stat-row { grid-template-columns: repeat(3, 1fr); }
@@ -830,6 +853,7 @@ footer {
     --section-gap: var(--s-24);
   }
   .hero { padding-top: calc(var(--nav-h) + var(--s-24)); }
+  .article-hero { padding-top: calc(var(--nav-h) + var(--s-16)); }
   .index-row { padding: var(--s-8) 0; }
   .article-grid {
     grid-template-columns: minmax(0, var(--w-prose)) var(--w-toc);

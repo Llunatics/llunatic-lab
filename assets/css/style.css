@@ -158,8 +158,8 @@ img { max-width: 100%; display: block; }
   transition: color var(--dur-1) var(--ease);
 }
 .nav-links a:hover { color: var(--fg); }
-.nav-about,
-.nav-theme { display: none; }
+.nav-links .nav-about,
+.nav-links .nav-theme { display: none; }
 
 .icon-btn {
   width: var(--tap);
@@ -826,8 +826,8 @@ footer {
 @media (min-width: 640px) {
   :root { --gutter: 24px; }
   .nav-links { gap: var(--s-4); }
-  .nav-about { display: inline-flex; }
-  .nav-theme { display: grid; }
+  .nav-links .nav-about { display: inline-flex; }
+  .nav-links .nav-theme { display: grid; }
   .index-row .excerpt { -webkit-line-clamp: 3; }
   .prose pre {
     margin-inline: 0;

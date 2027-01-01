@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/node2shell-brotli-patch-audit.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/node2shell-brotli-patch-audit/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/node2shell-brotli-patch-audit/">
 </head>
 <body>
-<div class="progress"></div>
+<a class="skip-link" href="#main-content">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -32,7 +33,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main-content">
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
@@ -97,7 +98,7 @@ grep -rn &quot;fetch(\|brotliDecompress\|createBrotliDecompress&quot; --include=
 <p>Node2Shell bukan vulnerability paling eksotis di Oktober 2026, dan justru karena itulah ia guru yang baik. Tidak ada yang membutuhkannya: bukan zero-day di kodemu, bukan misconfig yang kamu buat, bukan dependency yang kamu pilih dengan buruk. Yang dibutuhkan hanyalah: kamu menjalankan runtime populer, library yang tidak pernah kamu pikirkan men-decompress data yang tidak pernah kamu periksa, dan inventarismu mempercayai string versi yang tidak berubah saat bug diperbaiki. Celah berikutnya dari keluarga ini akan bersembunyi di tempat yang sama: library yang dibundel, decoder transitif, base image yang tidak pernah di-pull ulang.</p>
 <p>Patch runtime-nya. Rebuild image-nya. Restart prosesnya. Lalu periksa — dengan versi yang benar-benar berkata jujur — bahwa kamu sudah melakukannya.</p>
 <hr>
-<p><em>Sources: <a href="https://www.imperva.com/blog/node2shell-from-brotli-data-to-remote-code-execution/">Node2Shell: From Brotli Data to Remote Code Execution (Imperva, October 2026)</a>; <a href="https://thehackernews.com/2026/10/researchers-demonstrate-node2shell-rce.html">Researchers Demonstrate Node2Shell RCE Exploit on Node.js Build (The Hacker News, October 2026)</a>; <a href="https://www.csoonline.com/article/4241027/node2shell-puts-microsoft-and-node-js-on-brotli-patch-duty.html">Node2Shell puts Microsoft and Node.js on Brotli patch duty (CSO Online, October 2026)</a>; <a href="https://cybersecuritynews.com/node2shell-vulnerability/">Node2Shell Vulnerability Actively Exploited in the Wild, CISA Warns (CybersecurityNews, October 2026)</a>; <a href="https://kagesecuritylab.com/intel/node2shell-cve-2026-111497/">Node2Shell (CVE-2026-111497): the Brotli flaw reaching Node.js, Python and beyond (Kage Security Lab, October 2026)</a>.</em></p><div class="author-box"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/gitlab-cve-2026-97229-alpine-ruby-gap/"><span class="dir">← Sebelumnya</span><span class="t">Sudah Di-patch, Sudah Di-upgrade — Masih Rentan: Celah GitLab yang Bersembunyi di Ruby</span></a><a class="next" href="/id/artikel/when-the-editor-is-the-exploit/"><span class="dir">Berikutnya →</span><span class="t">Ketika Editor Itu Sendiri Adalah Exploit: Kenapa Panel Admin Tanpa Autentikasi Sudah Berarti Remote Code Execution</span></a></div></div>
+<p><em>Sources: <a href="https://www.imperva.com/blog/node2shell-from-brotli-data-to-remote-code-execution/">Node2Shell: From Brotli Data to Remote Code Execution (Imperva, October 2026)</a>; <a href="https://thehackernews.com/2026/10/researchers-demonstrate-node2shell-rce.html">Researchers Demonstrate Node2Shell RCE Exploit on Node.js Build (The Hacker News, October 2026)</a>; <a href="https://www.csoonline.com/article/4241027/node2shell-puts-microsoft-and-node-js-on-brotli-patch-duty.html">Node2Shell puts Microsoft and Node.js on Brotli patch duty (CSO Online, October 2026)</a>; <a href="https://cybersecuritynews.com/node2shell-vulnerability/">Node2Shell Vulnerability Actively Exploited in the Wild, CISA Warns (CybersecurityNews, October 2026)</a>; <a href="https://kagesecuritylab.com/intel/node2shell-cve-2026-111497/">Node2Shell (CVE-2026-111497): the Brotli flaw reaching Node.js, Python and beyond (Kage Security Lab, October 2026)</a>.</em></p><div class="author-box rv"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/gitlab-cve-2026-97229-alpine-ruby-gap/"><span class="dir">← Sebelumnya</span><span class="t">Sudah Di-patch, Sudah Di-upgrade — Masih Rentan: Celah GitLab yang Bersembunyi di Ruby</span></a><a class="next" href="/id/artikel/when-the-editor-is-the-exploit/"><span class="dir">Berikutnya →</span><span class="t">Ketika Editor Itu Sendiri Adalah Exploit: Kenapa Panel Admin Tanpa Autentikasi Sudah Berarti Remote Code Execution</span></a></div></div>
                 <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#kenapa-celah-ini-menjangkau-kamu-meski-kamu-tidak-pernah-menyentuh-kompresi">Kenapa celah ini menjangkau kamu meski kamu tidak pernah menyentuh kompresi</a></li><li><a href="#jebakannya-string-versi-berbohong">Jebakannya: string versi berbohong</a></li><li><a href="#latihan-1-inventarisasi-semua-node-js-bukan-cuma-milikmu">Latihan 1: inventarisasi semua Node.js, bukan cuma milikmu</a></li><li><a href="#latihan-2-temukan-jalur-eksposur-di-kodemu">Latihan 2: temukan jalur eksposur di kodemu</a></li><li><a href="#latihan-3-buru-probing-yang-mungkin-sudah-terjadi">Latihan 3: buru probing yang mungkin sudah terjadi</a></li><li><a href="#latihan-4-patch-dengan-benar-lalu-lapisi-fallback">Latihan 4: patch dengan benar, lalu lapisi fallback</a></li><li><a href="#pelajaran-yang-layak-disimpan">Pelajaran yang layak disimpan</a></li></ol></aside>
               </div>
             </div></div>
@@ -120,6 +121,10 @@ grep -rn &quot;fetch(\|brotliDecompress\|createBrotliDecompress&quot; --include=
     <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Catatan keamanan dari sisi gelap internet</div>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="search-overlay">
   <div class="search-box">

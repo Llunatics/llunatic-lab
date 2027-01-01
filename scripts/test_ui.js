@@ -10,12 +10,14 @@ const BASE = `http://127.0.0.1:${PORT}`;
   let n = 0;
   const ok = (c, name) => { n++; assert(c, "GAGAL UI: " + name); console.log("ok", n, "-", name); };
 
+  let revealObs = null;
   const dom = await JSDOM.fromURL(BASE + "/", {
     runScripts: "dangerously", resources: "usable",
     // jsdom tidak punya IntersectionObserver (ada di browser asli) — stub minimal
     beforeParse(window) {
+      window.requestAnimationFrame = cb => { cb(); return 1; };
       window.IntersectionObserver = class {
-        constructor(cb) { this.cb = cb; }
+        constructor(cb) { this.cb = cb; revealObs = this; }
         observe(el) { this.cb([{ isIntersecting: true, target: el }], this); }
         unobserve() {} disconnect() {}
       };
@@ -33,6 +35,28 @@ const BASE = `http://127.0.0.1:${PORT}`;
   ok(document.documentElement.getAttribute("data-theme") === "light", "toggle -> light");
   ok(win.localStorage.getItem("llunatic-theme") === "light", "tema tersimpan");
   document.querySelector(".theme-toggle").click();
+
+  // 1b. UX scroll: topbar transparent->solid, reversible reveal, back-to-top
+  const nav = document.querySelector(".nav");
+  const backTop = document.querySelector(".back-to-top");
+  ok(nav !== null && !nav.classList.contains("is-scrolled"), "topbar transparan di paling atas");
+  ok(backTop !== null && !backTop.classList.contains("is-visible"), "back-to-top tersembunyi di atas");
+  ok(document.documentElement.classList.contains("has-reveal"), "scroll reveal aktif");
+  const firstRv = document.querySelector(".index-row.rv");
+  ok(firstRv !== null && firstRv.classList.contains("in"), "elemen reveal masuk viewport -> .in");
+  revealObs.cb([{ isIntersecting: false, target: firstRv }], revealObs);
+  ok(!firstRv.classList.contains("in"), "reveal reversible saat keluar viewport");
+  revealObs.cb([{ isIntersecting: true, target: firstRv }], revealObs);
+  ok(firstRv.classList.contains("in"), "reveal muncul kembali saat masuk viewport lagi");
+
+  Object.defineProperty(win, "scrollY", { value: 420, configurable: true });
+  win.dispatchEvent(new win.Event("scroll"));
+  ok(nav.classList.contains("is-scrolled"), "topbar jadi solid saat scroll");
+  ok(backTop.classList.contains("is-visible"), "back-to-top muncul saat scroll");
+  Object.defineProperty(win, "scrollY", { value: 0, configurable: true });
+  win.dispatchEvent(new win.Event("scroll"));
+  ok(!nav.classList.contains("is-scrolled"), "topbar kembali transparan di atas");
+  ok(!backTop.classList.contains("is-visible"), "back-to-top sembunyi lagi di atas");
 
   // 2. search dengan judul jahat: stub fetch -> hasil harus teks, bukan elemen
   const evil = [{ title: '<img src=x onerror="window.__xss=1">', excerpt: "e", tags: ["t"], date: "1 Jan", url: "/artikel/x/" }];
@@ -108,6 +132,22 @@ const BASE = `http://127.0.0.1:${PORT}`;
   const ids = [...tocLinks].map(a => a.getAttribute("href").slice(1));
   ok(ids.length > 0 && new Set(ids).size === ids.length, "TOC link unik");
   ok(ids.every(id => d2.getElementById(id) !== null), "semua TOC link punya target");
+
+  // 5. prefers-reduced-motion mematikan scroll reveal
+  const dom3 = await JSDOM.fromURL(BASE + "/", {
+    runScripts: "dangerously", resources: "usable",
+    beforeParse(window) {
+      window.matchMedia = q => ({ matches: q.includes("prefers-reduced-motion"), addEventListener() {}, removeEventListener() {} });
+      window.IntersectionObserver = class {
+        constructor(cb) { this.cb = cb; }
+        observe(el) { this.cb([{ isIntersecting: false, target: el }], this); }
+        unobserve() {} disconnect() {}
+      };
+    },
+  });
+  await new Promise(r => setTimeout(r, 800));
+  ok(!dom3.window.document.documentElement.classList.contains("has-reveal"),
+    "prefers-reduced-motion menonaktifkan has-reveal");
 
   console.log("\n" + n + " asersi UI lolos.");
 })().catch(e => { console.error(e); process.exit(1); });

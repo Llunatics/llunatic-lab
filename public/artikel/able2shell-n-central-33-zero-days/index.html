@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/able2shell-n-central-33-zero-days.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/able2shell-n-central-33-zero-days/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/able2shell-n-central-33-zero-days/">
 </head>
 <body>
-<div class="progress"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -32,7 +33,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main-content">
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
@@ -81,7 +82,7 @@
 <p>If you are a customer rather than the operator, ask your provider three questions: is the hotfix applied, is the Legacy API off, and what did the log review find. The answers should be specific, not reassuring.</p>
 <h2 id="the-lesson"><span class="hnum">07</span>The lesson</h2>
 <p>Able2Shell is a case study in concentrated risk. One platform, one console, thousands of endpoints, and a disclosure that handed the keys to everyone at once. The hotfix bought about two days. The miners bought the rest. The defence that worked was not a patch — it was a configuration switch, off by default, that someone had turned on years ago and forgotten. Audit your management platforms the way you audit your crown jewels, because that is what they are: the software that can touch everything is the software attackers want most, and the next disclosure may not give you two days.</p>
-<p><em>Sources: Dark Reading, November 11, 2026 (N-able takes N-central offline); The Hacker News, November 12, 2026 (new N-central exploits work against patched servers); N-able security updates via uptime.n-able.com; Tenable Research Special Operations; Huntress blog, November 2026; Previdian via The Hacker News; Huntback miner count via Ongoing Ideas, November 12, 2026.</em></p><div class="author-box"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/audit-your-repos-for-leaked-secrets/"><span class="dir">← Previous</span><span class="t">Audit Your Own Repos for Leaked Secrets: A Hands-On Gitleaks and TruffleHog Walkthrough</span></a><a class="next" href="/artikel/apache-mod-http2-cve-2026-119618/"><span class="dir">Next →</span><span class="t">Apache mod_http2 RCE (CVE-2026-119618): Check Your Server, Kill HTTP/2, Patch to 2.4.71</span></a></div></div>
+<p><em>Sources: Dark Reading, November 11, 2026 (N-able takes N-central offline); The Hacker News, November 12, 2026 (new N-central exploits work against patched servers); N-able security updates via uptime.n-able.com; Tenable Research Special Operations; Huntress blog, November 2026; Previdian via The Hacker News; Huntback miner count via Ongoing Ideas, November 12, 2026.</em></p><div class="author-box rv"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/audit-your-repos-for-leaked-secrets/"><span class="dir">← Previous</span><span class="t">Audit Your Own Repos for Leaked Secrets: A Hands-On Gitleaks and TruffleHog Walkthrough</span></a><a class="next" href="/artikel/apache-mod-http2-cve-2026-119618/"><span class="dir">Next →</span><span class="t">Apache mod_http2 RCE (CVE-2026-119618): Check Your Server, Kill HTTP/2, Patch to 2.4.71</span></a></div></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#what-n-central-is-and-why-it-is-the-perfect-target">What N-central is, and why it is the perfect target</a></li><li><a href="#the-timeline-five-days-three-acts">The timeline: five days, three acts</a></li><li><a href="#the-chain-and-the-one-switch-that-matters">The chain, and the one switch that matters</a></li><li><a href="#the-disclosure-fight">The disclosure fight</a></li><li><a href="#this-is-not-n-central-s-first-time">This is not N-central&#x27;s first time</a></li><li><a href="#what-to-do-if-you-touch-n-central">What to do if you touch N-central</a></li><li><a href="#the-lesson">The lesson</a></li></ol></aside>
               </div>
             </div></div>
@@ -104,6 +105,10 @@
     <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Security notes from the dark side of the internet</div>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="search-overlay">
   <div class="search-box">

@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/ivanti-itsm-storm-3429-self-issued-secrets.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/ivanti-itsm-storm-3429-self-issued-secrets/">
 </head>
 <body>
-<div class="progress"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -32,7 +33,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main-content">
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
@@ -76,7 +77,7 @@
 <li>Beazley Security, &quot;Emerging Threat: Ivanti Cloud IT Service Management Breach Exposes Customer Integration Credentials&quot;, 22 December 2026 - https://labs.beazley.security/advisories/BSL-A1275</li>
 <li>The Register, &quot;Ivanti down and out: Pulls IT service management cloud offline after AI-powered attack&quot;, 22 December 2026 - https://www.theregister.com/security/2026/12/22/ivanti-down-and-out-pulls-it-service-management-cloud-offline-after-ai-powered-attack/5318108</li>
 <li>Cloud Security Alliance Labs, &quot;Rotated but Still Resident: Storm-3429&#x27;s Self-Issued Entra App Secrets&quot;, December 2026 - https://labs.cloudsecurityalliance.org/research/csa-research-note-storm3429-ivanti-itsm-entra-app-secret-per/</li>
-</ul><div class="author-box"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/openhack-2-1-pentest-reproduction-gate/"><span class="dir">← Previous</span><span class="t">OpenHack 2.1: The AI Pentester That Has to Prove It Twice</span></a><a class="next" href="/artikel/adminer-login-page-rce-nul-byte-audit/"><span class="dir">Next →</span><span class="t">The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</span></a></div></div>
+</ul><div class="author-box rv"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/openhack-2-1-pentest-reproduction-gate/"><span class="dir">← Previous</span><span class="t">OpenHack 2.1: The AI Pentester That Has to Prove It Twice</span></a><a class="next" href="/artikel/adminer-login-page-rce-nul-byte-audit/"><span class="dir">Next →</span><span class="t">The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</span></a></div></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#what-happened">What happened</a></li><li><a href="#the-tenant-side-storm-3429">The tenant side: Storm-3429</a></li><li><a href="#why-rotation-alone-fails-here">Why rotation alone fails here</a></li><li><a href="#what-to-do-if-you-stored-secrets-in-ivanti-itsm-cloud">What to do if you stored secrets in Ivanti ITSM cloud</a></li><li><a href="#the-verdict">The verdict</a></li><li><a href="#sources">Sources</a></li></ol></aside>
               </div>
             </div></div>
@@ -99,6 +100,10 @@
     <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Security notes from the dark side of the internet</div>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="search-overlay">
   <div class="search-box">

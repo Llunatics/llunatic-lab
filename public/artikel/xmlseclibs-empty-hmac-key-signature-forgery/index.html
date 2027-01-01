@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/xmlseclibs-empty-hmac-key-signature-forgery.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/xmlseclibs-empty-hmac-key-signature-forgery/">
 </head>
 <body>
-<div class="progress"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -32,7 +33,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main-content">
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
@@ -87,7 +88,7 @@ grep -n -A 3 &#x27;&quot;name&quot;: &quot;robrichards/xmlseclibs&quot;&#x27; co
 <li>Ostorlab, &quot;xmlseclibs Signature Forgery via Empty HMAC Key (CVE-2026-160417)&quot;, 27 December 2026 - https://blog.ostorlab.co/xmlseclibs-signature-forgery-empty-hmac-cve-2026-160417.html</li>
 <li>Valitron, &quot;Flash: Forged XML signatures via empty HMAC key in xmlseclibs (CVE-2026-160417)&quot;, 27 December 2026 - https://www.valitron.se/lang/en/news/2026-12-27-xmlseclibs-cve-2026-160417/</li>
 <li>ForeThreat, &quot;xmlseclibs fixes a signature forgery flaw that accepts an empty HMAC key&quot;, 26 December 2026 - https://forethreat.com/news/xmlseclibs-cve-2026-160417-signature-forgery-dec-2026/</li>
-</ul><div class="author-box"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/adminer-login-page-rce-nul-byte-audit/"><span class="dir">← Previous</span><span class="t">The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</span></a><a class="next" href="/artikel/halo2shell-halopsa-cve-2026-160777/"><span class="dir">Next →</span><span class="t">Halo2Shell: A Slack Flag Turned an Anonymous Ticket Into SYSTEM</span></a></div></div>
+</ul><div class="author-box rv"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/adminer-login-page-rce-nul-byte-audit/"><span class="dir">← Previous</span><span class="t">The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</span></a><a class="next" href="/artikel/halo2shell-halopsa-cve-2026-160777/"><span class="dir">Next →</span><span class="t">Halo2Shell: A Slack Flag Turned an Anonymous Ticket Into SYSTEM</span></a></div></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#what-verification-actually-proves">What verification actually proves</a></li><li><a href="#how-nothing-became-a-valid-key">How nothing became a valid key</a></li><li><a href="#why-not-affected-is-hard-to-claim">Why &quot;not affected&quot; is hard to claim</a></li><li><a href="#what-to-do-about-it">What to do about it</a></li><li><a href="#the-verdict">The verdict</a></li><li><a href="#sources">Sources</a></li></ol></aside>
               </div>
             </div></div>
@@ -110,6 +111,10 @@ grep -n -A 3 &#x27;&quot;name&quot;: &quot;robrichards/xmlseclibs&quot;&#x27; co
     <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Security notes from the dark side of the internet</div>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="search-overlay">
   <div class="search-box">

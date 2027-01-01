@@ -25,6 +25,8 @@ S = {
 "en": {
     "lang": "en", "other_lang": "id", "other_label": "ID",
     "nav_archive": "Archive", "nav_about": "About",
+    "skip_to_content": "Skip to content",
+    "back_to_top": "Back to top",
     "rss_url": "/rss.xml",
     "search_ph": "Search articles…",
     "search_hint": "Type 2+ characters · Esc to close · Ctrl K anywhere",
@@ -66,6 +68,8 @@ S = {
 "id": {
     "lang": "id", "other_lang": "en", "other_label": "EN",
     "nav_archive": "Arsip", "nav_about": "Tentang",
+    "skip_to_content": "Langsung ke konten",
+    "back_to_top": "Kembali ke atas",
     "rss_url": "/id/rss.xml",
     "search_ph": "Cari artikel…",
     "search_hint": "Ketik 2+ huruf · Esc untuk tutup · Ctrl K dari mana saja",
@@ -353,7 +357,7 @@ def toc_html(toc, lang):
 
 def author_box(lang):
     st = S[lang]
-    return (f'<div class="author-box"><div class="kicker">'
+    return (f'<div class="author-box rv"><div class="kicker">'
             f'{st["author_kicker"]}</div><p>{st["author_bio"]}</p></div>')
 
 # ---------------- build ----------------
@@ -402,7 +406,7 @@ def main():
             for t, c in ranked_tags[12:]
         )
         more_block = (
-            f'<details class="topics-more"><summary>{st["topics_all"].format(n=len(ranked_tags))}</summary>'
+            f'<details class="topics-more rv"><summary>{st["topics_all"].format(n=len(ranked_tags))}</summary>'
             f'<div class="chips">{more_chips}</div></details>'
             if more_chips else ""
         )
@@ -414,11 +418,11 @@ def main():
           <div class="hero-meta"><span><b>{len(arts)}</b> {st['stats_articles']}</span><span aria-hidden="true">·</span><span><b>{len(all_tags)}</b> {st['stats_topics']}</span><span aria-hidden="true">·</span><span>{st['stats_freq']}</span></div>
         </div></section>
         <section class="home-section"><div class="wrap">
-          <div class="sec-head"><h2>{st['latest']}</h2>
+          <div class="sec-head rv"><h2>{st['latest']}</h2>
           <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a></div>
           <ol class="index-list home-list">{rows}</ol>
-          <div class="sec-head"><h2>{st['topics_head']}</h2></div>
-          <div class="chips">{top_chips}</div>
+          <div class="sec-head rv"><h2>{st['topics_head']}</h2></div>
+          <div class="chips rv">{top_chips}</div>
           {more_block}
         </div></section>"""
         page._cur = f"/{pfx(lang)}"
@@ -439,7 +443,7 @@ def main():
             other_lang = st["other_lang"]
             has_other = other_lang in pairs[slug]
             lang_url = art_url(slug, other_lang) if has_other else None
-            pager = '<div class="pager">'
+            pager = '<div class="pager rv">'
             pager += (f'<a href="{art_url(prev_a["slug"], lang)}"><span class="dir">{st["prev"]}</span>'
                       f'<span class="t">{html.escape(prev_a["title"])}</span></a>'
                       if prev_a else "<span></span>")
@@ -481,7 +485,7 @@ def main():
                 f'{st["archive_kicker"]}</div>'
                 f'<h1>{st["archive_h1"]}</h1></div></div><div class="wrap">')
         for year in sorted(by_year, reverse=True):
-            arch += f'<div class="arch-year">{year}</div><ol class="index-list">'
+            arch += f'<div class="arch-year rv">{year}</div><ol class="index-list">'
             arch += "\n".join(index_row(a, i + 1, lang)
                               for i, a in enumerate(sorted(by_year[year],
                                                            key=lambda x: x["date"], reverse=True)))
@@ -512,13 +516,13 @@ def main():
           <div class="kicker">{st['about_kicker']}</div>
           <h1>{st['about_h1']}</h1>
         </div></div>
-        <div class="wrap"><div class="about-grid"><div>
+        <div class="wrap"><div class="about-grid rv"><div>
           <p class="big">{st['about_p1']}</p>
           <p class="muted">{st['about_p2']}</p>
         </div><div>
           <p class="muted">{st['about_p3']}</p>
         </div></div>
-        <div class="stat-row">
+        <div class="stat-row rv">
           <div class="stat"><b>{len(arts)}</b><span>{st['about_s1']}</span></div>
           <div class="stat"><b>{len(all_tags)}</b><span>{st['about_s2']}</span></div>
           <div class="stat"><b>3–4×</b><span>{st['about_s3']}</span></div>

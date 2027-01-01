@@ -17,7 +17,8 @@
 {{extra_head}}
 </head>
 <body>
-<div class="progress"></div>
+<a class="skip-link" href="#main-content">{{s:skip_to_content}}</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -32,7 +33,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main-content">
 {{content}}
 </main>
 
@@ -53,6 +54,10 @@
     <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — {{s:foot_tag}}</div>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="{{s:back_to_top}}" title="{{s:back_to_top}}">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="search-overlay">
   <div class="search-box">

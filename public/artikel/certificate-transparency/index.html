@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/certificate-transparency.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/certificate-transparency/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/certificate-transparency/">
 </head>
 <body>
-<div class="progress"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -32,7 +33,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main-content">
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
@@ -79,7 +80,7 @@
 <p>The tooling is free and takes minutes to set up. Search any domain on <strong>crt.sh</strong> to see every certificate ever logged for it. Run <strong>certspotter</strong> as a daemon that alerts you when a new certificate appears. Or tap the <strong>certstream</strong> firehose for real-time issuance as it happens. The false positives are real — CDNs and hosting providers legitimately obtain certificates for your domains — but filtering those out is a one-time exercise, and the alternative is not knowing at all.</p>
 <h2 id="watch-the-ledger"><span class="hnum">05</span>Watch the ledger</h2>
 <p>Certificate Transparency is one of the rare security controls that costs nothing, requires no agent, and works for domains of every size — but only if someone looks at it. The logs are public. The receipts are cryptographic. The 2026 rule changes mean more certificates are logged earlier and more reliably than ever before, and the logs themselves are now in the middle of a generational handover from the old RFC 6962 infrastructure to static CT.</p>
-<p>Set up monitoring for your domains today: a crt.sh search, a certspotter alert, a weekly glance at the newest entries. The next time a certificate authority makes a mistake — or an attacker makes one for them — you want to be the first to know, not the last. The ledger is open. Use it.</p><div class="author-box"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/phpaftershell-php-fleet-audit/"><span class="dir">← Previous</span><span class="t">phpAfterShell: Audit Your PHP Fleet Before a Session Becomes a Shell</span></a><a class="next" href="/artikel/shirudo-openai-cisco-ebpf-shields/"><span class="dir">Next →</span><span class="t">Shirudo: OpenAI and Cisco&#x27;s eBPF Shield for the Patch Gap</span></a></div></div>
+<p>Set up monitoring for your domains today: a crt.sh search, a certspotter alert, a weekly glance at the newest entries. The next time a certificate authority makes a mistake — or an attacker makes one for them — you want to be the first to know, not the last. The ledger is open. Use it.</p><div class="author-box rv"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/phpaftershell-php-fleet-audit/"><span class="dir">← Previous</span><span class="t">phpAfterShell: Audit Your PHP Fleet Before a Session Becomes a Shell</span></a><a class="next" href="/artikel/shirudo-openai-cisco-ebpf-shields/"><span class="dir">Next →</span><span class="t">Shirudo: OpenAI and Cisco&#x27;s eBPF Shield for the Patch Gap</span></a></div></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#the-incident-that-forced-the-web-to-open-its-books">The incident that forced the web to open its books</a></li><li><a href="#how-a-certificate-gets-its-receipt">How a certificate gets its receipt</a></li><li><a href="#2026-the-year-the-rules-tightened-twice">2026: the year the rules tightened — twice</a></li><li><a href="#what-ct-can-and-cannot-do-for-you">What CT can — and cannot — do for you</a></li><li><a href="#watch-the-ledger">Watch the ledger</a></li></ol></aside>
               </div>
             </div></div>
@@ -102,6 +103,10 @@
     <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Security notes from the dark side of the internet</div>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="search-overlay">
   <div class="search-box">

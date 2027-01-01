@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/zeabur-plaintext-secrets-breach.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/zeabur-plaintext-secrets-breach/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/zeabur-plaintext-secrets-breach/">
 </head>
 <body>
-<div class="progress"></div>
+<a class="skip-link" href="#main-content">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -32,7 +33,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main-content">
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
@@ -84,7 +85,7 @@
 <p>Kebenaran yang tidak nyaman adalah bahwa kegagalan-kegagalan di sini semuanya tidak glamor: plaintext di config repo, token tanpa kedaluwarsa, halaman admin di internet, secret tanpa alarm. Tidak ada exploit eksotis. Hanya hal-hal dasar, yang dilewatkan, selama bertahun-tahun — sampai seseorang datang menagih.</p>
 <p>Jadi audit plaintext-mu hari ini. Cari di repo-mu untuk <code>AKIA</code>, untuk <code>sk-</code>, untuk private key yang di-commit &quot;sementara&quot; tiga tahun lalu. Cek token mana di infrastrukturmu yang tidak punya tanggal kedaluwarsa. Karena kasus Zeabur membuktikan satu hal tanpa keraguan: <strong>penyerang yang menemukan kunci serep-mu tidak perlu membobol gembok.</strong> Kamu sudah menyerahkan pintunya.</p>
 <hr>
-<p><em>Sumber: <a href="https://zeabur.com/blogs/october-2026-security-incident">Laporan insiden keamanan Zeabur Oktober 2026</a> (primer, diterbitkan 19 Oktober 2026); <a href="https://breachhistory.com/blog/zeabur-second-breach-shutdown-october-2026">konteks insiden Agustus dan pengumuman penutupan</a>; buletin Exploit Security, 16–21 Oktober 2026.</em></p><div class="author-box"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/mcp-server-audit-scan/"><span class="dir">← Sebelumnya</span><span class="t">Plugin Agen AI-mu Adalah Attack Surface Baru: Mengaudit MCP Server dengan mcp-scan</span></a><a class="next" href="/id/artikel/php2shell-runtime-rce/"><span class="dir">Berikutnya →</span><span class="t">PHP2Shell: Saat Runtime-nya Sendiri yang Jadi Celah — Bedah Kasus</span></a></div></div>
+<p><em>Sumber: <a href="https://zeabur.com/blogs/october-2026-security-incident">Laporan insiden keamanan Zeabur Oktober 2026</a> (primer, diterbitkan 19 Oktober 2026); <a href="https://breachhistory.com/blog/zeabur-second-breach-shutdown-october-2026">konteks insiden Agustus dan pengumuman penutupan</a>; buletin Exploit Security, 16–21 Oktober 2026.</em></p><div class="author-box rv"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/mcp-server-audit-scan/"><span class="dir">← Sebelumnya</span><span class="t">Plugin Agen AI-mu Adalah Attack Surface Baru: Mengaudit MCP Server dengan mcp-scan</span></a><a class="next" href="/id/artikel/php2shell-runtime-rce/"><span class="dir">Berikutnya →</span><span class="t">PHP2Shell: Saat Runtime-nya Sendiri yang Jadi Celah — Bedah Kasus</span></a></div></div>
                 <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#babak-satu-pembobolan-yang-tidak-selesai-diperbaiki">Babak satu: pembobolan yang tidak selesai diperbaiki</a></li><li><a href="#babak-dua-dua-jalur-satu-plaintext">Babak dua: dua jalur, satu plaintext</a></li><li><a href="#apa-yang-sebenarnya-diincar-penyerang">Apa yang sebenarnya diincar penyerang</a></li><li><a href="#checklist-mitigasi-untuk-semua-orang-bukan-cuma-pelanggan-zeabur">Checklist mitigasi (untuk semua orang, bukan cuma pelanggan Zeabur)</a></li><li><a href="#tembakan-penutup">Tembakan penutup</a></li></ol></aside>
               </div>
             </div></div>
@@ -107,6 +108,10 @@
     <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Catatan keamanan dari sisi gelap internet</div>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="search-overlay">
   <div class="search-box">

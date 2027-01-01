@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/php2shell-runtime-rce.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/php2shell-runtime-rce/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/php2shell-runtime-rce/">
 </head>
 <body>
-<div class="progress"></div>
+<a class="skip-link" href="#main-content">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -32,7 +33,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main-content">
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
@@ -82,7 +83,7 @@
 <p>Pelajaran yang lebih dalam kurang teknis dan lebih tidak nyaman. Kebanyakan tim punya proses untuk mengupdate dependency dan hampir tidak punya proses untuk mengupdate runtime. Framework mendapat alert Dependabot dan changelog yang dibaca orang. PHP sendiri, benda di bawah framework itu, diupdate saat host melakukannya, atau saat base image container dibangun ulang, atau tidak pernah. PHP2Shell adalah apa yang terjadi saat celah itu bertemu celah yang tidak membutuhkan bug aplikasi apa pun.</p>
 <p>Kodemu bisa saja aman. Runtime-mu belum tentu. Sampai kamu bisa menjawab, tanpa menebak, versi PHP apa yang sebenarnya dijalankan setiap servermu saat ini, kalimat itu berlaku untukmu.</p>
 <hr>
-<p><em>Sumber: <a href="https://watchtowr.com/intelligence/php-cve-2026-109618-faq/">FAQ PHP2Shell watchTowr</a> (linimasa eksploitasi dan versi perbaikan); <a href="https://thehackernews.com/2026/10/php-issues-emergency-patches-for-two.html">The Hacker News, patch darurat PHP</a> (linimasa disclosure dan peneliti); <a href="https://cve.tools/blog/php2shell-cve-2026-109618-cve-2026-109619">Panduan versi PHP2Shell yang sudah ditambal</a> (rilis perbaikan, backport, dan setting penahan sementara); <a href="https://www.siliconreport.com/hackers-attempted-to-exploit-php-flaws-before-patches">Percobaan honeypot Amazon, 17 Oktober</a> (percobaan eksploitasi sebelum disclosure); <a href="https://www.analyticsinsight.net/news/new-php-security-flaw-raises-concerns-after-emergency-patches">Advisory PHP 23 Oktober soal session upload progress</a> (kondisi CVE-2026-115560 dan mitigasi).</em></p><div class="author-box"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/zeabur-plaintext-secrets-breach/"><span class="dir">← Sebelumnya</span><span class="t">Zeabur: Ketika Secret Plaintext Membunuh Sebuah Hosting Platform — Bedah Kasus</span></a><a class="next" href="/id/artikel/arista-velocloud-zero-day-read-only-to-superuser/"><span class="dir">Berikutnya →</span><span class="t">Dari Read-Only Jadi Superuser: Zero-Day VeloCloud Arista dan Serangan Ketiga ke Control Plane SD-WAN</span></a></div></div>
+<p><em>Sumber: <a href="https://watchtowr.com/intelligence/php-cve-2026-109618-faq/">FAQ PHP2Shell watchTowr</a> (linimasa eksploitasi dan versi perbaikan); <a href="https://thehackernews.com/2026/10/php-issues-emergency-patches-for-two.html">The Hacker News, patch darurat PHP</a> (linimasa disclosure dan peneliti); <a href="https://cve.tools/blog/php2shell-cve-2026-109618-cve-2026-109619">Panduan versi PHP2Shell yang sudah ditambal</a> (rilis perbaikan, backport, dan setting penahan sementara); <a href="https://www.siliconreport.com/hackers-attempted-to-exploit-php-flaws-before-patches">Percobaan honeypot Amazon, 17 Oktober</a> (percobaan eksploitasi sebelum disclosure); <a href="https://www.analyticsinsight.net/news/new-php-security-flaw-raises-concerns-after-emergency-patches">Advisory PHP 23 Oktober soal session upload progress</a> (kondisi CVE-2026-115560 dan mitigasi).</em></p><div class="author-box rv"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/zeabur-plaintext-secrets-breach/"><span class="dir">← Sebelumnya</span><span class="t">Zeabur: Ketika Secret Plaintext Membunuh Sebuah Hosting Platform — Bedah Kasus</span></a><a class="next" href="/id/artikel/arista-velocloud-zero-day-read-only-to-superuser/"><span class="dir">Berikutnya →</span><span class="t">Dari Read-Only Jadi Superuser: Zero-Day VeloCloud Arista dan Serangan Ketiga ke Control Plane SD-WAN</span></a></div></div>
                 <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#apa-yang-sebenarnya-rusak">Apa yang sebenarnya rusak</a></li><li><a href="#disclosure-yang-berantakan-di-depan-publik">Disclosure yang berantakan di depan publik</a></li><li><a href="#lalu-pada-23-oktober-advisory-kedua">Lalu, pada 23 Oktober, advisory kedua</a></li><li><a href="#yang-benar-benar-harus-dilakukan">Yang benar-benar harus dilakukan</a></li></ol></aside>
               </div>
             </div></div>
@@ -105,6 +106,10 @@
     <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Catatan keamanan dari sisi gelap internet</div>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="search-overlay">
   <div class="search-box">

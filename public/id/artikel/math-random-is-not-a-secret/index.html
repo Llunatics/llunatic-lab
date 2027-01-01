@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/math-random-is-not-a-secret.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/math-random-is-not-a-secret/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/math-random-is-not-a-secret/">
 </head>
 <body>
-<div class="progress"></div>
+<a class="skip-link" href="#main-content">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -32,7 +33,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main-content">
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
@@ -85,7 +86,7 @@ const sessionId = randomUUID();       // untuk identifier</code></pre>
 <li>Ostorlab — &quot;Rejetto HFS Session Forgery to RCE, Exploited (CVE-2026-61500)&quot; — https://blog.ostorlab.co/rejetto-hfs-session-forgery-rce-cve-2026-61500.html</li>
 <li>SecurityAffairs — &quot;U.S. CISA adds Rejetto HTTP File Server and TYPO3 CMS flaws to its Known Exploited Vulnerabilities catalog&quot; — https://securityaffairs.com/204439/security/u-s-cisa-adds-rejetto-http-file-server-and-typo3-cms-flaws-to-its-known-exploited-vulnerabilities-catalog.html</li>
 <li>Beazley Security Labs — &quot;Critical Remote Code Execution Vulnerability in Rejetto HTTP File Server Under Active Exploitation (CVE-2026-61500)&quot; — https://labs.beazley.security/advisories/BSL-A1255</li>
-</ul><div class="author-box"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/wp-rocket-cve-2026-125812-fleet-audit/"><span class="dir">← Sebelumnya</span><span class="t">Audit Armada WordPress-mu untuk CVE-2026-125812 WP Rocket Sebelum Bot yang Melakukannya</span></a><a class="next" href="/id/artikel/safe-anything-agent-config-scanner/"><span class="dir">Berikutnya →</span><span class="t">safe-anything: Scanner yang Juga Memeriksa Apa yang Boleh Dilakukan AI Agent Kamu</span></a></div></div>
+</ul><div class="author-box rv"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/wp-rocket-cve-2026-125812-fleet-audit/"><span class="dir">← Sebelumnya</span><span class="t">Audit Armada WordPress-mu untuk CVE-2026-125812 WP Rocket Sebelum Bot yang Melakukannya</span></a><a class="next" href="/id/artikel/safe-anything-agent-config-scanner/"><span class="dir">Berikutnya →</span><span class="t">safe-anything: Scanner yang Juga Memeriksa Apa yang Boleh Dilakukan AI Agent Kamu</span></a></div></div>
                 <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#terlihat-acak-bukan-berarti-tidak-bisa-ditebak">Terlihat acak bukan berarti tidak bisa ditebak</a></li><li><a href="#dua-kesalahan-yang-saling-mengalikan">Dua kesalahan yang saling mengalikan</a></li><li><a href="#kenapa-celah-patch-lebih-penting-daripada-bug-nya">Kenapa celah patch lebih penting daripada bug-nya</a></li><li><a href="#audit-kode-mu-sendiri-untuk-pola-ini">Audit kode-mu sendiri untuk pola ini</a></li><li><a href="#jika-kamu-menjalankan-hfs">Jika kamu menjalankan HFS</a></li><li><a href="#aturan-yang-perlu-dipegang">Aturan yang perlu dipegang</a></li><li><a href="#sumber">Sumber</a></li></ol></aside>
               </div>
             </div></div>
@@ -108,6 +109,10 @@ const sessionId = randomUUID();       // untuk identifier</code></pre>
     <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Catatan keamanan dari sisi gelap internet</div>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="search-overlay">
   <div class="search-box">

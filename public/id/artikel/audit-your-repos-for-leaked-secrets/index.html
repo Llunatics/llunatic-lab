@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/audit-your-repos-for-leaked-secrets.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/audit-your-repos-for-leaked-secrets/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/audit-your-repos-for-leaked-secrets/">
 </head>
 <body>
-<div class="progress"></div>
+<a class="skip-link" href="#main-content">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -32,7 +33,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main-content">
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
@@ -195,7 +196,7 @@ aws iam delete-access-key --user-name &quot;$USER&quot; --access-key-id &quot;$O
 <h2 id="versi-tiga-puluh-menit"><span class="hnum">08</span>Versi tiga puluh menit</h2>
 <p>Kalau kamu hanya melakukan satu hal hari ini, lakukan Langkah 2: pindai history repositori terpentingmu. Butuh beberapa menit, dan hasilnya entah melegakan atau menjadi temuan paling berharga minggu ini. Kalau kamu melakukan dua hal, tambahkan pre-commit hook — biayanya satu file dan ia menghentikan kebocoran berikutnya di keyboard tempat ia bermula. Stack lengkap — hook, push protection, CI, runbook — adalah pembeda antara Oktober-nya Meta dan Oktober yang lebih tenang: secret tetap bocor, tapi ia sudah mati sebelum sempat dipakai siapa pun, dan kebocoran berikutnya tidak pernah sampai ke repositori.</p>
 <p>Secret tidak bocor karena developer ceroboh. Mereka bocor karena tempat yang nyaman untuk menaruh kunci dan tempat yang aman untuk menaruh kunci tidak pernah sama, dan setiap workflow diam-diam mendorong ke arah yang nyaman. Bangun tempat yang aman lebih dulu, jadikan ia default, dan biarkan scanner menjaga celahnya. Dirimu di masa depan — yang tidak perlu memberitahu 1.500 orang — akan berterima kasih.</p>
-<p><em>Sumber: GitGuardian State of Secrets Sprawl 2026; SecurityWeek, 13 Oktober 2026 (akses repositori GitHub Meta); Ajay Kumar, &quot;How to Stop Secrets Leaking Into Git&quot; (versi tool diverifikasi 20 Oktober 2026); dokumentasi GitHub tentang secret scanning dan push protection.</em></p><div class="author-box"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager"><a href="/id/artikel/sshole-openssh-alpine-auth-bypass/"><span class="dir">← Sebelumnya</span><span class="t">sshole: Bug OpenSSH yang Membuatmu Login ke Akun Tanpa Password</span></a><a class="next" href="/id/artikel/able2shell-n-central-33-zero-days/"><span class="dir">Berikutnya →</span><span class="t">Able2Shell: Bagaimana 33 Zero-Day Melumpuhkan N-central — dan Patch yang Tak Bertahan</span></a></div></div>
+<p><em>Sumber: GitGuardian State of Secrets Sprawl 2026; SecurityWeek, 13 Oktober 2026 (akses repositori GitHub Meta); Ajay Kumar, &quot;How to Stop Secrets Leaking Into Git&quot; (versi tool diverifikasi 20 Oktober 2026); dokumentasi GitHub tentang secret scanning dan push protection.</em></p><div class="author-box rv"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/sshole-openssh-alpine-auth-bypass/"><span class="dir">← Sebelumnya</span><span class="t">sshole: Bug OpenSSH yang Membuatmu Login ke Akun Tanpa Password</span></a><a class="next" href="/id/artikel/able2shell-n-central-33-zero-days/"><span class="dir">Berikutnya →</span><span class="t">Able2Shell: Bagaimana 33 Zero-Day Melumpuhkan N-central — dan Patch yang Tak Bertahan</span></a></div></div>
                 <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#mengapa-grep-bukan-audit">Mengapa `grep` bukan audit</a></li><li><a href="#langkah-1-instal-tool-nya">Langkah 1: Instal tool-nya</a></li><li><a href="#langkah-2-pindai-history-yang-sudah-ada">Langkah 2: Pindai history yang sudah ada</a></li><li><a href="#langkah-3-blokir-kebocoran-berikutnya-saat-commit">Langkah 3: Blokir kebocoran berikutnya saat commit</a></li><li><a href="#langkah-4-tangani-false-positive-tanpa-mematikan-scanner">Langkah 4: Tangani false positive tanpa mematikan scanner</a></li><li><a href="#langkah-5-push-protection-dan-ci-lapisan-yang-tak-bisa-dilewati-siapa-pun">Langkah 5: Push protection dan CI — lapisan yang tak bisa dilewati siapa pun</a></li><li><a href="#langkah-6-sebuah-secret-bocor-rotate-dulu">Langkah 6: Sebuah secret bocor. Rotate dulu.</a></li><li><a href="#versi-tiga-puluh-menit">Versi tiga puluh menit</a></li></ol></aside>
               </div>
             </div></div>
@@ -218,6 +219,10 @@ aws iam delete-access-key --user-name &quot;$USER&quot; --access-key-id &quot;$O
     <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Catatan keamanan dari sisi gelap internet</div>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="Kembali ke atas" title="Kembali ke atas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="search-overlay">
   <div class="search-box">

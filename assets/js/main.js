@@ -2,6 +2,10 @@
 (function () {
   "use strict";
   var root = document.documentElement;
+  var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function prefersReducedMotion() {
+    return !!(motionQuery && motionQuery.matches);
+  }
 
   /* ---------- theme ---------- */
   function setTheme(t) {
@@ -24,16 +28,112 @@
     });
   });
 
-  /* ---------- reading progress ---------- */
+  /* ---------- scroll state: topbar, reading progress, back-to-top ---------- */
+  var nav = document.querySelector(".nav");
   var prog = document.querySelector(".progress");
-  if (prog) {
-    var onScroll = function () {
-      var h = document.documentElement;
-      var max = h.scrollHeight - h.clientHeight;
-      prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  var articleBody = document.querySelector(".article-body");
+  var backTop = document.querySelector(".back-to-top");
+  var scrollTicking = false;
+
+  function updateScrollState() {
+    scrollTicking = false;
+    var y = window.scrollY || document.documentElement.scrollTop || 0;
+
+    if (nav) {
+      nav.classList.toggle("is-scrolled", y > 12);
+    }
+
+    if (prog) {
+      if (articleBody) {
+        var h = document.documentElement;
+        var max = Math.max(1, h.scrollHeight - h.clientHeight);
+        var artEnd = articleBody.offsetTop + articleBody.offsetHeight - window.innerHeight;
+        var denom = artEnd > 40 ? Math.min(max, artEnd) : max;
+        var pct = Math.max(0, Math.min(100, (y / denom) * 100));
+        prog.style.width = pct.toFixed(2) + "%";
+        prog.classList.toggle("is-active", y > 4);
+      } else {
+        prog.style.width = "0%";
+        prog.classList.remove("is-active");
+      }
+    }
+
+    if (backTop) {
+      backTop.classList.toggle("is-visible", y > 360);
+    }
+  }
+
+  function onScrollFrame() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      if (window.requestAnimationFrame) {
+        window.requestAnimationFrame(updateScrollState);
+      } else {
+        updateScrollState();
+      }
+    }
+  }
+
+  window.addEventListener("scroll", onScrollFrame, { passive: true });
+  window.addEventListener("resize", onScrollFrame, { passive: true });
+  updateScrollState();
+
+  if (backTop) {
+    backTop.addEventListener("click", function () {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion() ? "auto" : "smooth"
+      });
+    });
+  }
+
+  /* ---------- reversible scroll reveal ---------- */
+  if (articleBody) {
+    articleBody.querySelectorAll(".prose > h2, .prose > pre, .prose > blockquote, .prose > .tbl-wrap").forEach(function (el) {
+      el.classList.add("rv");
+    });
+  }
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".rv"));
+  var revealObserver = null;
+
+  function teardownReveal() {
+    if (revealObserver) {
+      revealObserver.disconnect();
+      revealObserver = null;
+    }
+    root.classList.remove("has-reveal");
+    revealEls.forEach(function (el) { el.classList.remove("in"); });
+  }
+
+  function setupReveal() {
+    if (!revealEls.length || !("IntersectionObserver" in window) || prefersReducedMotion()) {
+      teardownReveal();
+      return;
+    }
+    root.classList.add("has-reveal");
+    revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+        } else {
+          en.target.classList.remove("in");
+        }
+      });
+    }, {
+      threshold: 0.01,
+      rootMargin: "0px 0px -24px 0px"
+    });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  setupReveal();
+  if (motionQuery) {
+    var onMotionChange = function () {
+      if (prefersReducedMotion()) teardownReveal();
+      else if (!revealObserver) setupReveal();
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    if (motionQuery.addEventListener) motionQuery.addEventListener("change", onMotionChange);
+    else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
   }
 
   /* ---------- TOC scrollspy ---------- */
@@ -118,6 +218,7 @@
   function hidePop() { pop.classList.remove("show"); }
 
   document.querySelectorAll(".gterm").forEach(function (el) {
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
     var show = function () {
       showPop(el.getAttribute("data-term"), el.getAttribute("data-def"), el);
     };
@@ -127,6 +228,20 @@
     });
     el.addEventListener("mouseleave", function () {
       hideTimer = setTimeout(hidePop, 180);
+    });
+    el.addEventListener("focus", function () {
+      clearTimeout(hideTimer);
+      show();
+    });
+    el.addEventListener("blur", function () {
+      hidePop();
+    });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (pop.classList.contains("show")) hidePop();
+        else show();
+      }
     });
     el.addEventListener("click", function (e) {
       e.preventDefault();

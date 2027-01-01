@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/litellm-pth-stealer-audit.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/litellm-pth-stealer-audit/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/litellm-pth-stealer-audit/">
 </head>
 <body>
-<div class="progress"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -32,7 +33,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main-content">
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
@@ -85,7 +86,7 @@ ls -la /tmp/.pc_once_* /tmp/remote_code_loader.lock 2&gt;/dev/null</code></pre>
 <p>That is why the audit above is worth running even if you are fairly sure you were not affected. The checks are cheap: a lockfile grep, a filesystem search, a digest comparison. And they teach a habit that matters beyond this week: treat your dependency tree and your container tags as live trust decisions, not as background plumbing. Every install is a small act of faith in someone else&#x27;s release pipeline. On October 21, that faith was misplaced for under two hours — and that was enough.</p>
 <p>Check your environments. Rotate what needs rotating. And the next time someone says a package is safe because it was never imported, you will know better.</p>
 <hr>
-<p><em>Sources: <a href="https://safedep.io/litellm-pypi-compromise-credential-stealer-backdoor/">Compromised LiteLLM 1.107.0 on PyPI Installs a Credential Stealer and Backdoor (SafeDep, October 21, 2026)</a>; <a href="https://www.kodemsecurity.com/resources/litellm-supply-chain-attack-litellm-1-107-0-affected-versions-iocs-and-first-hour-response-runbook">LiteLLM Supply Chain Attack: IOCs and Runbook (Kodem)</a>; <a href="https://playciso.com/blog/litellm-1-107-0-supply-chain-compromise-credential-stealer">LiteLLM 1.107.0 Backdoored: How the .pth Key Stealer Worked (PlayCISO)</a>; <a href="https://tecyfy.com/blog/litellm-compromised-check-and-clean">LiteLLM 1.107.0 Compromised: Check, Clean Up, Rotate Keys (Tecyfy)</a>; <a href="https://beatsinbrief.com/2026/10/29/black-october-2026-ai-patch-window-php2shell/">Black October: How a Week of Cybersecurity Failures Exposed the Limits of Traditional Patching (October 29, 2026)</a>.</em></p><div class="author-box"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/kev-patch-by-exploitation-not-score/"><span class="dir">← Previous</span><span class="t">Patch by Exploitation, Not by Score: How CISA&#x27;s KEV Catalog Reorders Your Queue</span></a><a class="next" href="/artikel/gitlab-cve-2026-97229-alpine-ruby-gap/"><span class="dir">Next →</span><span class="t">Patched, Upgraded — Still Vulnerable: The GitLab Flaw That Hid in Ruby</span></a></div></div>
+<p><em>Sources: <a href="https://safedep.io/litellm-pypi-compromise-credential-stealer-backdoor/">Compromised LiteLLM 1.107.0 on PyPI Installs a Credential Stealer and Backdoor (SafeDep, October 21, 2026)</a>; <a href="https://www.kodemsecurity.com/resources/litellm-supply-chain-attack-litellm-1-107-0-affected-versions-iocs-and-first-hour-response-runbook">LiteLLM Supply Chain Attack: IOCs and Runbook (Kodem)</a>; <a href="https://playciso.com/blog/litellm-1-107-0-supply-chain-compromise-credential-stealer">LiteLLM 1.107.0 Backdoored: How the .pth Key Stealer Worked (PlayCISO)</a>; <a href="https://tecyfy.com/blog/litellm-compromised-check-and-clean">LiteLLM 1.107.0 Compromised: Check, Clean Up, Rotate Keys (Tecyfy)</a>; <a href="https://beatsinbrief.com/2026/10/29/black-october-2026-ai-patch-window-php2shell/">Black October: How a Week of Cybersecurity Failures Exposed the Limits of Traditional Patching (October 29, 2026)</a>.</em></p><div class="author-box rv"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/kev-patch-by-exploitation-not-score/"><span class="dir">← Previous</span><span class="t">Patch by Exploitation, Not by Score: How CISA&#x27;s KEV Catalog Reorders Your Queue</span></a><a class="next" href="/artikel/gitlab-cve-2026-97229-alpine-ruby-gap/"><span class="dir">Next →</span><span class="t">Patched, Upgraded — Still Vulnerable: The GitLab Flaw That Hid in Ruby</span></a></div></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#what-actually-happened">What actually happened</a></li><li><a href="#the-trick-a-startup-file-not-an-import">The trick: a startup file, not an import</a></li><li><a href="#the-audit-five-checks-in-order">The audit: five checks, in order</a></li><li><a href="#the-cleanup-uninstalling-is-not-enough">The cleanup: uninstalling is not enough</a></li><li><a href="#the-lesson-that-outlives-this-incident">The lesson that outlives this incident</a></li></ol></aside>
               </div>
             </div></div>
@@ -108,6 +109,10 @@ ls -la /tmp/.pc_once_* /tmp/remote_code_loader.lock 2&gt;/dev/null</code></pre>
     <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Security notes from the dark side of the internet</div>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="search-overlay">
   <div class="search-box">

@@ -17,7 +17,8 @@
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/hunting-ahsaycbs-xmrig-campaign.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/hunting-ahsaycbs-xmrig-campaign/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/hunting-ahsaycbs-xmrig-campaign/">
 </head>
 <body>
-<div class="progress"></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -32,7 +33,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main-content">
 
             <article class="article-hero"><div class="wrap-narrow">
               <div class="article-head">
@@ -107,7 +108,7 @@ Get-WinEvent -FilterHashtable @{LogName=&#x27;Security&#x27;; Id=4688} |
 </ol>
 <h2 id="closing-the-miner-is-the-least-of-your-problems"><span class="hnum">07</span>Closing: the miner is the least of your problems</h2>
 <p>Here is the part defenders sometimes miss. Cryptojacking feels like a nuisance — stolen electricity, slow servers. But this campaign started with a webshell on a backup server. Backup servers hold the keys to everything: credentials, repositories, storage systems for every customer an MSP protects. A miner that announces itself with 90 percent CPU is, perversely, a loud intruder. The quiet ones — the webshells, the stolen sessions, the backup data copied off in the background — are the real payload. Hunt the miner, but patch the assumption that mining is all they did.</p>
-<p>Sources: Huntress blog (primary, including published Sigma rules and IoCs), The Hacker News (Oct 9, 2026), BleepingComputer (Oct 9, 2026), Threadlinqs TL-2026-3109.</p><div class="author-box"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager"><a href="/artikel/atlassian-cve-2026-21589-exploited-hours/"><span class="dir">← Previous</span><span class="t">CVE-2026-21589: Atlassian&#x27;s Eight-Product Bug, Exploited Within Hours</span></a><a class="next" href="/artikel/third-party-trust-denmark-breach/"><span class="dir">Next →</span><span class="t">Trust Is the Vulnerability: What Denmark&#x27;s Biggest Breach Teaches About Third-Party Risk</span></a></div></div>
+<p>Sources: Huntress blog (primary, including published Sigma rules and IoCs), The Hacker News (Oct 9, 2026), BleepingComputer (Oct 9, 2026), Threadlinqs TL-2026-3109.</p><div class="author-box rv"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/atlassian-cve-2026-21589-exploited-hours/"><span class="dir">← Previous</span><span class="t">CVE-2026-21589: Atlassian&#x27;s Eight-Product Bug, Exploited Within Hours</span></a><a class="next" href="/artikel/third-party-trust-denmark-breach/"><span class="dir">Next →</span><span class="t">Trust Is the Vulnerability: What Denmark&#x27;s Biggest Breach Teaches About Third-Party Risk</span></a></div></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#the-30-second-campaign-brief">The 30-second campaign brief</a></li><li><a href="#trick-1-name-masquerade">Trick 1: name masquerade</a></li><li><a href="#trick-2-persistence-that-mimics-the-real-updater">Trick 2: persistence that mimics the real updater</a></li><li><a href="#trick-3-the-script-that-watches-you-back">Trick 3: the script that watches you back</a></li><li><a href="#trick-4-the-kernel-driver-shortcut">Trick 4: the kernel driver shortcut</a></li><li><a href="#the-full-hunt-checklist">The full hunt checklist</a></li><li><a href="#closing-the-miner-is-the-least-of-your-problems">Closing: the miner is the least of your problems</a></li></ol></aside>
               </div>
             </div></div>
@@ -130,6 +131,10 @@ Get-WinEvent -FilterHashtable @{LogName=&#x27;Security&#x27;; Id=4688} |
     <div class="foot-copy">© <span class="js-year">2027</span> llunaticsys — Security notes from the dark side of the internet</div>
   </div>
 </footer>
+
+<button type="button" class="back-to-top" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="search-overlay">
   <div class="search-box">

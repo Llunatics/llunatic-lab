@@ -325,13 +325,22 @@ def tag_links(tags, lang):
     )
 
 def index_row(a, n, lang):
+    url = art_url(a["slug"], lang)
     tags = tag_links(a["tags"], lang)
     tags_html = f'<div class="row-tags">{tags}</div>' if tags else ""
+    thumb_html = (
+        f'<a class="row-thumb" href="{url}" tabindex="-1" aria-hidden="true">'
+        f'<img src="{a["cover"]}" alt="" loading="lazy"></a>'
+        if a["cover"] else ""
+    )
     return f"""<li class="index-row rv">
-      <div class="meta"><span>{tgl(lang, a['date'])}</span><span aria-hidden="true">·</span><span>{a['mins']} {S[lang]['min_read']}</span></div>
-      <h3><a href="{art_url(a['slug'], lang)}">{html.escape(a['title'])}</a></h3>
-      <p class="excerpt">{html.escape(a['excerpt'])}</p>
-      {tags_html}
+      <div class="row-body">
+        <div class="meta"><span>{tgl(lang, a['date'])}</span><span aria-hidden="true">·</span><span>{a['mins']} {S[lang]['min_read']}</span></div>
+        <h3><a href="{url}">{html.escape(a['title'])}</a></h3>
+        <p class="excerpt">{html.escape(a['excerpt'])}</p>
+        {tags_html}
+      </div>
+      {thumb_html}
     </li>"""
 
 def toc_html(toc, lang):
@@ -404,10 +413,10 @@ def main():
           <p class="lede">{st['lede']}</p>
           <div class="hero-meta"><span><b>{len(arts)}</b> {st['stats_articles']}</span><span aria-hidden="true">·</span><span><b>{len(all_tags)}</b> {st['stats_topics']}</span><span aria-hidden="true">·</span><span>{st['stats_freq']}</span></div>
         </div></section>
-        <section><div class="wrap">
+        <section class="home-section"><div class="wrap">
           <div class="sec-head"><h2>{st['latest']}</h2>
           <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a></div>
-          <ol class="index-list">{rows}</ol>
+          <ol class="index-list home-list">{rows}</ol>
           <div class="sec-head"><h2>{st['topics_head']}</h2></div>
           <div class="chips">{top_chips}</div>
           {more_block}
@@ -440,10 +449,14 @@ def main():
             pager += "</div>"
             art = f"""
             <article class="article-hero"><div class="wrap-narrow">
-              <div class="kicker">{st['article']}</div>
-              <h1>{html.escape(a['title'])}</h1>
-              <div class="meta"><span>{tgl(lang, a['date'])}</span><span aria-hidden="true">·</span><span>{a['mins']} {st['min_read']}</span></div>
-              {tags_html}
+              <div class="article-head">
+                <div class="kicker">{st['article']}</div>
+                <h1>{html.escape(a['title'])}</h1>
+                <div class="article-meta">
+                  <div class="meta"><span>{tgl(lang, a['date'])}</span><span aria-hidden="true">·</span><span>{a['mins']} {st['min_read']}</span></div>
+                  {tags_html}
+                </div>
+              </div>
               {cover}
             </div></article>
             <div class="article-body"><div class="wrap">

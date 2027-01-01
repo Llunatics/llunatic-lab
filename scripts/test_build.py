@@ -63,9 +63,11 @@ build.main()
 pub = ROOT / "public"
 ok((pub / "index.html").exists() and (pub / "id" / "index.html").exists(), "home EN+ID")
 ok((pub / "search.json").exists() and (pub / "id" / "search.json").exists(), "search.json")
+en_count = len([md for md in p.glob("*.md") if not md.name.endswith(".id.md")])
+id_count = len([md for md in p.glob("*.id.md")])
 sj = json.loads((pub / "search.json").read_text(encoding="utf-8"))
-ok(len(sj) == 9 and all("url" in a and a["url"].startswith("/artikel/") for a in sj),
-   "search.json 9 artikel EN, url valid")
+ok(len(sj) == en_count and all("url" in a and a["url"].startswith("/artikel/") for a in sj),
+   f"search.json {en_count} artikel EN, url valid")
 sm = (pub / "sitemap.xml").read_text(encoding="utf-8")
 # deep-5 (2026-10-20): lastmod halaman indeks = tanggal artikel terbaru
 # (deterministik), bukan hari build.
@@ -73,16 +75,18 @@ newest = max(build.parse_md(md)["date"] for md in p.glob("*.md"))
 ok(f"<lastmod>{newest}</lastmod>" in sm, "sitemap lastmod = artikel terbaru")
 ok("https://lab.llunaticsys.web.id/artikel/" in sm, "sitemap URL absolut")
 rss = (pub / "id" / "rss.xml").read_text(encoding="utf-8")
-ok(rss.count("<item>") == 9 and "<language>id</language>" in rss, "RSS ID 9 item")
+expected_rss = min(20, id_count)
+ok(rss.count("<item>") == expected_rss and "<language>id</language>" in rss, f"RSS ID {expected_rss} item")
 # og:image absolut di semua halaman artikel
 bad_og = [f for f in (pub / "artikel").rglob("index.html")
           if 'og:image" content="/assets' in f.read_text(encoding="utf-8")]
 ok(not bad_og, "og:image absolut")
 # tidak ada id duplikat per halaman artikel
-for f in (pub / "artikel").rglob("index.html"):
+art_files = list((pub / "artikel").rglob("index.html")) + list((pub / "id" / "artikel").rglob("index.html"))
+for f in art_files:
     ids = re.findall(r'id="([^"]+)"', f.read_text(encoding="utf-8"))
     assert len(ids) == len(set(ids)), "id duplikat di " + str(f)
-ok(True, "tidak ada id duplikat di 18 halaman artikel")
+ok(True, f"tidak ada id duplikat di {len(art_files)} halaman artikel")
 # hreflang ada di halaman artikel EN yang punya pasangan ID
 art = (pub / "artikel" / "nuclei-poc-to-template" / "index.html").read_text(encoding="utf-8")
 ok('hreflang="id"' in art and 'hreflang="en"' in art, "hreflang EN<->ID")

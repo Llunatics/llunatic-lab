@@ -61,16 +61,6 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --dur-1: 120ms;
   --dur-2: 200ms;
-
-  /* migration aliases (removed in Phase 9) */
-  --ink: var(--fg);
-  --ink-dim: var(--fg-2);
-  --ink-faint: var(--fg-3);
-  --line: var(--border);
-  --line-strong: var(--border-strong);
-  --radius: var(--r-lg);
-  --sans: var(--font-sans);
-  --mono: var(--font-mono);
 }
 
 [data-theme="light"] {

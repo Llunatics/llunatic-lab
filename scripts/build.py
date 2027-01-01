@@ -26,9 +26,9 @@ S = {
     "lang": "en", "other_lang": "id", "other_label": "ID",
     "nav_archive": "Archive", "nav_about": "About",
     "rss_url": "/rss.xml",
-    "search_ph": "search articles…",
-    "search_hint": "type at least 2 characters · esc to close · ctrl+k anywhere",
-    "search_empty": "nothing found — try another keyword.",
+    "search_ph": "Search articles…",
+    "search_hint": "Type 2+ characters · Esc to close · Ctrl K anywhere",
+    "search_empty": "Nothing found — try another keyword.",
     "foot_tag": "Security notes from the dark side of the internet",
     "kicker_hero": "Security notes from the dark side of the internet",
     "hero_h1": "Security notes for those who refuse to be the next victim.",
@@ -67,9 +67,9 @@ S = {
     "lang": "id", "other_lang": "en", "other_label": "EN",
     "nav_archive": "Arsip", "nav_about": "Tentang",
     "rss_url": "/id/rss.xml",
-    "search_ph": "cari artikel…",
-    "search_hint": "ketik minimal 2 huruf · esc untuk tutup · ctrl+k dari mana saja",
-    "search_empty": "nggak ketemu — coba kata kunci lain.",
+    "search_ph": "Cari artikel…",
+    "search_hint": "Ketik 2+ huruf · Esc untuk tutup · Ctrl K dari mana saja",
+    "search_empty": "Tidak ditemukan — coba kata kunci lain.",
     "foot_tag": "Catatan keamanan dari sisi gelap internet",
     "kicker_hero": "Catatan keamanan dari sisi gelap internet",
     "hero_h1": "Catatan keamanan untuk yang tidak mau jadi korban berikutnya.",
@@ -465,10 +465,10 @@ def main():
         for a in arts:
             by_year.setdefault(a["date"][:4], []).append(a)
         arch = (f'<div class="page-head"><div class="wrap"><div class="kicker">'
-                f'<span class="dot"></span>{st["archive_kicker"]}</div>'
+                f'{st["archive_kicker"]}</div>'
                 f'<h1>{st["archive_h1"]}</h1></div></div><div class="wrap">')
         for year in sorted(by_year, reverse=True):
-            arch += f'<div class="arch-year">— {year}</div><ol class="index-list">'
+            arch += f'<div class="arch-year">{year}</div><ol class="index-list">'
             arch += "\n".join(index_row(a, i + 1, lang)
                               for i, a in enumerate(sorted(by_year[year],
                                                            key=lambda x: x["date"], reverse=True)))
@@ -485,7 +485,7 @@ def main():
             tagged = [a for a in arts if t in a["tags"]]
             rows = "\n".join(index_row(a, i + 1, lang) for i, a in enumerate(tagged))
             c = (f'<div class="page-head"><div class="wrap"><div class="kicker">'
-                 f'<span class="dot"></span>{st["topic_kicker"]}</div><h1>#{t}</h1></div></div>'
+                 f'{st["topic_kicker"]}</div><h1><span class="tag-hash">#</span>{t}</h1></div></div>'
                  f'<div class="wrap"><ol class="index-list">{rows}</ol></div>')
             d = pre / "tag" / t; d.mkdir(parents=True)
             page._cur = tag_url(t, lang)
@@ -496,18 +496,18 @@ def main():
         # ---- about ----
         about = f"""
         <div class="page-head"><div class="wrap">
-          <div class="kicker"><span class="dot"></span>{st['about_kicker']}</div>
+          <div class="kicker">{st['about_kicker']}</div>
           <h1>{st['about_h1']}</h1>
         </div></div>
         <div class="wrap"><div class="about-grid"><div>
           <p class="big">{st['about_p1']}</p>
-          <p style="margin-top:20px;color:var(--ink-dim)">{st['about_p2']}</p>
+          <p class="muted">{st['about_p2']}</p>
         </div><div>
-          <p style="color:var(--ink-dim)">{st['about_p3']}</p>
+          <p class="muted">{st['about_p3']}</p>
         </div></div>
         <div class="stat-row">
-          <div class="stat"><b>{len(arts):02d}</b><span>{st['about_s1']}</span></div>
-          <div class="stat"><b>{len(all_tags):02d}</b><span>{st['about_s2']}</span></div>
+          <div class="stat"><b>{len(arts)}</b><span>{st['about_s1']}</span></div>
+          <div class="stat"><b>{len(all_tags)}</b><span>{st['about_s2']}</span></div>
           <div class="stat"><b>3–4×</b><span>{st['about_s3']}</span></div>
         </div></div>"""
         d = pre / "tentang"; d.mkdir(parents=True)

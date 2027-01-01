@@ -650,6 +650,7 @@ a.tag[href$="/kev/"]::before {
   margin: var(--s-4) 0 var(--s-4);
 }
 .page-head h1 em { font-style: normal; color: inherit; font-weight: inherit; }
+.tag-hash { color: var(--fg-3); font-weight: 400; }
 .about-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -662,6 +663,8 @@ a.tag[href$="/kev/"]::before {
   font-size: var(--fs-lg);
   line-height: var(--lh-ui);
 }
+.about-grid .muted { color: var(--fg-2); }
+.about-grid .big + .muted { margin-top: var(--s-5); }
 .stat-row {
   display: grid;
   grid-template-columns: 1fr;

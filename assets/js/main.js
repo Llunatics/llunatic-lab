@@ -169,8 +169,12 @@
     btn.addEventListener("click", function () {
       navigator.clipboard.writeText(code.innerText).then(function () {
         btn.classList.remove("is-error");
+        btn.classList.add("is-copied");
         btn.textContent = "Copied";
-        setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+        setTimeout(function () {
+          btn.classList.remove("is-copied");
+          btn.textContent = "Copy";
+        }, 1600);
       }).catch(function () {
         btn.classList.add("is-error");
         btn.textContent = "Copy failed";
@@ -335,6 +339,23 @@
       }
     });
   }
+
+  /* ---------- ticker: clone items once for seamless left-scrolling marquee ---------- */
+  document.querySelectorAll(".ticker-track").forEach(function (track) {
+    if (track.getAttribute("data-cloned") === "1") return;
+    var items = Array.prototype.slice.call(track.children);
+    if (!items.length) return;
+    var frag = document.createDocumentFragment();
+    items.forEach(function (node) {
+      var clone = node.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      if (clone.tagName === "A") clone.setAttribute("tabindex", "-1");
+      frag.appendChild(clone);
+    });
+    track.appendChild(frag);
+    track.setAttribute("data-cloned", "1");
+    if (track.parentElement) track.parentElement.classList.add("is-ready");
+  });
 
   /* ---------- footer year ---------- */
   document.querySelectorAll(".js-year").forEach(function (el) {

@@ -33,7 +33,7 @@ S = {
     "search_empty": "Nothing found — try another keyword.",
     "foot_tag": "Security notes from the dark side of the internet",
     "kicker_hero": "Security notes from the dark side of the internet",
-    "hero_h1": "Security notes for those who refuse to be the next victim.",
+    "hero_h1": "Security <em>notes</em> for those who refuse to be the <em>next victim.</em>",
     "lede": ("Threat intel, tutorials, and cybersecurity case breakdowns. "
              "Technical terms come with explanations: hover or tap "
              "dotted-underlined words."),
@@ -44,10 +44,10 @@ S = {
     "min_read": "min read", "article": "Article",
     "prev": "← Previous", "next": "Next →",
     "contents": "Contents",
-    "archive_kicker": "Archive", "archive_h1": "All writings.",
+    "archive_kicker": "Archive", "archive_h1": "All <em>writings.</em>",
     "archive_title": "Archive", "archive_desc": "Every article on llunatic-lab.",
     "topic_kicker": "Topic",
-    "about_kicker": "About", "about_h1": "A small lab for cybersecurity.",
+    "about_kicker": "About", "about_h1": "A small lab for <em>cybersecurity.</em>",
     "about_title": "About", "about_desc": "About llunatic-lab.",
     "home_title": "Cybersecurity notes",
     "home_desc": "Threat intel, tutorials, and cybersecurity case breakdowns — llunatic-lab.",
@@ -76,7 +76,7 @@ S = {
     "search_empty": "Tidak ditemukan — coba kata kunci lain.",
     "foot_tag": "Catatan keamanan dari sisi gelap internet",
     "kicker_hero": "Catatan keamanan dari sisi gelap internet",
-    "hero_h1": "Catatan keamanan untuk yang tidak mau jadi korban berikutnya.",
+    "hero_h1": "Catatan <em>keamanan</em> untuk yang tidak mau jadi korban <em>berikutnya.</em>",
     "lede": ("Threat intel, tutorial, dan bedah kasus keamanan siber. "
              "Istilah teknis ada penjelasannya: arahkan kursor atau ketuk "
              "kata bergaris titik-titik. Istilah teknis dibiarkan dalam bahasa Inggris."),
@@ -87,10 +87,10 @@ S = {
     "min_read": "mnt baca", "article": "Artikel",
     "prev": "← Sebelumnya", "next": "Berikutnya →",
     "contents": "Daftar isi",
-    "archive_kicker": "Arsip", "archive_h1": "Semua tulisan.",
+    "archive_kicker": "Arsip", "archive_h1": "Semua <em>tulisan.</em>",
     "archive_title": "Arsip", "archive_desc": "Semua artikel di llunatic-lab.",
     "topic_kicker": "Topik",
-    "about_kicker": "Tentang", "about_h1": "Lab kecil untuk keamanan siber.",
+    "about_kicker": "Tentang", "about_h1": "Lab kecil untuk <em>keamanan siber.</em>",
     "about_title": "Tentang", "about_desc": "Tentang llunatic-lab.",
     "home_title": "Catatan keamanan siber",
     "home_desc": "Threat intel, tutorial, dan bedah kasus keamanan siber — llunatic-lab.",
@@ -339,7 +339,7 @@ def index_row(a, n, lang):
     )
     return f"""<li class="index-row rv">
       <div class="row-body">
-        <div class="meta"><span>{tgl(lang, a['date'])}</span><span aria-hidden="true">·</span><span>{a['mins']} {S[lang]['min_read']}</span></div>
+        <div class="meta"><span class="row-num" aria-hidden="true">{n:02d}</span><span class="meta-sep" aria-hidden="true">·</span><span>{tgl(lang, a['date'])}</span><span aria-hidden="true">·</span><span>{a['mins']} {S[lang]['min_read']}</span></div>
         <h3><a href="{url}">{html.escape(a['title'])}</a></h3>
         <p class="excerpt">{html.escape(a['excerpt'])}</p>
         {tags_html}
@@ -357,7 +357,7 @@ def toc_html(toc, lang):
 
 def author_box(lang):
     st = S[lang]
-    return (f'<div class="author-box rv"><div class="kicker">'
+    return (f'<div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>'
             f'{st["author_kicker"]}</div><p>{st["author_bio"]}</p></div>')
 
 # ---------------- build ----------------
@@ -395,6 +395,10 @@ def main():
 
         # ---- home ----
         rows = "\n".join(index_row(a, i + 1, lang) for i, a in enumerate(arts[:6]))
+        ticker_items = "".join(
+            f'<a class="ticker-item" href="{art_url(a["slug"], lang)}">{html.escape(a["title"])}</a>'
+            for a in arts[:8]
+        )
         tag_counts = Counter(t for a in arts for t in a["tags"])
         ranked_tags = sorted(tag_counts.items(), key=lambda kv: (-kv[1], kv[0]))
         top_chips = "".join(
@@ -412,11 +416,13 @@ def main():
         )
         home = f"""
         <section class="hero"><div class="wrap">
-          <div class="kicker">{st['kicker_hero']}</div>
+          <div class="kicker"><span class="dot" aria-hidden="true"></span>{st['kicker_hero']}</div>
           <h1>{st['hero_h1']}</h1>
           <p class="lede">{st['lede']}</p>
           <div class="hero-meta"><span><b>{len(arts)}</b> {st['stats_articles']}</span><span aria-hidden="true">·</span><span><b>{len(all_tags)}</b> {st['stats_topics']}</span><span aria-hidden="true">·</span><span>{st['stats_freq']}</span></div>
-        </div></section>
+        </div>
+        <div class="ticker" role="region" aria-label="{st['latest']}"><div class="ticker-track">{ticker_items}</div></div>
+        </section>
         <section class="home-section"><div class="wrap">
           <div class="sec-head rv"><h2>{st['latest']}</h2>
           <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a></div>

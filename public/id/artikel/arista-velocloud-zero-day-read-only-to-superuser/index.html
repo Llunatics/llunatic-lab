@@ -8,10 +8,10 @@
 <meta property="og:title" content="Dari Read-Only Jadi Superuser: Zero-Day VeloCloud Arista dan Serangan Ketiga ke Control Plane SD-WAN">
 <meta property="og:description" content="Advisory Arista 22 Oktober menggambarkan celah SQL injection yang mengubah akun VeloCloud paling rendah haknya menjadi operator penuh — celah Orchestrator ketiga yang dieksploitasi sejak Juli, dan yang pertama hanya membutuhkan login.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23ededed'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/arista-velocloud-zero-day-read-only-to-superuser.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/arista-velocloud-zero-day-read-only-to-superuser/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/arista-velocloud-zero-day-read-only-to-superuser/">
@@ -22,7 +22,7 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" href="/id/">llunatic-lab</a>
+    <a class="brand" href="/id/">llunatic-lab<span class="cursor" aria-hidden="true">_</span></a>
     <div class="nav-links">
       <a class="nav-archive" href="/id/arsip/">Arsip</a>
       <a class="nav-about" href="/id/tentang/">Tentang</a>
@@ -95,7 +95,7 @@
 <p>Industri keamanan suka berkata &quot;assume breach.&quot; Kisah VeloCloud memberi frasa itu sisi yang lebih tajam: asumsikan juga bahwa akun dengan hak paling rendah adalah vektor breach. Pengguna read-only seharusnya adalah akun yang aman — akun yang bisa dibagikan bebas karena tidak <em>bisa</em> melakukan apa-apa. Tiga celah yang dieksploitasi dalam tiga bulan kini telah menghancurkan asumsi itu dua kali lipat: pertama dengan tidak membutuhkan login sama sekali, lalu dengan hanya membutuhkan login terlemah.</p>
 <p>Orchestrator adalah otak dari WAN. Ketika otak itu punya celah yang mengubah pengamat menjadi operator, penambalan bukan jendela pemeliharaan — melainkan keadaan darurat. Periksa versimu, batasi akses ke antarmuka, dan buru log-mu. Para penyerang, kata Arista, sudah melakukannya.</p>
 <hr>
-<p><em>Sumber: <a href="https://thehackernews.com/2026/10/arista-warns-of-critical-velocloud-sql.html">Advisory Arista, 22 Oktober 2026, via The Hacker News</a>; <a href="https://www.cryptopolitan.com/arista-patches-exploited-velocloud-zero-day-as-sd-wan-risks-mount/">Arista patches exploited VeloCloud zero-day (Cryptopolitan, Oktober 2026)</a>.</em></p><div class="author-box rv"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/php2shell-runtime-rce/"><span class="dir">← Sebelumnya</span><span class="t">PHP2Shell: Saat Runtime-nya Sendiri yang Jadi Celah — Bedah Kasus</span></a><a class="next" href="/id/artikel/mark-of-the-web-lab/"><span class="dir">Berikutnya →</span><span class="t">Stiker Tak Kasat Mata yang Menjaga Windows: Lab Hands-On Mark of the Web</span></a></div></div>
+<p><em>Sumber: <a href="https://thehackernews.com/2026/10/arista-warns-of-critical-velocloud-sql.html">Advisory Arista, 22 Oktober 2026, via The Hacker News</a>; <a href="https://www.cryptopolitan.com/arista-patches-exploited-velocloud-zero-day-as-sd-wan-risks-mount/">Arista patches exploited VeloCloud zero-day (Cryptopolitan, Oktober 2026)</a>.</em></p><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/php2shell-runtime-rce/"><span class="dir">← Sebelumnya</span><span class="t">PHP2Shell: Saat Runtime-nya Sendiri yang Jadi Celah — Bedah Kasus</span></a><a class="next" href="/id/artikel/mark-of-the-web-lab/"><span class="dir">Berikutnya →</span><span class="t">Stiker Tak Kasat Mata yang Menjaga Windows: Lab Hands-On Mark of the Web</span></a></div></div>
                 <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#apa-yang-sebenarnya-dikendalikan-velocloud-orchestrator">Apa yang sebenarnya dikendalikan VeloCloud Orchestrator</a></li><li><a href="#celahnya-cve-2026-114625">Celahnya: CVE-2026-114625</a></li><li><a href="#serangan-ketiga-sejak-juli">Serangan ketiga sejak Juli</a></li><li><a href="#siapa-yang-terdampak-dan-apa-perbaikannya">Siapa yang terdampak, dan apa perbaikannya</a></li><li><a href="#memburu-jejak-kompromi">Memburu jejak kompromi</a></li><li><a href="#checklist-mitigasi">Checklist mitigasi</a></li><li><a href="#penutup">Penutup</a></li></ol></aside>
               </div>
             </div></div>

@@ -8,10 +8,10 @@
 <meta property="og:title" content="The Empty Token That Logged Attackers In as Admin: Xen Orchestra CVE-2026-133469">
 <meta property="og:description" content="On November 10, Vates disclosed a critical flaw in Xen Orchestra: a single crafted cookie carrying an empty JSON object — {} — could log an attacker in as administrator, no password required. It is actively exploited, it leaves no trace in the auth logs, and CISA gave federal agencies three days to fix it.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23ededed'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/xen-orchestra-empty-token-admin.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/xen-orchestra-empty-token-admin/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/xen-orchestra-empty-token-admin/">
@@ -22,7 +22,7 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" href="/">llunatic-lab</a>
+    <a class="brand" href="/">llunatic-lab<span class="cursor" aria-hidden="true">_</span></a>
     <div class="nav-links">
       <a class="nav-archive" href="/arsip/">Archive</a>
       <a class="nav-about" href="/tentang/">About</a>
@@ -82,7 +82,7 @@
 <li>NVD entry for CVE-2026-133469 — https://nvd.nist.gov/vuln/detail/CVE-2026-133469</li>
 <li>CISA Known Exploited Vulnerabilities catalog — https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133469</li>
 <li>GitHub advisory GHSA-2r3w-c2vx-fv5g — https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-2r3w-c2vx-fv5g</li>
-</ul><div class="author-box rv"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/todoist-breach-stolen-credential-chain/"><span class="dir">← Previous</span><span class="t">Todoist Breach: How One Stolen Credential Chained Its Way Into Production</span></a><a class="next" href="/artikel/wp-rocket-cve-2026-125812-fleet-audit/"><span class="dir">Next →</span><span class="t">Audit Your WordPress Fleet for WP Rocket CVE-2026-125812 Before the Bots Do</span></a></div></div>
+</ul><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/todoist-breach-stolen-credential-chain/"><span class="dir">← Previous</span><span class="t">Todoist Breach: How One Stolen Credential Chained Its Way Into Production</span></a><a class="next" href="/artikel/wp-rocket-cve-2026-125812-fleet-audit/"><span class="dir">Next →</span><span class="t">Audit Your WordPress Fleet for WP Rocket CVE-2026-125812 Before the Bots Do</span></a></div></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#why-this-one-console-matters-so-much">Why this one console matters so much</a></li><li><a href="#how-an-empty-object-becomes-an-admin">How an empty object becomes an admin</a></li><li><a href="#the-worst-part-it-leaves-no-log">The worst part: it leaves no log</a></li><li><a href="#what-the-observed-campaign-leaves-behind">What the observed campaign leaves behind</a></li><li><a href="#what-to-do-now">What to do now</a></li><li><a href="#the-lesson-in-two-characters">The lesson in two characters</a></li><li><a href="#sources">Sources</a></li></ol></aside>
               </div>
             </div></div>

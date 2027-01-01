@@ -8,10 +8,10 @@
 <meta property="og:title" content="Shirudo: OpenAI and Cisco&#x27;s eBPF Shield for the Patch Gap">
 <meta property="og:description" content="A critical vulnerability drops on a Friday. The patch lands weeks later. On November 23, 2026, OpenAI and Cisco open-sourced Shirudo — an eBPF runtime that lets an AI agent write a temporary shield for the flaw and load it onto live Linux systems, no reboot required.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23ededed'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/shirudo-openai-cisco-ebpf-shields.jpg"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/shirudo-openai-cisco-ebpf-shields/"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/shirudo-openai-cisco-ebpf-shields/">
@@ -22,7 +22,7 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" href="/">llunatic-lab</a>
+    <a class="brand" href="/">llunatic-lab<span class="cursor" aria-hidden="true">_</span></a>
     <div class="nav-links">
       <a class="nav-archive" href="/arsip/">Archive</a>
       <a class="nav-about" href="/tentang/">About</a>
@@ -74,7 +74,7 @@
 <li><strong>Watch the shield catalog.</strong> The project&#x27;s real value will arrive when tested shields ship alongside disclosures. Until then, every shield is a custom job — and custom kernel code written by an agent is exactly the thing that needs the signed, TPM-attested pipeline Shirudo is building.</li>
 <li><strong>Keep patching.</strong> A shield is a seatbelt, not a repair. It keeps you alive while the fix is built; it is not a reason to skip the fix.</li>
 </ol>
-<p>Greg Brockman, OpenAI&#x27;s president and co-founder, put it plainly at the launch: &quot;Finding a bug today doesn&#x27;t mean you can patch every system tomorrow.&quot; That sentence is the whole thesis. The patch gap is not a scheduling failure — it is a structural fact of how software ships. Shirudo is the first serious attempt to defend inside that gap instead of just apologizing for it. Whether it works at scale is still an open question, and the honest answer is that nobody knows yet. But for the first time, someone is building the tooling to find out — in the open, with the code public, and with the trust model designed first. That alone makes it worth your attention.</p><div class="author-box rv"><div class="kicker">Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/certificate-transparency/"><span class="dir">← Previous</span><span class="t">Certificate Transparency: The Public Ledger That Catches Rogue Certificates</span></a><a class="next" href="/artikel/todoist-breach-stolen-credential-chain/"><span class="dir">Next →</span><span class="t">Todoist Breach: How One Stolen Credential Chained Its Way Into Production</span></a></div></div>
+<p>Greg Brockman, OpenAI&#x27;s president and co-founder, put it plainly at the launch: &quot;Finding a bug today doesn&#x27;t mean you can patch every system tomorrow.&quot; That sentence is the whole thesis. The patch gap is not a scheduling failure — it is a structural fact of how software ships. Shirudo is the first serious attempt to defend inside that gap instead of just apologizing for it. Whether it works at scale is still an open question, and the honest answer is that nobody knows yet. But for the first time, someone is building the tooling to find out — in the open, with the code public, and with the trust model designed first. That alone makes it worth your attention.</p><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Written by</div><p><strong>kou</strong> documents what’s learned about threat intel, attack surface, and practical defense — from the dark side of the internet.</p></div><div class="pager rv"><a href="/artikel/certificate-transparency/"><span class="dir">← Previous</span><span class="t">Certificate Transparency: The Public Ledger That Catches Rogue Certificates</span></a><a class="next" href="/artikel/todoist-breach-stolen-credential-chain/"><span class="dir">Next →</span><span class="t">Todoist Breach: How One Stolen Credential Chained Its Way Into Production</span></a></div></div>
                 <aside class="toc"><h4>Contents</h4><ol><li><a href="#what-a-shield-actually-is">What a shield actually is</a></li><li><a href="#four-pillars-one-trust-problem">Four pillars, one trust problem</a></li><li><a href="#the-java4shell-test-and-why-it-matters-here">The Java4Shell test — and why it matters here</a></li><li><a href="#what-to-do-with-it-now">What to do with it now</a></li></ol></aside>
               </div>
             </div></div>

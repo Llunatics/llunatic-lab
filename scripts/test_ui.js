@@ -1,10 +1,17 @@
 /* Uji interaksi main.js llunatic-lab via jsdom — butuh server lokal di $LAB_PORT. */
 "use strict";
 const assert = require("assert");
-const { JSDOM } = require("jsdom");
+const { JSDOM, ResourceLoader } = require("jsdom");
 
 const PORT = process.env.LAB_PORT || "8125";
 const BASE = `http://127.0.0.1:${PORT}`;
+
+class LocalResources extends ResourceLoader {
+  fetch(url, options) {
+    if (!url.startsWith(BASE)) return Promise.resolve(Buffer.from(""));
+    return super.fetch(url, options);
+  }
+}
 
 (async () => {
   let n = 0;
@@ -12,7 +19,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 
   let revealObs = null;
   const dom = await JSDOM.fromURL(BASE + "/", {
-    runScripts: "dangerously", resources: "usable",
+    runScripts: "dangerously", resources: new LocalResources(),
     // jsdom tidak punya IntersectionObserver (ada di browser asli) — stub minimal
     beforeParse(window) {
       window.requestAnimationFrame = cb => { cb(); return 1; };
@@ -27,10 +34,13 @@ const BASE = `http://127.0.0.1:${PORT}`;
   const { document } = dom.window;
   const win = dom.window;
 
-  // 1. theme toggle: klik sungguhan
+  // 1. theme toggle: klik sungguhan + ticker marquee
   ok(document.documentElement.getAttribute("data-theme") === "dark", "tema awal dark");
   const langToggle = document.querySelector(".lang-toggle");
   ok(langToggle !== null && langToggle.getAttribute("href") === "/id/", "lang-toggle ada dan mengarah ke /id/");
+  const tickerTrack = document.querySelector(".ticker-track");
+  ok(tickerTrack !== null && tickerTrack.getAttribute("data-cloned") === "1", "ticker marquee aktif dan diduplikasi seamless");
+  ok(tickerTrack.querySelectorAll("a.ticker-item").length >= 16, "ticker berisi link artikel asli + klon loop");
   document.querySelector(".theme-toggle").click();
   ok(document.documentElement.getAttribute("data-theme") === "light", "toggle -> light");
   ok(win.localStorage.getItem("llunatic-theme") === "light", "tema tersimpan");
@@ -83,7 +93,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 
   // 3. halaman artikel dulu (tooltip + copy + TOC semuanya di sini)
   const dom2 = await JSDOM.fromURL(BASE + "/artikel/nuclei-poc-to-template/", {
-    runScripts: "dangerously", resources: "usable",
+    runScripts: "dangerously", resources: new LocalResources(),
     beforeParse(window) {
       window.IntersectionObserver = class {
         constructor(cb) { this.cb = cb; }
@@ -135,7 +145,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 
   // 5. prefers-reduced-motion mematikan scroll reveal
   const dom3 = await JSDOM.fromURL(BASE + "/", {
-    runScripts: "dangerously", resources: "usable",
+    runScripts: "dangerously", resources: new LocalResources(),
     beforeParse(window) {
       window.matchMedia = q => ({ matches: q.includes("prefers-reduced-motion"), addEventListener() {}, removeEventListener() {} });
       window.IntersectionObserver = class {

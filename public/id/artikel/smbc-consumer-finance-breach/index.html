@@ -8,10 +8,10 @@
 <meta property="og:title" content="Satu Penjamin, 189 Bank: Pembobolan SMBC Consumer Finance">
 <meta property="og:description" content="Kamu tidak pernah membuka rekening di SMBC Consumer Finance — tapi kalau kamu pernah mengambil pinjaman kartu dari salah satu dari 189 bank Jepang, nama, penghasilan, dan nomor SIM kamu mungkin tersimpan di sistem penjaminnya. Pada 2 November, seorang penyusup membawa pergi data hingga 320.118 orang.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23ededed'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/smbc-consumer-finance-breach.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/smbc-consumer-finance-breach/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/smbc-consumer-finance-breach/">
@@ -22,7 +22,7 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" href="/id/">llunatic-lab</a>
+    <a class="brand" href="/id/">llunatic-lab<span class="cursor" aria-hidden="true">_</span></a>
     <div class="nav-links">
       <a class="nav-archive" href="/id/arsip/">Arsip</a>
       <a class="nav-about" href="/id/tentang/">Tentang</a>
@@ -88,7 +88,7 @@
 <p><strong>Kalau kamu melakukan outsourcing atas sesuatu yang sensitif:</strong> pembobolan vendormu adalah pembobolanmu. Petakan setiap pihak ketiga yang memegang data nasabahmu, mintalah bukti isolasi tenant dan penegakan retensi mereka, dan latihlah hari ketika &quot;belum ada kehilangan data yang terkonfirmasi&quot; berubah menjadi ralat.</p>
 <p>Pembobolan SMBCCF tidak terjadi karena satu bank ceroboh. Ia terjadi karena 189 bank berbagi satu penjamin, satu database, dan satu asumsi: bahwa sistem orang lain adalah masalah orang lain. Padahal tidak pernah begitu.</p>
 <hr>
-<p><em>Sumber: Pemberitahuan SMBCCF 5 November 2026 sebagaimana dilaporkan The CyberSec Guru, Security Taisaku Lab, dan pemberitahuan bank mitra dari Resona Group, Bank of Yokohama, dan Docomo SMTB Net Bank; pemberitahuan NTT Docomo 5 November 2026.</em></p><div class="author-box rv"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/cloudflare-security-audit-skill/"><span class="dir">← Sebelumnya</span><span class="t">Ubah Agen Coding-mu Menjadi Auditor Keamanan: Mengenal Security-Audit Skill Open-Source dari Cloudflare</span></a><a class="next" href="/id/artikel/sshole-openssh-alpine-auth-bypass/"><span class="dir">Berikutnya →</span><span class="t">sshole: Bug OpenSSH yang Membuatmu Login ke Akun Tanpa Password</span></a></div></div>
+<p><em>Sumber: Pemberitahuan SMBCCF 5 November 2026 sebagaimana dilaporkan The CyberSec Guru, Security Taisaku Lab, dan pemberitahuan bank mitra dari Resona Group, Bank of Yokohama, dan Docomo SMTB Net Bank; pemberitahuan NTT Docomo 5 November 2026.</em></p><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/cloudflare-security-audit-skill/"><span class="dir">← Sebelumnya</span><span class="t">Ubah Agen Coding-mu Menjadi Auditor Keamanan: Mengenal Security-Audit Skill Open-Source dari Cloudflare</span></a><a class="next" href="/id/artikel/sshole-openssh-alpine-auth-bypass/"><span class="dir">Berikutnya →</span><span class="t">sshole: Bug OpenSSH yang Membuatmu Login ke Akun Tanpa Password</span></a></div></div>
                 <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#penjamin-di-balik-meja">Penjamin di balik meja</a></li><li><a href="#linimasa-kabar-aman-yang-bertahan-tiga-hari">Linimasa: kabar &quot;aman&quot; yang bertahan tiga hari</a></li><li><a href="#apa-yang-bocor-dan-apa-yang-tidak">Apa yang bocor — dan apa yang tidak</a></li><li><a href="#ekor-data-25-tahun">Ekor data 25 tahun</a></li><li><a href="#kenapa-dataset-ini-berbahaya">Kenapa dataset ini berbahaya</a></li><li><a href="#tiga-kegagalan-struktural">Tiga kegagalan struktural</a></li><li><a href="#apa-yang-harus-dilakukan-sekarang">Apa yang harus dilakukan sekarang</a></li></ol></aside>
               </div>
             </div></div>

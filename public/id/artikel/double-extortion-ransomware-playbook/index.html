@@ -8,10 +8,10 @@
 <meta property="og:title" content="Double Extortion: Cara Kerja Ransomware Modern yang Sebenarnya">
 <meta property="og:description" content="Ransomware modern tidak peduli dengan backup kamu — penyerang mencuri data dulu, baru mengenkripsi, lalu menekanmu dari tiga arah sekaligus. Berikut playbook lengkapnya, dari akses awal sampai leak site, berdasarkan laporan Semperis Oktober 2026 dan kasus-kasus nyata bulan ini.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Ctext x='9' y='22' font-family='monospace' font-size='16' fill='%23ededed'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("llunatic-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <meta property="og:image" content="https://lab.llunaticsys.web.id/assets/covers/double-extortion-ransomware-playbook.jpg"><link rel="alternate" hreflang="id" href="https://lab.llunaticsys.web.id/id/artikel/double-extortion-ransomware-playbook/"><link rel="alternate" hreflang="en" href="https://lab.llunaticsys.web.id/artikel/double-extortion-ransomware-playbook/">
@@ -22,7 +22,7 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="brand" href="/id/">llunatic-lab</a>
+    <a class="brand" href="/id/">llunatic-lab<span class="cursor" aria-hidden="true">_</span></a>
     <div class="nav-links">
       <a class="nav-archive" href="/id/arsip/">Arsip</a>
       <a class="nav-about" href="/id/tentang/">Tentang</a>
@@ -89,7 +89,7 @@
 </ol>
 <h2 id="penutup"><span class="hnum">07</span>Penutup</h2>
 <p>Ransomware sudah lama berhenti menjadi sekadar masalah malware. Kini ia bisnis tekanan — mesin yang mengubah datamu sendiri, infrastruktur identitasmu sendiri, dan ketakutanmu sendiri menjadi daya tawar. Para kru sudah mengindustrikannya: leak site berestetika log audit, listing tersamar sebagai timer hitung mundur, AI yang mengerjakan recon.</p>
-<p>Pertahananmu harus sama sistematisnya. Bukan satu peluru perak, melainkan rantai peluru: keraskan pintu depan, awasi lorong-lorongnya, kunci sistem identitas, simpan backup yang tak bisa disentuh penyerang, dan latih hari buruk itu sebelum ia tiba. Karena di 2026, catatan tebusan bukan lagi awal serangan — melainkan <em>akhir</em> dari serangan yang dimulai berminggu-minggu sebelum kamu menyadarinya.</p><div class="author-box rv"><div class="kicker">Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/phishing-email-autopsy-lab/"><span class="dir">← Sebelumnya</span><span class="t">Bedah Email Phishing Seperti Analis: Lab Hands-On dari Gelombang Undangan Kalender Palsu</span></a><a class="next" href="/id/artikel/nuclei-poc-to-template/"><span class="dir">Berikutnya →</span><span class="t">Dari PoC ke Deteksi dalam Hitungan Menit: Template Nuclei Pertamamu</span></a></div></div>
+<p>Pertahananmu harus sama sistematisnya. Bukan satu peluru perak, melainkan rantai peluru: keraskan pintu depan, awasi lorong-lorongnya, kunci sistem identitas, simpan backup yang tak bisa disentuh penyerang, dan latih hari buruk itu sebelum ia tiba. Karena di 2026, catatan tebusan bukan lagi awal serangan — melainkan <em>akhir</em> dari serangan yang dimulai berminggu-minggu sebelum kamu menyadarinya.</p><div class="author-box rv"><div class="kicker"><span class="dot" aria-hidden="true"></span>Ditulis oleh</div><p><strong>kou</strong> mendokumentasikan threat intel, attack surface, dan pertahanan praktis — dari sisi gelap internet.</p></div><div class="pager rv"><a href="/id/artikel/phishing-email-autopsy-lab/"><span class="dir">← Sebelumnya</span><span class="t">Bedah Email Phishing Seperti Analis: Lab Hands-On dari Gelombang Undangan Kalender Palsu</span></a><a class="next" href="/id/artikel/nuclei-poc-to-template/"><span class="dir">Berikutnya →</span><span class="t">Dari PoC ke Deteksi dalam Hitungan Menit: Template Nuclei Pertamamu</span></a></div></div>
                 <aside class="toc"><h4>Daftar isi</h4><ol><li><a href="#tahap-1-masuk-ke-dalam-initial-access">Tahap 1: masuk ke dalam (initial access)</a></li><li><a href="#tahap-2-menyebar-di-dalam-lateral-movement-dan-persistence">Tahap 2: menyebar di dalam (lateral movement dan persistence)</a></li><li><a href="#tahap-3-pencurian-yang-sunyi-exfiltration">Tahap 3: pencurian yang sunyi (exfiltration)</a></li><li><a href="#tahap-4-enkripsi-dan-leak-site">Tahap 4: enkripsi dan leak site</a></li><li><a href="#tahap-5-tekanan-ganda-termasuk-kamu-secara-pribadi">Tahap 5: tekanan ganda — termasuk kamu, secara pribadi</a></li><li><a href="#yang-benar-benar-membantu-selain-punya-backup">Yang benar-benar membantu (selain &quot;punya backup&quot;)</a></li><li><a href="#penutup">Penutup</a></li></ol></aside>
               </div>
             </div></div>

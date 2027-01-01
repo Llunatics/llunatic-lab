@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Graf — llunatic-lab</title>
-<meta name="description" content="Graf node interaktif yang menghubungkan catatan keamanan, CVE, dan topik di llunatic-lab.">
-<meta property="og:title" content="Graf">
-<meta property="og:description" content="Graf node interaktif yang menghubungkan catatan keamanan, CVE, dan topik di llunatic-lab.">
+<title>Graf Indeks — llunatic-lab</title>
+<meta name="description" content="Graf node indeks keamanan yang menghubungkan catatan, CVE, dan topik di llunatic-lab.">
+<meta property="og:title" content="Graf Indeks">
+<meta property="og:description" content="Graf node indeks keamanan yang menghubungkan catatan, CVE, dan topik di llunatic-lab.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,6 @@
   <div class="nav-inner">
     <a class="brand" href="/id/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
     <div class="nav-links">
-      <a class="nav-link" href="/id/graph/">Graf</a>
       <a class="nav-link" href="/id/arsip/">Arsip</a>
       <a class="nav-link" href="/id/tentang/">Tentang</a>
       <a class="lang-toggle" href="/graph/" aria-label="Switch language">EN</a>
@@ -35,42 +34,61 @@
 </nav>
 
 <main id="main-content">
-
-        <div class="page-head graph-page-head"><div class="wrap">
-          <div class="hero-path"><span>Graf</span><span class="sep" aria-hidden="true">/</span><span>52 tulisan</span><span class="sep" aria-hidden="true">·</span><span>109 topik</span></div>
-          <h1>Graf <em>pengetahuan.</em></h1>
-        </div></div>
-        <div class="wrap graph-page-wrap">
-          <div class="graph-shell graph-mode-page" data-graph-mount data-graph-src="/id/graph.json" data-graph-mode="page" data-label-open-article="Buka catatan →" data-label-open-tag="Lihat topik →" data-label-nodes="node" data-label-links="tautan">
-      <div class="graph-toolbar">
-        <div class="graph-search-wrap">
-          <input type="search" class="graph-search" placeholder="Saring artikel atau #tag…" aria-label="Saring artikel atau #tag…">
+<section class="intel-console" data-graph-mount data-graph-src="/id/graph.json" data-graph-i18n="{&quot;statusInit&quot;: &quot;mendekripsi indeks…&quot;, &quot;statusReady&quot;: &quot;sinyal terkunci&quot;, &quot;statusFilter&quot;: &quot;filter&quot;, &quot;statusMatch&quot;: &quot;cocok&quot;, &quot;entries&quot;: &quot;catatan&quot;, &quot;topics&quot;: &quot;topik&quot;, &quot;nodes&quot;: &quot;node&quot;, &quot;links&quot;: &quot;tautan&quot;, &quot;minShort&quot;: &quot;mnt&quot;, &quot;dossierEntry&quot;: &quot;berkas // catatan&quot;, &quot;dossierTopic&quot;: &quot;indeks // filter topik&quot;, &quot;metaDate&quot;: &quot;tanggal&quot;, &quot;metaRead&quot;: &quot;baca&quot;, &quot;metaLinks&quot;: &quot;koneksi&quot;, &quot;metaTopics&quot;: &quot;topik&quot;, &quot;metaRelated&quot;: &quot;catatan terkait&quot;, &quot;metaEntries&quot;: &quot;catatan tertaut&quot;, &quot;openArticle&quot;: &quot;buka berkas →&quot;, &quot;openTag&quot;: &quot;buka indeks topik →&quot;, &quot;clickAgain&quot;: &quot;klik node lagi atau buka berkas&quot;, &quot;topicAgain&quot;: &quot;klik node lagi untuk indeks topik&quot;}">
+      <header class="intel-bar">
+        <div class="intel-bar-left">
+          <span class="intel-pulse" aria-hidden="true"></span>
+          <h1 class="intel-title">llunatic-lab // graf-indeks</h1>
+          <span class="intel-sep" aria-hidden="true">//</span>
+          <span class="intel-status" data-graph-status>mendekripsi indeks…</span>
         </div>
-        <div class="graph-controls">
-          <button type="button" class="graph-btn is-active" data-graph-toggle="tags" aria-pressed="true">Tag</button>
-          <button type="button" class="graph-btn is-active" data-graph-toggle="related" aria-pressed="true">Terkait</button>
-          <span class="graph-sep" aria-hidden="true"></span>
-          <button type="button" class="graph-btn graph-icon" data-graph-zoom="in" aria-label="Perbesar" title="Perbesar">+</button>
-          <button type="button" class="graph-btn graph-icon" data-graph-zoom="out" aria-label="Perkecil" title="Perkecil">−</button>
-          <button type="button" class="graph-btn" data-graph-zoom="fit" aria-label="Pas" title="Pas">Pas</button>
-          
+        <div class="intel-bar-right">
+          <label class="intel-search-wrap">
+            <span class="intel-prompt" aria-hidden="true">&gt;</span>
+            <input type="search" class="intel-search" placeholder="saring catatan atau #topik" aria-label="saring catatan atau #topik" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="intel-controls" role="toolbar" aria-label="Graph controls">
+            <button type="button" class="intel-ctrl is-active" data-graph-toggle="tags" aria-pressed="true">topik</button>
+            <span class="intel-sep" aria-hidden="true">/</span>
+            <button type="button" class="intel-ctrl is-active" data-graph-toggle="related" aria-pressed="true">lintas-taut</button>
+            <span class="intel-sep" aria-hidden="true">|</span>
+            <button type="button" class="intel-ctrl intel-ctrl-sym" data-graph-zoom="in" aria-label="Perbesar" title="Perbesar">+</button>
+            <button type="button" class="intel-ctrl intel-ctrl-sym" data-graph-zoom="out" aria-label="Perkecil" title="Perkecil">−</button>
+            <button type="button" class="intel-ctrl" data-graph-zoom="fit" aria-label="pas" title="pas">pas</button>
+          </div>
+        </div>
+      </header>
+      <div class="intel-stage">
+        <canvas class="intel-canvas" aria-label="Graf Indeks"></canvas>
+        <div class="intel-vignette" aria-hidden="true"></div>
+        <div class="intel-scanlines" aria-hidden="true"></div>
+        <aside class="intel-dossier" data-graph-dossier hidden aria-live="polite">
+          <div class="dossier-head">
+            <span class="dossier-kind" data-dossier-kind></span>
+            <button type="button" class="dossier-close" data-dossier-close aria-label="tutup">[×]</button>
+          </div>
+          <div class="dossier-body" data-dossier-body></div>
+          <div class="dossier-foot">
+            <a class="dossier-action" data-dossier-link href="#"></a>
+            <span class="dossier-hint" data-dossier-hint></span>
+          </div>
+        </aside>
+        <div class="intel-foot">
+          <div class="intel-legend">
+            <span class="intel-leg-item"><span class="intel-mark intel-mark-entry" aria-hidden="true"></span>Catatan</span>
+            <span class="intel-leg-item"><span class="intel-mark intel-mark-topic" aria-hidden="true"></span>Topik</span>
+            <span class="intel-leg-item intel-leg-hide-sm"><span class="intel-mark intel-mark-link" aria-hidden="true"></span>lintas-taut</span>
+          </div>
+          <div class="intel-telemetry">
+            <span data-graph-stats>52 catatan · 109 topik · 233 tautan</span>
+            <span class="intel-sep intel-leg-hide-sm" aria-hidden="true">·</span>
+            <span class="intel-zoom-readout intel-leg-hide-sm" data-graph-zoom-readout>1.00×</span>
+            <span class="intel-sep intel-leg-hide-md intel-hint-sep" aria-hidden="true">//</span>
+            <span class="intel-hint-text intel-leg-hide-md">seret · gulir/cubit · klik untuk inspeksi</span>
+          </div>
         </div>
       </div>
-      <div class="graph-stage">
-        <canvas class="graph-canvas" aria-label="Graf"></canvas>
-        <div class="graph-hud" data-graph-hud aria-live="polite">
-          <div class="graph-hud-title" data-graph-hud-title>161 node · 233 tautan</div>
-          <div class="graph-hud-meta" data-graph-hud-meta>Seret node · gulir atau cubit untuk zoom · klik artikel untuk buka</div>
-          <a class="graph-hud-link" data-graph-hud-link hidden href="#"></a>
-        </div>
-      </div>
-      <div class="graph-legend">
-        <span class="legend-item"><span class="legend-dot legend-article" aria-hidden="true"></span>Catatan</span>
-        <span class="legend-item"><span class="legend-dot legend-tag" aria-hidden="true"></span>Topik</span>
-        <span class="legend-stats" data-graph-stats>161 node · 233 tautan</span>
-      </div>
-    </div>
-        </div>
+    </section>
 </main>
 
 <footer>
@@ -82,8 +100,6 @@
         <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
       </div>
       <div class="foot-links">
-        <a href="/id/graph/">Graf</a>
-        <span class="sep" aria-hidden="true">/</span>
         <a href="/id/arsip/">Arsip</a>
         <span class="sep" aria-hidden="true">/</span>
         <a href="/id/tentang/">Tentang</a>
@@ -93,7 +109,10 @@
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-note">Riset keamanan independen & catatan teknis</div>
+    <div class="foot-bottom">
+      <div class="foot-note">Riset keamanan independen & catatan teknis</div>
+      <a class="foot-graph-link" href="/id/graph/">indeks/graf</a>
+    </div>
   </div>
 </footer>
 

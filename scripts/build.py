@@ -43,7 +43,7 @@ MONTHS_SHORT = {
 S = {
 "en": {
     "lang": "en", "other_lang": "id", "other_label": "ID",
-    "nav_graph": "Graph", "nav_archive": "Archive", "nav_about": "About",
+    "nav_archive": "Archive", "nav_about": "About",
     "skip_to_content": "Skip to content",
     "back_to_top": "Back to top",
     "rss_url": "/rss.xml",
@@ -51,19 +51,18 @@ S = {
     "search_hint": "Type 2+ characters · Esc to close · Ctrl K",
     "search_empty": "No matching entries.",
     "foot_tag": "Independent security research & field notes",
+    "foot_graph": "index/graph",
     "hero_path": "llunatic-lab // index",
     "term_label": "Lab shell session",
     "term_session": "tty0 · easm",
     "term_status": "stream: live",
     "hero_scroll": "Scroll to entries",
-    "hero_cta_graph": "Knowledge graph",
     "hero_cta_archive": "Full archive",
     "hero_h1": "Security <em>notes</em> for those who refuse to be the <em>next victim.</em>",
     "lede": ("Threat intel, hands-on tutorials, and case breakdowns. "
              "Technical terms carry inline definitions — <strong>hover</strong> "
              "or tap any dotted word."),
     "latest": "Latest entries", "all_archive": "Full archive →",
-    "view_list": "List", "view_graph": "Graph", "view_graph_open": "Open full graph →",
     "topics_head": "Topics", "topics_all": "All {n} topics",
     "cat_archive_head": "Archive by category", "cat_all": "view all →",
     "min_read": "min read", "min_short": "min", "article": "Entry",
@@ -71,15 +70,32 @@ S = {
     "contents": "Contents",
     "archive_kicker": "Archive", "archive_h1": "All <em>writings.</em>",
     "archive_title": "Archive", "archive_desc": "Every article on llunatic-lab.",
-    "graph_kicker": "Graph", "graph_h1": "Knowledge <em>graph.</em>",
-    "graph_title": "Graph",
-    "graph_desc": "Interactive node graph connecting security notes, CVEs, and topics on llunatic-lab.",
-    "graph_search_ph": "Filter articles or #tags…",
-    "graph_zoom_in": "Zoom in", "graph_zoom_out": "Zoom out", "graph_fit": "Fit",
-    "graph_tags_toggle": "Tags", "graph_links_toggle": "Shared",
-    "graph_hint": "Drag nodes · scroll or pinch to zoom · click article to open",
+    "graph_title": "Index Graph",
+    "graph_desc": "Classified-index node graph connecting security notes, CVEs, and topics on llunatic-lab.",
+    "graph_console_path": "llunatic-lab // index-graph",
+    "graph_status_init": "decrypting index…",
+    "graph_status_ready": "signal locked",
+    "graph_status_filter": "filter",
+    "graph_status_match": "match",
+    "graph_search_ph": "filter entries or #topic",
+    "graph_zoom_in": "Zoom in", "graph_zoom_out": "Zoom out", "graph_fit": "fit",
+    "graph_tags_toggle": "topics", "graph_links_toggle": "cross-links",
+    "graph_hint": "drag · wheel/pinch · click to inspect",
+    "graph_entries": "entries", "graph_topics": "topics",
     "graph_nodes": "nodes", "graph_links": "links",
-    "graph_open_article": "Open entry →", "graph_open_tag": "View topic →",
+    "graph_dossier_entry": "dossier // entry",
+    "graph_dossier_topic": "index // topic filter",
+    "graph_meta_date": "date",
+    "graph_meta_read": "read",
+    "graph_meta_links": "links",
+    "graph_meta_topics": "topics",
+    "graph_meta_related": "connected entries",
+    "graph_meta_entries": "linked entries",
+    "graph_open_article": "open file →",
+    "graph_open_tag": "open topic index →",
+    "graph_close": "close",
+    "graph_click_again": "click node again or open file",
+    "graph_topic_again": "click node again for full topic",
     "topic_kicker": "Topic",
     "about_kicker": "About", "about_h1": "A small lab for <em>cybersecurity.</em>",
     "about_title": "About", "about_desc": "About llunatic-lab.",
@@ -99,7 +115,7 @@ S = {
 },
 "id": {
     "lang": "id", "other_lang": "en", "other_label": "EN",
-    "nav_graph": "Graf", "nav_archive": "Arsip", "nav_about": "Tentang",
+    "nav_archive": "Arsip", "nav_about": "Tentang",
     "skip_to_content": "Langsung ke konten",
     "back_to_top": "Kembali ke atas",
     "rss_url": "/id/rss.xml",
@@ -107,19 +123,18 @@ S = {
     "search_hint": "Ketik 2+ huruf · Esc untuk tutup · Ctrl K",
     "search_empty": "Tidak ada entri yang cocok.",
     "foot_tag": "Riset keamanan independen & catatan teknis",
+    "foot_graph": "indeks/graf",
     "hero_path": "llunatic-lab // indeks",
     "term_label": "Sesi shell lab",
     "term_session": "tty0 · easm",
     "term_status": "stream: aktif",
     "hero_scroll": "Gulir ke tulisan",
-    "hero_cta_graph": "Graf pengetahuan",
     "hero_cta_archive": "Semua arsip",
     "hero_h1": "Catatan <em>keamanan</em> untuk yang tidak mau jadi korban <em>berikutnya.</em>",
     "lede": ("Threat intel, tutorial praktis, dan bedah kasus keamanan siber. "
              "Istilah teknis dilengkapi definisi — <strong>arahkan kursor</strong> "
              "atau ketuk kata bergaris titik."),
     "latest": "Tulisan terbaru", "all_archive": "Semua arsip →",
-    "view_list": "Daftar", "view_graph": "Graf", "view_graph_open": "Buka graf penuh →",
     "topics_head": "Topik", "topics_all": "Semua {n} topik",
     "cat_archive_head": "Arsip per kategori", "cat_all": "lihat semua →",
     "min_read": "mnt baca", "min_short": "mnt", "article": "Catatan",
@@ -127,15 +142,32 @@ S = {
     "contents": "Daftar isi",
     "archive_kicker": "Arsip", "archive_h1": "Semua <em>tulisan.</em>",
     "archive_title": "Arsip", "archive_desc": "Semua artikel di llunatic-lab.",
-    "graph_kicker": "Graf", "graph_h1": "Graf <em>pengetahuan.</em>",
-    "graph_title": "Graf",
-    "graph_desc": "Graf node interaktif yang menghubungkan catatan keamanan, CVE, dan topik di llunatic-lab.",
-    "graph_search_ph": "Saring artikel atau #tag…",
-    "graph_zoom_in": "Perbesar", "graph_zoom_out": "Perkecil", "graph_fit": "Pas",
-    "graph_tags_toggle": "Tag", "graph_links_toggle": "Terkait",
-    "graph_hint": "Seret node · gulir atau cubit untuk zoom · klik artikel untuk buka",
+    "graph_title": "Graf Indeks",
+    "graph_desc": "Graf node indeks keamanan yang menghubungkan catatan, CVE, dan topik di llunatic-lab.",
+    "graph_console_path": "llunatic-lab // graf-indeks",
+    "graph_status_init": "mendekripsi indeks…",
+    "graph_status_ready": "sinyal terkunci",
+    "graph_status_filter": "filter",
+    "graph_status_match": "cocok",
+    "graph_search_ph": "saring catatan atau #topik",
+    "graph_zoom_in": "Perbesar", "graph_zoom_out": "Perkecil", "graph_fit": "pas",
+    "graph_tags_toggle": "topik", "graph_links_toggle": "lintas-taut",
+    "graph_hint": "seret · gulir/cubit · klik untuk inspeksi",
+    "graph_entries": "catatan", "graph_topics": "topik",
     "graph_nodes": "node", "graph_links": "tautan",
-    "graph_open_article": "Buka catatan →", "graph_open_tag": "Lihat topik →",
+    "graph_dossier_entry": "berkas // catatan",
+    "graph_dossier_topic": "indeks // filter topik",
+    "graph_meta_date": "tanggal",
+    "graph_meta_read": "baca",
+    "graph_meta_links": "koneksi",
+    "graph_meta_topics": "topik",
+    "graph_meta_related": "catatan terkait",
+    "graph_meta_entries": "catatan tertaut",
+    "graph_open_article": "buka berkas →",
+    "graph_open_tag": "buka indeks topik →",
+    "graph_close": "tutup",
+    "graph_click_again": "klik node lagi atau buka berkas",
+    "graph_topic_again": "klik node lagi untuk indeks topik",
     "topic_kicker": "Topik",
     "about_kicker": "Tentang", "about_h1": "Lab kecil untuk <em>keamanan siber.</em>",
     "about_title": "Tentang", "about_desc": "Tentang llunatic-lab.",
@@ -471,7 +503,9 @@ def build_graph_data(arts, lang):
         nodes.append({
             "id": f"a:{a['slug']}",
             "type": "article",
+            "slug": a["slug"],
             "label": a["title"],
+            "excerpt": a["excerpt"],
             "date": tgl_short(lang, a["date"]),
             "isoDate": a["date"],
             "mins": a["mins"],
@@ -509,42 +543,88 @@ def build_graph_data(arts, lang):
                 })
     return {"nodes": nodes, "edges": edges}
 
-def graph_widget_html(lang, node_count, edge_count, mode="page"):
+def graph_console_html(lang, arts_count, tags_count, edge_count):
     st = S[lang]
     graph_json_url = f"/{pfx(lang)}graph.json"
-    open_full = (
-        f'<a class="graph-full-link" href="/{pfx(lang)}graph/">{st["view_graph_open"]}</a>'
-        if mode == "inline" else ""
-    )
-    return f"""<div class="graph-shell graph-mode-{mode}" data-graph-mount data-graph-src="{graph_json_url}" data-graph-mode="{mode}" data-label-open-article="{html.escape(st['graph_open_article'])}" data-label-open-tag="{html.escape(st['graph_open_tag'])}" data-label-nodes="{html.escape(st['graph_nodes'])}" data-label-links="{html.escape(st['graph_links'])}">
-      <div class="graph-toolbar">
-        <div class="graph-search-wrap">
-          <input type="search" class="graph-search" placeholder="{html.escape(st['graph_search_ph'])}" aria-label="{html.escape(st['graph_search_ph'])}">
+    i18n_payload = {
+        "statusInit": st["graph_status_init"],
+        "statusReady": st["graph_status_ready"],
+        "statusFilter": st["graph_status_filter"],
+        "statusMatch": st["graph_status_match"],
+        "entries": st["graph_entries"],
+        "topics": st["graph_topics"],
+        "nodes": st["graph_nodes"],
+        "links": st["graph_links"],
+        "minShort": st["min_short"],
+        "dossierEntry": st["graph_dossier_entry"],
+        "dossierTopic": st["graph_dossier_topic"],
+        "metaDate": st["graph_meta_date"],
+        "metaRead": st["graph_meta_read"],
+        "metaLinks": st["graph_meta_links"],
+        "metaTopics": st["graph_meta_topics"],
+        "metaRelated": st["graph_meta_related"],
+        "metaEntries": st["graph_meta_entries"],
+        "openArticle": st["graph_open_article"],
+        "openTag": st["graph_open_tag"],
+        "clickAgain": st["graph_click_again"],
+        "topicAgain": st["graph_topic_again"],
+    }
+    i18n_attr = html.escape(json.dumps(i18n_payload, ensure_ascii=False))
+    return f"""<section class="intel-console" data-graph-mount data-graph-src="{graph_json_url}" data-graph-i18n="{i18n_attr}">
+      <header class="intel-bar">
+        <div class="intel-bar-left">
+          <span class="intel-pulse" aria-hidden="true"></span>
+          <h1 class="intel-title">{html.escape(st['graph_console_path'])}</h1>
+          <span class="intel-sep" aria-hidden="true">//</span>
+          <span class="intel-status" data-graph-status>{html.escape(st['graph_status_init'])}</span>
         </div>
-        <div class="graph-controls">
-          <button type="button" class="graph-btn is-active" data-graph-toggle="tags" aria-pressed="true">{st['graph_tags_toggle']}</button>
-          <button type="button" class="graph-btn is-active" data-graph-toggle="related" aria-pressed="true">{st['graph_links_toggle']}</button>
-          <span class="graph-sep" aria-hidden="true"></span>
-          <button type="button" class="graph-btn graph-icon" data-graph-zoom="in" aria-label="{html.escape(st['graph_zoom_in'])}" title="{html.escape(st['graph_zoom_in'])}">+</button>
-          <button type="button" class="graph-btn graph-icon" data-graph-zoom="out" aria-label="{html.escape(st['graph_zoom_out'])}" title="{html.escape(st['graph_zoom_out'])}">−</button>
-          <button type="button" class="graph-btn" data-graph-zoom="fit" aria-label="{html.escape(st['graph_fit'])}" title="{html.escape(st['graph_fit'])}">{st['graph_fit']}</button>
-          {open_full}
+        <div class="intel-bar-right">
+          <label class="intel-search-wrap">
+            <span class="intel-prompt" aria-hidden="true">&gt;</span>
+            <input type="search" class="intel-search" placeholder="{html.escape(st['graph_search_ph'])}" aria-label="{html.escape(st['graph_search_ph'])}" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="intel-controls" role="toolbar" aria-label="Graph controls">
+            <button type="button" class="intel-ctrl is-active" data-graph-toggle="tags" aria-pressed="true">{html.escape(st['graph_tags_toggle'])}</button>
+            <span class="intel-sep" aria-hidden="true">/</span>
+            <button type="button" class="intel-ctrl is-active" data-graph-toggle="related" aria-pressed="true">{html.escape(st['graph_links_toggle'])}</button>
+            <span class="intel-sep" aria-hidden="true">|</span>
+            <button type="button" class="intel-ctrl intel-ctrl-sym" data-graph-zoom="in" aria-label="{html.escape(st['graph_zoom_in'])}" title="{html.escape(st['graph_zoom_in'])}">+</button>
+            <button type="button" class="intel-ctrl intel-ctrl-sym" data-graph-zoom="out" aria-label="{html.escape(st['graph_zoom_out'])}" title="{html.escape(st['graph_zoom_out'])}">−</button>
+            <button type="button" class="intel-ctrl" data-graph-zoom="fit" aria-label="{html.escape(st['graph_fit'])}" title="{html.escape(st['graph_fit'])}">{html.escape(st['graph_fit'])}</button>
+          </div>
+        </div>
+      </header>
+      <div class="intel-stage">
+        <canvas class="intel-canvas" aria-label="{html.escape(st['graph_title'])}"></canvas>
+        <div class="intel-vignette" aria-hidden="true"></div>
+        <div class="intel-scanlines" aria-hidden="true"></div>
+        <aside class="intel-dossier" data-graph-dossier hidden aria-live="polite">
+          <div class="dossier-head">
+            <span class="dossier-kind" data-dossier-kind></span>
+            <button type="button" class="dossier-close" data-dossier-close aria-label="{html.escape(st['graph_close'])}">[×]</button>
+          </div>
+          <div class="dossier-body" data-dossier-body></div>
+          <div class="dossier-foot">
+            <a class="dossier-action" data-dossier-link href="#"></a>
+            <span class="dossier-hint" data-dossier-hint></span>
+          </div>
+        </aside>
+        <div class="intel-foot">
+          <div class="intel-legend">
+            <span class="intel-leg-item"><span class="intel-mark intel-mark-entry" aria-hidden="true"></span>{html.escape(st['article'])}</span>
+            <span class="intel-leg-item"><span class="intel-mark intel-mark-topic" aria-hidden="true"></span>{html.escape(st['topic_kicker'])}</span>
+            <span class="intel-leg-item intel-leg-hide-sm"><span class="intel-mark intel-mark-link" aria-hidden="true"></span>{html.escape(st['graph_links_toggle'])}</span>
+          </div>
+          <div class="intel-telemetry">
+            <span data-graph-stats>{arts_count} {html.escape(st['graph_entries'])} · {tags_count} {html.escape(st['graph_topics'])} · {edge_count} {html.escape(st['graph_links'])}</span>
+            <span class="intel-sep intel-leg-hide-sm" aria-hidden="true">·</span>
+            <span class="intel-zoom-readout intel-leg-hide-sm" data-graph-zoom-readout>1.00×</span>
+            <span class="intel-sep intel-leg-hide-md intel-hint-sep" aria-hidden="true">//</span>
+            <span class="intel-hint-text intel-leg-hide-md">{html.escape(st['graph_hint'])}</span>
+          </div>
         </div>
       </div>
-      <div class="graph-stage">
-        <canvas class="graph-canvas" aria-label="{html.escape(st['graph_title'])}"></canvas>
-        <div class="graph-hud" data-graph-hud aria-live="polite">
-          <div class="graph-hud-title" data-graph-hud-title>{node_count} {st['graph_nodes']} · {edge_count} {st['graph_links']}</div>
-          <div class="graph-hud-meta" data-graph-hud-meta>{st['graph_hint']}</div>
-          <a class="graph-hud-link" data-graph-hud-link hidden href="#"></a>
-        </div>
-      </div>
-      <div class="graph-legend">
-        <span class="legend-item"><span class="legend-dot legend-article" aria-hidden="true"></span>{st['article']}</span>
-        <span class="legend-item"><span class="legend-dot legend-tag" aria-hidden="true"></span>{st['topic_kicker']}</span>
-        <span class="legend-stats" data-graph-stats>{node_count} {st['graph_nodes']} · {edge_count} {st['graph_links']}</span>
-      </div>
-    </div>"""
+    </section>"""
 
 # ---------------- build ----------------
 def main():
@@ -740,7 +820,6 @@ def main():
             f'{html.escape(line["text"].replace("{{ts}}", fallback_ts[idx % len(fallback_ts)]))}</div>'
             for idx, line in enumerate(default_session["out"])
         )
-        inline_graph_html = graph_widget_html(lang, node_count, edge_count, mode="inline")
         home = f"""
         <section class="hero hero-landing">
           <div class="hero-stage">
@@ -752,8 +831,6 @@ def main():
                   <p class="lede hero-in" style="--d:140ms">{st['lede']}</p>
                   <div class="hero-actions hero-in" style="--d:200ms">
                     <a class="hero-scroll-link" href="#latest"><span>{st['hero_scroll']}</span><span class="scroll-arrow" aria-hidden="true">↓</span></a>
-                    <span class="sep" aria-hidden="true">/</span>
-                    <a class="hero-meta-link" href="/{pfx(lang)}graph/">{st['hero_cta_graph']}</a>
                     <span class="sep" aria-hidden="true">/</span>
                     <a class="hero-meta-link" href="/{pfx(lang)}arsip/">{st['hero_cta_archive']} →</a>
                   </div>
@@ -790,17 +867,9 @@ def main():
         <section id="latest" class="home-section home-first-section"><div class="wrap">
           <div class="sec-head rv">
             <h2><span class="idx">01</span>{st['latest']}</h2>
-            <div class="sec-head-actions">
-              <div class="view-toggle" role="tablist" aria-label="View mode">
-                <button type="button" class="view-btn is-active" role="tab" aria-selected="true" data-view-switch="list">{st['view_list']}</button>
-                <button type="button" class="view-btn" role="tab" aria-selected="false" data-view-switch="graph">{st['view_graph']}</button>
-              </div>
-              <span class="sep" aria-hidden="true">/</span>
-              <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a>
-            </div>
+            <a class="more" href="/{pfx(lang)}arsip/">{st['all_archive']}</a>
           </div>
-          <ol class="index-list home-list" data-view-panel="list">{rows}</ol>
-          <div class="home-graph-panel" data-view-panel="graph" hidden>{inline_graph_html}</div>
+          <ol class="index-list">{rows}</ol>
         </div></section>
 
         <section class="home-section topics-section"><div class="wrap">
@@ -928,14 +997,7 @@ def main():
         # ---- graph.json + dedicated /graph/ page ----
         (pre / "graph.json").write_text(
             json.dumps(graph_data, ensure_ascii=False), encoding="utf-8")
-        graph_page_html = f"""
-        <div class="page-head graph-page-head"><div class="wrap">
-          <div class="hero-path"><span>{st['graph_kicker']}</span><span class="sep" aria-hidden="true">/</span><span>{len(arts):02d} {st['about_s1'].lower()}</span><span class="sep" aria-hidden="true">·</span><span>{len(all_tags):02d} {st['about_s2'].lower()}</span></div>
-          <h1>{st['graph_h1']}</h1>
-        </div></div>
-        <div class="wrap graph-page-wrap">
-          {graph_widget_html(lang, node_count, edge_count, mode="page")}
-        </div>"""
+        graph_page_html = graph_console_html(lang, len(arts), len(all_tags), edge_count)
         d = pre / "graph"; d.mkdir(parents=True)
         page._cur = f"/{pfx(lang)}graph/"
         (d / "index.html").write_text(

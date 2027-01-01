@@ -24,7 +24,6 @@
   <div class="nav-inner">
     <a class="brand" href="/id/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
     <div class="nav-links">
-      <a class="nav-link" href="/id/graph/">Graf</a>
       <a class="nav-link" href="/id/arsip/">Arsip</a>
       <a class="nav-link" href="/id/tentang/">Tentang</a>
       <a class="lang-toggle" href="/" aria-label="Switch language">EN</a>
@@ -46,8 +45,6 @@
                   <p class="lede hero-in" style="--d:140ms">Threat intel, tutorial praktis, dan bedah kasus keamanan siber. Istilah teknis dilengkapi definisi — <strong>arahkan kursor</strong> atau ketuk kata bergaris titik.</p>
                   <div class="hero-actions hero-in" style="--d:200ms">
                     <a class="hero-scroll-link" href="#latest"><span>Gulir ke tulisan</span><span class="scroll-arrow" aria-hidden="true">↓</span></a>
-                    <span class="sep" aria-hidden="true">/</span>
-                    <a class="hero-meta-link" href="/id/graph/">Graf pengetahuan</a>
                     <span class="sep" aria-hidden="true">/</span>
                     <a class="hero-meta-link" href="/id/arsip/">Semua arsip →</a>
                   </div>
@@ -84,16 +81,9 @@
         <section id="latest" class="home-section home-first-section"><div class="wrap">
           <div class="sec-head rv">
             <h2><span class="idx">01</span>Tulisan terbaru</h2>
-            <div class="sec-head-actions">
-              <div class="view-toggle" role="tablist" aria-label="View mode">
-                <button type="button" class="view-btn is-active" role="tab" aria-selected="true" data-view-switch="list">Daftar</button>
-                <button type="button" class="view-btn" role="tab" aria-selected="false" data-view-switch="graph">Graf</button>
-              </div>
-              <span class="sep" aria-hidden="true">/</span>
-              <a class="more" href="/id/arsip/">Semua arsip →</a>
-            </div>
+            <a class="more" href="/id/arsip/">Semua arsip →</a>
           </div>
-          <ol class="index-list home-list" data-view-panel="list"><li class="index-row rv">
+          <ol class="index-list"><li class="index-row rv">
       <div class="row-num" aria-hidden="true">01</div>
       <div class="row-meta">
         <a class="row-cat" href="/id/tag/linux/">/linux</a>
@@ -285,35 +275,6 @@
       </div>
       <a class="row-thumb" href="/id/artikel/vite-dev-server-cve-2026-140097-havoc/" tabindex="-1" aria-hidden="true"><img src="/assets/covers/vite-dev-server-cve-2026-140097-havoc.jpg" alt="" loading="lazy"></a>
     </li></ol>
-          <div class="home-graph-panel" data-view-panel="graph" hidden><div class="graph-shell graph-mode-inline" data-graph-mount data-graph-src="/id/graph.json" data-graph-mode="inline" data-label-open-article="Buka catatan →" data-label-open-tag="Lihat topik →" data-label-nodes="node" data-label-links="tautan">
-      <div class="graph-toolbar">
-        <div class="graph-search-wrap">
-          <input type="search" class="graph-search" placeholder="Saring artikel atau #tag…" aria-label="Saring artikel atau #tag…">
-        </div>
-        <div class="graph-controls">
-          <button type="button" class="graph-btn is-active" data-graph-toggle="tags" aria-pressed="true">Tag</button>
-          <button type="button" class="graph-btn is-active" data-graph-toggle="related" aria-pressed="true">Terkait</button>
-          <span class="graph-sep" aria-hidden="true"></span>
-          <button type="button" class="graph-btn graph-icon" data-graph-zoom="in" aria-label="Perbesar" title="Perbesar">+</button>
-          <button type="button" class="graph-btn graph-icon" data-graph-zoom="out" aria-label="Perkecil" title="Perkecil">−</button>
-          <button type="button" class="graph-btn" data-graph-zoom="fit" aria-label="Pas" title="Pas">Pas</button>
-          <a class="graph-full-link" href="/id/graph/">Buka graf penuh →</a>
-        </div>
-      </div>
-      <div class="graph-stage">
-        <canvas class="graph-canvas" aria-label="Graf"></canvas>
-        <div class="graph-hud" data-graph-hud aria-live="polite">
-          <div class="graph-hud-title" data-graph-hud-title>161 node · 233 tautan</div>
-          <div class="graph-hud-meta" data-graph-hud-meta>Seret node · gulir atau cubit untuk zoom · klik artikel untuk buka</div>
-          <a class="graph-hud-link" data-graph-hud-link hidden href="#"></a>
-        </div>
-      </div>
-      <div class="graph-legend">
-        <span class="legend-item"><span class="legend-dot legend-article" aria-hidden="true"></span>Catatan</span>
-        <span class="legend-item"><span class="legend-dot legend-tag" aria-hidden="true"></span>Topik</span>
-        <span class="legend-stats" data-graph-stats>161 node · 233 tautan</span>
-      </div>
-    </div></div>
         </div></section>
 
         <section class="home-section topics-section"><div class="wrap">
@@ -397,8 +358,6 @@
         <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
       </div>
       <div class="foot-links">
-        <a href="/id/graph/">Graf</a>
-        <span class="sep" aria-hidden="true">/</span>
         <a href="/id/arsip/">Arsip</a>
         <span class="sep" aria-hidden="true">/</span>
         <a href="/id/tentang/">Tentang</a>
@@ -408,7 +367,10 @@
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-note">Riset keamanan independen & catatan teknis</div>
+    <div class="foot-bottom">
+      <div class="foot-note">Riset keamanan independen & catatan teknis</div>
+      <a class="foot-graph-link" href="/id/graph/">indeks/graf</a>
+    </div>
   </div>
 </footer>
 

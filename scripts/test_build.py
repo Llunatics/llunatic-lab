@@ -181,29 +181,41 @@ build.page._cur = "/test/"
 no_lang_html = build.page("T", "D", "<p>x</p>", "en", lang_url=None)
 ok('class="lang-toggle"' not in no_lang_html, "halaman tanpa terjemahan tidak merender lang-toggle")
 
-# --- fluid scroll, live terminal, justified prose, obsidian graph ---
+# --- fluid scroll, live terminal, justified prose, classified-intel graph (footer-only access) ---
 for bad_phrase in ("static sample", "click tabs", "contoh statis", "klik tab"):
     ok(bad_phrase not in home.lower() and bad_phrase not in home_id.lower(),
        f"tidak ada label disclaimer '{bad_phrase}' di terminal")
 ok("CVE-2026-136270" in home and "Adminer" in home and "storm-3429" in home and "crtsh" in home,
    "terminal memuat perintah nyata relevan konten (glibc CVE, Adminer, Ivanti/storm-3429, CT/EASM)")
-ok('data-view-switch="list"' in home and 'data-view-switch="graph"' in home,
-   "beranda menyediakan toggle List/Graph")
+ok('data-view-switch' not in home and 'view-toggle' not in home and 'data-view-switch' not in home_id,
+   "beranda tidak lagi menampilkan toggle List/Graph")
+nav_html = re.search(r"<nav\b[^>]*>.*?</nav>", home, re.S).group(0)
+nav_html_id = re.search(r"<nav\b[^>]*>.*?</nav>", home_id, re.S).group(0)
+ok('/graph/' not in nav_html and '/id/graph/' not in nav_html_id,
+   "navigasi utama tidak menampilkan item Graph")
+hero_html = re.search(r'<section class="hero\b.*?</section>', home, re.S).group(0)
+ok('/graph/' not in hero_html, "hero beranda tidak menampilkan CTA Graph")
+footer_html = re.search(r"<footer>.*?</footer>", home, re.S).group(0)
+footer_html_id = re.search(r"<footer>.*?</footer>", home_id, re.S).group(0)
+ok('class="foot-graph-link" href="/graph/"' in footer_html and
+   'class="foot-graph-link" href="/id/graph/"' in footer_html_id,
+   "tautan graph terselubung ada di bagian bawah footer EN+ID")
 ok((pub / "graph.json").exists() and (pub / "id" / "graph.json").exists(),
    "graph.json EN+ID terbangun")
 gj = json.loads((pub / "graph.json").read_text(encoding="utf-8"))
 g_articles = [x for x in gj["nodes"] if x["type"] == "article"]
 g_tags = [x for x in gj["nodes"] if x["type"] == "tag"]
 g_rel = [x for x in gj["edges"] if x["type"] == "related"]
-ok(len(g_articles) == en_count and len(g_tags) >= 20 and len(g_rel) >= 10,
-   f"graph.json valid ({len(g_articles)} artikel, {len(g_tags)} tag, {len(gj['edges'])} edge)")
+ok(len(g_articles) == en_count and all("excerpt" in x for x in g_articles) and len(g_tags) >= 20 and len(g_rel) >= 10,
+   f"graph.json valid ({len(g_articles)} artikel+excerpt, {len(g_tags)} tag, {len(gj['edges'])} edge)")
 ok((pub / "graph" / "index.html").exists() and (pub / "id" / "graph" / "index.html").exists(),
    "halaman /graph/ EN+ID terbangun")
 graph_html = (pub / "graph" / "index.html").read_text(encoding="utf-8")
-ok('data-graph-mount' in graph_html and '/assets/js/graph.js' in graph_html,
-   "halaman /graph/ memuat mount dan graph.js")
-ok('hreflang="id"' in graph_html and 'href="/graph/"' in home and 'href="/id/graph/"' in home_id,
-   "navigasi dan hreflang halaman /graph/ terpasang")
+graph_html_id = (pub / "id" / "graph" / "index.html").read_text(encoding="utf-8")
+ok('data-graph-mount' in graph_html and '/assets/js/graph.js' in graph_html and 'data-graph-dossier' in graph_html,
+   "halaman /graph/ memuat console graf, dossier, dan graph.js")
+ok('hreflang="id"' in graph_html and 'href="/id/graph/"' in graph_html and 'href="/graph/"' in graph_html_id,
+   "hreflang dan lang-toggle halaman /graph/ EN<->ID terpasang")
 ok("https://lab.llunaticsys.web.id/graph/" in sm and "https://lab.llunaticsys.web.id/id/graph/" in sm,
    "sitemap menyertakan /graph/ dan /id/graph/")
 css_text = (pub / "assets" / "css" / "style.css").read_text(encoding="utf-8")

@@ -24,7 +24,6 @@
   <div class="nav-inner">
     <a class="brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
     <div class="nav-links">
-      <a class="nav-link" href="/graph/">Graph</a>
       <a class="nav-link" href="/arsip/">Archive</a>
       <a class="nav-link" href="/tentang/">About</a>
       <a class="lang-toggle" href="/id/" aria-label="Switch language">ID</a>
@@ -46,8 +45,6 @@
                   <p class="lede hero-in" style="--d:140ms">Threat intel, hands-on tutorials, and case breakdowns. Technical terms carry inline definitions — <strong>hover</strong> or tap any dotted word.</p>
                   <div class="hero-actions hero-in" style="--d:200ms">
                     <a class="hero-scroll-link" href="#latest"><span>Scroll to entries</span><span class="scroll-arrow" aria-hidden="true">↓</span></a>
-                    <span class="sep" aria-hidden="true">/</span>
-                    <a class="hero-meta-link" href="/graph/">Knowledge graph</a>
                     <span class="sep" aria-hidden="true">/</span>
                     <a class="hero-meta-link" href="/arsip/">Full archive →</a>
                   </div>
@@ -84,16 +81,9 @@
         <section id="latest" class="home-section home-first-section"><div class="wrap">
           <div class="sec-head rv">
             <h2><span class="idx">01</span>Latest entries</h2>
-            <div class="sec-head-actions">
-              <div class="view-toggle" role="tablist" aria-label="View mode">
-                <button type="button" class="view-btn is-active" role="tab" aria-selected="true" data-view-switch="list">List</button>
-                <button type="button" class="view-btn" role="tab" aria-selected="false" data-view-switch="graph">Graph</button>
-              </div>
-              <span class="sep" aria-hidden="true">/</span>
-              <a class="more" href="/arsip/">Full archive →</a>
-            </div>
+            <a class="more" href="/arsip/">Full archive →</a>
           </div>
-          <ol class="index-list home-list" data-view-panel="list"><li class="index-row rv">
+          <ol class="index-list"><li class="index-row rv">
       <div class="row-num" aria-hidden="true">01</div>
       <div class="row-meta">
         <a class="row-cat" href="/tag/linux/">/linux</a>
@@ -285,35 +275,6 @@
       </div>
       <a class="row-thumb" href="/artikel/vite-dev-server-cve-2026-140097-havoc/" tabindex="-1" aria-hidden="true"><img src="/assets/covers/vite-dev-server-cve-2026-140097-havoc.jpg" alt="" loading="lazy"></a>
     </li></ol>
-          <div class="home-graph-panel" data-view-panel="graph" hidden><div class="graph-shell graph-mode-inline" data-graph-mount data-graph-src="/graph.json" data-graph-mode="inline" data-label-open-article="Open entry →" data-label-open-tag="View topic →" data-label-nodes="nodes" data-label-links="links">
-      <div class="graph-toolbar">
-        <div class="graph-search-wrap">
-          <input type="search" class="graph-search" placeholder="Filter articles or #tags…" aria-label="Filter articles or #tags…">
-        </div>
-        <div class="graph-controls">
-          <button type="button" class="graph-btn is-active" data-graph-toggle="tags" aria-pressed="true">Tags</button>
-          <button type="button" class="graph-btn is-active" data-graph-toggle="related" aria-pressed="true">Shared</button>
-          <span class="graph-sep" aria-hidden="true"></span>
-          <button type="button" class="graph-btn graph-icon" data-graph-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>
-          <button type="button" class="graph-btn graph-icon" data-graph-zoom="out" aria-label="Zoom out" title="Zoom out">−</button>
-          <button type="button" class="graph-btn" data-graph-zoom="fit" aria-label="Fit" title="Fit">Fit</button>
-          <a class="graph-full-link" href="/graph/">Open full graph →</a>
-        </div>
-      </div>
-      <div class="graph-stage">
-        <canvas class="graph-canvas" aria-label="Graph"></canvas>
-        <div class="graph-hud" data-graph-hud aria-live="polite">
-          <div class="graph-hud-title" data-graph-hud-title>161 nodes · 233 links</div>
-          <div class="graph-hud-meta" data-graph-hud-meta>Drag nodes · scroll or pinch to zoom · click article to open</div>
-          <a class="graph-hud-link" data-graph-hud-link hidden href="#"></a>
-        </div>
-      </div>
-      <div class="graph-legend">
-        <span class="legend-item"><span class="legend-dot legend-article" aria-hidden="true"></span>Entry</span>
-        <span class="legend-item"><span class="legend-dot legend-tag" aria-hidden="true"></span>Topic</span>
-        <span class="legend-stats" data-graph-stats>161 nodes · 233 links</span>
-      </div>
-    </div></div>
         </div></section>
 
         <section class="home-section topics-section"><div class="wrap">
@@ -397,8 +358,6 @@
         <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
       </div>
       <div class="foot-links">
-        <a href="/graph/">Graph</a>
-        <span class="sep" aria-hidden="true">/</span>
         <a href="/arsip/">Archive</a>
         <span class="sep" aria-hidden="true">/</span>
         <a href="/tentang/">About</a>
@@ -408,7 +367,10 @@
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-note">Independent security research & field notes</div>
+    <div class="foot-bottom">
+      <div class="foot-note">Independent security research & field notes</div>
+      <a class="foot-graph-link" href="/graph/">index/graph</a>
+    </div>
   </div>
 </footer>
 

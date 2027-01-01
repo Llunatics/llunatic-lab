@@ -570,64 +570,6 @@
     }
   }
 
-  /* ---------- homepage List / Graph view toggle (lazy-loads graph.js) ---------- */
-  var viewButtons = Array.prototype.slice.call(document.querySelectorAll("[data-view-switch]"));
-  if (viewButtons.length) {
-    var listPanel = document.querySelector('[data-view-panel="list"]');
-    var graphPanel = document.querySelector('[data-view-panel="graph"]');
-    var graphScriptPromise = null;
-
-    function ensureGraphScript() {
-      if (window.LlunaticGraph) return Promise.resolve(window.LlunaticGraph);
-      if (graphScriptPromise) return graphScriptPromise;
-      graphScriptPromise = new Promise(function (resolve, reject) {
-        var s = document.createElement("script");
-        s.src = "/assets/js/graph.js";
-        s.onload = function () { resolve(window.LlunaticGraph); };
-        s.onerror = reject;
-        document.body.appendChild(s);
-      });
-      return graphScriptPromise;
-    }
-
-    function setViewMode(mode) {
-      var showGraph = mode === "graph";
-      viewButtons.forEach(function (btn) {
-        var active = btn.getAttribute("data-view-switch") === mode;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      if (listPanel) listPanel.hidden = showGraph;
-      if (graphPanel) graphPanel.hidden = !showGraph;
-
-      var mountEl = graphPanel ? graphPanel.querySelector("[data-graph-mount]") : null;
-      if (showGraph && mountEl) {
-        ensureGraphScript().then(function (api) {
-          if (api && typeof api.mount === "function") {
-            api.mount(mountEl);
-            if (typeof api.resume === "function") api.resume(mountEl);
-          }
-        }).catch(function () {});
-      } else if (!showGraph && mountEl && window.LlunaticGraph && typeof window.LlunaticGraph.pause === "function") {
-        window.LlunaticGraph.pause(mountEl);
-      }
-    }
-
-    viewButtons.forEach(function (btn, idx) {
-      btn.addEventListener("click", function () {
-        setViewMode(btn.getAttribute("data-view-switch"));
-      });
-      btn.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-          e.preventDefault();
-          var next = viewButtons[(idx + 1) % viewButtons.length];
-          next.focus();
-          setViewMode(next.getAttribute("data-view-switch"));
-        }
-      });
-    });
-  }
-
   /* ---------- page fade transitions ---------- */
   window.addEventListener("pageshow", function () {
     document.body.classList.remove("is-leaving");

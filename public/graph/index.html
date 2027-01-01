@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Graph — llunatic-lab</title>
-<meta name="description" content="Interactive node graph connecting security notes, CVEs, and topics on llunatic-lab.">
-<meta property="og:title" content="Graph">
-<meta property="og:description" content="Interactive node graph connecting security notes, CVEs, and topics on llunatic-lab.">
+<title>Index Graph — llunatic-lab</title>
+<meta name="description" content="Classified-index node graph connecting security notes, CVEs, and topics on llunatic-lab.">
+<meta property="og:title" content="Index Graph">
+<meta property="og:description" content="Classified-index node graph connecting security notes, CVEs, and topics on llunatic-lab.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%2309090b'/%3E%3Ctext x='8' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23bef264'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +24,6 @@
   <div class="nav-inner">
     <a class="brand" href="/">LLUNATIC<span class="cursor" aria-hidden="true">_</span></a>
     <div class="nav-links">
-      <a class="nav-link" href="/graph/">Graph</a>
       <a class="nav-link" href="/arsip/">Archive</a>
       <a class="nav-link" href="/tentang/">About</a>
       <a class="lang-toggle" href="/id/graph/" aria-label="Switch language">ID</a>
@@ -35,42 +34,61 @@
 </nav>
 
 <main id="main-content">
-
-        <div class="page-head graph-page-head"><div class="wrap">
-          <div class="hero-path"><span>Graph</span><span class="sep" aria-hidden="true">/</span><span>52 entries</span><span class="sep" aria-hidden="true">·</span><span>109 topics</span></div>
-          <h1>Knowledge <em>graph.</em></h1>
-        </div></div>
-        <div class="wrap graph-page-wrap">
-          <div class="graph-shell graph-mode-page" data-graph-mount data-graph-src="/graph.json" data-graph-mode="page" data-label-open-article="Open entry →" data-label-open-tag="View topic →" data-label-nodes="nodes" data-label-links="links">
-      <div class="graph-toolbar">
-        <div class="graph-search-wrap">
-          <input type="search" class="graph-search" placeholder="Filter articles or #tags…" aria-label="Filter articles or #tags…">
+<section class="intel-console" data-graph-mount data-graph-src="/graph.json" data-graph-i18n="{&quot;statusInit&quot;: &quot;decrypting index…&quot;, &quot;statusReady&quot;: &quot;signal locked&quot;, &quot;statusFilter&quot;: &quot;filter&quot;, &quot;statusMatch&quot;: &quot;match&quot;, &quot;entries&quot;: &quot;entries&quot;, &quot;topics&quot;: &quot;topics&quot;, &quot;nodes&quot;: &quot;nodes&quot;, &quot;links&quot;: &quot;links&quot;, &quot;minShort&quot;: &quot;min&quot;, &quot;dossierEntry&quot;: &quot;dossier // entry&quot;, &quot;dossierTopic&quot;: &quot;index // topic filter&quot;, &quot;metaDate&quot;: &quot;date&quot;, &quot;metaRead&quot;: &quot;read&quot;, &quot;metaLinks&quot;: &quot;links&quot;, &quot;metaTopics&quot;: &quot;topics&quot;, &quot;metaRelated&quot;: &quot;connected entries&quot;, &quot;metaEntries&quot;: &quot;linked entries&quot;, &quot;openArticle&quot;: &quot;open file →&quot;, &quot;openTag&quot;: &quot;open topic index →&quot;, &quot;clickAgain&quot;: &quot;click node again or open file&quot;, &quot;topicAgain&quot;: &quot;click node again for full topic&quot;}">
+      <header class="intel-bar">
+        <div class="intel-bar-left">
+          <span class="intel-pulse" aria-hidden="true"></span>
+          <h1 class="intel-title">llunatic-lab // index-graph</h1>
+          <span class="intel-sep" aria-hidden="true">//</span>
+          <span class="intel-status" data-graph-status>decrypting index…</span>
         </div>
-        <div class="graph-controls">
-          <button type="button" class="graph-btn is-active" data-graph-toggle="tags" aria-pressed="true">Tags</button>
-          <button type="button" class="graph-btn is-active" data-graph-toggle="related" aria-pressed="true">Shared</button>
-          <span class="graph-sep" aria-hidden="true"></span>
-          <button type="button" class="graph-btn graph-icon" data-graph-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>
-          <button type="button" class="graph-btn graph-icon" data-graph-zoom="out" aria-label="Zoom out" title="Zoom out">−</button>
-          <button type="button" class="graph-btn" data-graph-zoom="fit" aria-label="Fit" title="Fit">Fit</button>
-          
+        <div class="intel-bar-right">
+          <label class="intel-search-wrap">
+            <span class="intel-prompt" aria-hidden="true">&gt;</span>
+            <input type="search" class="intel-search" placeholder="filter entries or #topic" aria-label="filter entries or #topic" autocomplete="off" spellcheck="false">
+          </label>
+          <div class="intel-controls" role="toolbar" aria-label="Graph controls">
+            <button type="button" class="intel-ctrl is-active" data-graph-toggle="tags" aria-pressed="true">topics</button>
+            <span class="intel-sep" aria-hidden="true">/</span>
+            <button type="button" class="intel-ctrl is-active" data-graph-toggle="related" aria-pressed="true">cross-links</button>
+            <span class="intel-sep" aria-hidden="true">|</span>
+            <button type="button" class="intel-ctrl intel-ctrl-sym" data-graph-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>
+            <button type="button" class="intel-ctrl intel-ctrl-sym" data-graph-zoom="out" aria-label="Zoom out" title="Zoom out">−</button>
+            <button type="button" class="intel-ctrl" data-graph-zoom="fit" aria-label="fit" title="fit">fit</button>
+          </div>
+        </div>
+      </header>
+      <div class="intel-stage">
+        <canvas class="intel-canvas" aria-label="Index Graph"></canvas>
+        <div class="intel-vignette" aria-hidden="true"></div>
+        <div class="intel-scanlines" aria-hidden="true"></div>
+        <aside class="intel-dossier" data-graph-dossier hidden aria-live="polite">
+          <div class="dossier-head">
+            <span class="dossier-kind" data-dossier-kind></span>
+            <button type="button" class="dossier-close" data-dossier-close aria-label="close">[×]</button>
+          </div>
+          <div class="dossier-body" data-dossier-body></div>
+          <div class="dossier-foot">
+            <a class="dossier-action" data-dossier-link href="#"></a>
+            <span class="dossier-hint" data-dossier-hint></span>
+          </div>
+        </aside>
+        <div class="intel-foot">
+          <div class="intel-legend">
+            <span class="intel-leg-item"><span class="intel-mark intel-mark-entry" aria-hidden="true"></span>Entry</span>
+            <span class="intel-leg-item"><span class="intel-mark intel-mark-topic" aria-hidden="true"></span>Topic</span>
+            <span class="intel-leg-item intel-leg-hide-sm"><span class="intel-mark intel-mark-link" aria-hidden="true"></span>cross-links</span>
+          </div>
+          <div class="intel-telemetry">
+            <span data-graph-stats>52 entries · 109 topics · 233 links</span>
+            <span class="intel-sep intel-leg-hide-sm" aria-hidden="true">·</span>
+            <span class="intel-zoom-readout intel-leg-hide-sm" data-graph-zoom-readout>1.00×</span>
+            <span class="intel-sep intel-leg-hide-md intel-hint-sep" aria-hidden="true">//</span>
+            <span class="intel-hint-text intel-leg-hide-md">drag · wheel/pinch · click to inspect</span>
+          </div>
         </div>
       </div>
-      <div class="graph-stage">
-        <canvas class="graph-canvas" aria-label="Graph"></canvas>
-        <div class="graph-hud" data-graph-hud aria-live="polite">
-          <div class="graph-hud-title" data-graph-hud-title>161 nodes · 233 links</div>
-          <div class="graph-hud-meta" data-graph-hud-meta>Drag nodes · scroll or pinch to zoom · click article to open</div>
-          <a class="graph-hud-link" data-graph-hud-link hidden href="#"></a>
-        </div>
-      </div>
-      <div class="graph-legend">
-        <span class="legend-item"><span class="legend-dot legend-article" aria-hidden="true"></span>Entry</span>
-        <span class="legend-item"><span class="legend-dot legend-tag" aria-hidden="true"></span>Topic</span>
-        <span class="legend-stats" data-graph-stats>161 nodes · 233 links</span>
-      </div>
-    </div>
-        </div>
+    </section>
 </main>
 
 <footer>
@@ -82,8 +100,6 @@
         <span class="foot-copy">© <span class="js-year">2027</span> llunaticsys</span>
       </div>
       <div class="foot-links">
-        <a href="/graph/">Graph</a>
-        <span class="sep" aria-hidden="true">/</span>
         <a href="/arsip/">Archive</a>
         <span class="sep" aria-hidden="true">/</span>
         <a href="/tentang/">About</a>
@@ -93,7 +109,10 @@
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
-    <div class="foot-note">Independent security research & field notes</div>
+    <div class="foot-bottom">
+      <div class="foot-note">Independent security research & field notes</div>
+      <a class="foot-graph-link" href="/graph/">index/graph</a>
+    </div>
   </div>
 </footer>
 

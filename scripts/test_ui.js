@@ -109,22 +109,14 @@ class LocalResources extends ResourceLoader {
   ok(parseFloat(document.documentElement.style.getPropertyValue("--nav-p")) === 0, "--nav-p kembali ke 0");
   ok(!backTop.classList.contains("is-visible"), "back-to-top sembunyi lagi di atas");
 
-  // 1c. Homepage List/Graph view toggle (lazy load graph.js + fetch graph.json)
-  const graphSwitchBtn = document.querySelector('[data-view-switch="graph"]');
-  const listSwitchBtn = document.querySelector('[data-view-switch="list"]');
-  const listPanel = document.querySelector('[data-view-panel="list"]');
-  const graphPanel = document.querySelector('[data-view-panel="graph"]');
-  ok(graphSwitchBtn && listPanel && graphPanel && graphPanel.hidden === true,
-    "beranda default pada List view, Graph panel tersembunyi (lazy)");
-  win.fetch = (u) => fetch(new URL(u, BASE).href);
-  graphSwitchBtn.click();
-  await new Promise(r => setTimeout(r, 900));
-  ok(listPanel.hidden === true && graphPanel.hidden === false, "klik Graph menampilkan panel graf beranda");
-  const homeGraphMount = graphPanel.querySelector("[data-graph-mount]");
-  ok(homeGraphMount && homeGraphMount.getAttribute("data-graph-ready") === "1",
-    "graf beranda ter-mount lazy dengan graph.json");
-  listSwitchBtn.click();
-  ok(listPanel.hidden === false && graphPanel.hidden === true, "klik List kembali ke daftar artikel");
+  // 1c. Implicit graph access only: no homepage toggle, no nav link, tiny footer link only
+  ok(document.querySelector("[data-view-switch]") === null && document.querySelector(".view-toggle") === null,
+    "beranda tidak memiliki toggle List/Graph");
+  ok(document.querySelector('.nav a[href*="/graph/"]') === null,
+    "topbar nav tidak memiliki tautan Graph");
+  const footGraphLink = document.querySelector("footer .foot-graph-link");
+  ok(footGraphLink !== null && footGraphLink.getAttribute("href") === "/graph/",
+    "tautan graph terselubung tersedia di footer");
 
   // 2. search dengan judul jahat: stub fetch -> hasil harus teks, bukan elemen
   const evil = [{ title: '<img src=x onerror="window.__xss=1">', excerpt: "e", tags: ["t"], date: "1 Jan", url: "/artikel/x/" }];
@@ -227,7 +219,7 @@ class LocalResources extends ResourceLoader {
   ok(dom3.window.document.documentElement.style.getPropertyValue("--hero-p") === "0",
     "prefers-reduced-motion menahan --hero-p pada 0");
 
-  // 6. Halaman /graph/ mandiri: load data, zoom, filter, select node
+  // 6. Halaman /graph/ mandiri: load data, zoom, filter, dossier artikel & topik, close
   const dom4 = await JSDOM.fromURL(BASE + "/graph/", {
     runScripts: "dangerously", resources: new LocalResources(),
     beforeParse(window) {
@@ -251,9 +243,22 @@ class LocalResources extends ResourceLoader {
   d4.querySelector('[data-graph-zoom="fit"]').click();
   const sampleArt = gApi.nodes().find(x => x.type === "article");
   gApi.selectNodeById(sampleArt.id);
-  ok(d4.querySelector("[data-graph-hud-title]").textContent === sampleArt.label &&
-     d4.querySelector("[data-graph-hud-link]").getAttribute("href") === sampleArt.url,
-    "memilih node artikel menampilkan judul dan tautan artikel di HUD");
+  const dossier = d4.querySelector("[data-graph-dossier]");
+  ok(dossier && dossier.hidden === false &&
+     dossier.querySelector(".dossier-title").textContent === sampleArt.label &&
+     d4.querySelector("[data-dossier-link]").getAttribute("href") === sampleArt.url,
+    "memilih node artikel membuka dossier dengan judul, excerpt, dan link open file");
+  const sampleTag = gApi.nodes().find(x => x.type === "tag" && x.count >= 3);
+  gApi.selectNodeById(sampleTag.id);
+  ok(dossier.querySelector(".dossier-title").textContent === sampleTag.label &&
+     dossier.querySelectorAll(".dossier-item-btn").length >= 3,
+    "memilih node topik membuka filter topik beserta daftar artikelnya");
+  d4.querySelector("[data-dossier-close]").click();
+  ok(dossier.hidden === true && gApi.getState().selected === null, "tombol tutup menutup dossier");
+  const searchEl = d4.querySelector(".intel-search");
+  searchEl.value = "cve";
+  searchEl.dispatchEvent(new dom4.window.Event("input", { bubbles: true }));
+  ok(gApi.getState().matchedCount >= 3, "pencarian graf menyaring node yang cocok");
 
   dom.window.close();
   dom2.window.close();

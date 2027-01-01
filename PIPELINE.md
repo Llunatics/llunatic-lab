@@ -38,8 +38,8 @@ Vercel auto-deploys on every push to the main branch.
 4. **Generate the cover** via `media.generate_image`:
    - `output_dir`: `/home/hatch/workspace/llunatic-lab/assets/covers`
    - `name`: article slug, `output_format`: `jpg`
-   - Prompt: dark editorial illustration, lime-green accents, cinematic,
-     minimalist, **absolutely no text, letters, or numbers**.
+   - Prompt: monochrome, black and white, high-contrast, no color accents,
+     minimalist editorial illustration, **absolutely no text, letters, or numbers**.
 
 5. **Build**: `cd /home/hatch/workspace/llunatic-lab && python3 scripts/build.py`.
    Must complete with no errors and the new article must appear in `public/`.

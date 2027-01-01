@@ -36,11 +36,27 @@
 <main id="main-content">
 
         <section class="hero"><div class="wrap">
-          <div class="hero-path"><span>llunatic-lab // index</span><span class="sep" aria-hidden="true">/</span><span>01 Jan 2027</span></div>
-          <h1>Security <em>notes</em> for those who refuse to be the <em>next victim.</em></h1>
-          <p class="lede">Threat intel, hands-on tutorials, and case breakdowns. Technical terms carry inline definitions — <strong>hover</strong> or tap any dotted word.</p>
+          <div class="hero-grid">
+            <div class="hero-main">
+              <div class="hero-path hero-in" style="--d:0ms"><span>llunatic-lab // index</span><span class="sep" aria-hidden="true">/</span><span>01 Jan 2027</span></div>
+              <h1 class="hero-in" style="--d:70ms">Security <em>notes</em> for those who refuse to be the <em>next victim.</em></h1>
+              <p class="lede hero-in" style="--d:140ms">Threat intel, hands-on tutorials, and case breakdowns. Technical terms carry inline definitions — <strong>hover</strong> or tap any dotted word.</p>
+            </div>
+            <aside class="hero-term hero-in" style="--d:190ms" aria-label="Live lab terminal">
+              <div class="term-status">
+                <span class="term-session"><span class="session-dot" aria-hidden="true"></span><span>tty0 // session: live</span></span>
+                <span class="term-clock" data-clock>--:--:--</span>
+              </div>
+              <div class="term-line">
+                <span class="term-prompt" aria-hidden="true">kou@lab:~$</span>
+                <span class="term-cmd" data-term-cmd>whoami</span><span class="term-cursor" aria-hidden="true"></span>
+              </div>
+              <div class="term-out" data-term-out aria-live="off"><div class="term-out-row">kou@llunatic-lab</div><div class="term-out-row">independent security research &amp; field notes</div></div>
+              <script type="application/json" class="term-data">[{"cmd": "whoami", "out": ["kou@llunatic-lab", "independent security research & field notes"]}, {"cmd": "ls entries/", "out": ["2027-01-01  glibhit-glibc-output-charset-cve-2026-136270", "2026-12-30  halo2shell-halopsa-cve-2026-160777", "2026-12-28  xmlseclibs-empty-hmac-key-signature-forgery"]}, {"cmd": "ls categories/", "out": ["/threat-intel  /hands-on  /tools", "/case-breakdown  /concept  /cve"]}, {"cmd": "cat .session", "out": ["tty0  read-only  //  en · id", "glossary: inline  //  feed: /rss.xml"]}]</script>
+            </aside>
+          </div>
         </div>
-        <div class="ticker" role="region" aria-label="Latest entries"><div class="ticker-track"><a class="ticker-item" href="/artikel/glibhit-glibc-output-charset-cve-2026-136270/">glib*hit: The 26-Year-Old glibc Bug That Turns a Translation Into Root</a><a class="ticker-item" href="/artikel/halo2shell-halopsa-cve-2026-160777/">Halo2Shell: A Slack Flag Turned an Anonymous Ticket Into SYSTEM</a><a class="ticker-item" href="/artikel/xmlseclibs-empty-hmac-key-signature-forgery/">Signed With Nothing: How an Empty HMAC Key Forged XML Signatures</a><a class="ticker-item" href="/artikel/adminer-login-page-rce-nul-byte-audit/">The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</a><a class="ticker-item" href="/artikel/ivanti-itsm-storm-3429-self-issued-secrets/">Rotate the Secret, Keep the Intruder: Storm-3429 and the Ivanti ITSM Breach</a><a class="ticker-item" href="/artikel/openhack-2-1-pentest-reproduction-gate/">OpenHack 2.1: The AI Pentester That Has to Prove It Twice</a><a class="ticker-item" href="/artikel/popup-maker-poisoned-notice-feed/">Do Not Open wp-admin: Popup Maker&#x27;s Poisoned Notice Feed Installed Backdoors</a><a class="ticker-item" href="/artikel/nextjs-middleware-bypass-cve-2025-29927-audit/">One Header Skips Your Login Gate: A Hands-On Audit for the Next.js Middleware Bypass</a><a class="ticker-item" href="/artikel/cisco-asa-ftd-cve-2026-131524-silent-fix/">Fixed in September, Exploited in November: Cisco&#x27;s Silent ASA/FTD VPN Flaw</a><a class="ticker-item" href="/artikel/operation-dystopia-akira-ransomware-takedown/">Operation Dystopia: Police Took 300 of Akira&#x27;s Servers, Not Its Business</a></div></div>
+        <div class="ticker hero-in" style="--d:250ms" role="region" aria-label="Latest entries"><div class="ticker-track"><a class="ticker-item" href="/artikel/glibhit-glibc-output-charset-cve-2026-136270/">glib*hit: The 26-Year-Old glibc Bug That Turns a Translation Into Root</a><a class="ticker-item" href="/artikel/halo2shell-halopsa-cve-2026-160777/">Halo2Shell: A Slack Flag Turned an Anonymous Ticket Into SYSTEM</a><a class="ticker-item" href="/artikel/xmlseclibs-empty-hmac-key-signature-forgery/">Signed With Nothing: How an Empty HMAC Key Forged XML Signatures</a><a class="ticker-item" href="/artikel/adminer-login-page-rce-nul-byte-audit/">The Login Page Was the Exploit: Auditing Adminer After the 9.8 NUL-Byte RCE</a><a class="ticker-item" href="/artikel/ivanti-itsm-storm-3429-self-issued-secrets/">Rotate the Secret, Keep the Intruder: Storm-3429 and the Ivanti ITSM Breach</a><a class="ticker-item" href="/artikel/openhack-2-1-pentest-reproduction-gate/">OpenHack 2.1: The AI Pentester That Has to Prove It Twice</a><a class="ticker-item" href="/artikel/popup-maker-poisoned-notice-feed/">Do Not Open wp-admin: Popup Maker&#x27;s Poisoned Notice Feed Installed Backdoors</a><a class="ticker-item" href="/artikel/nextjs-middleware-bypass-cve-2025-29927-audit/">One Header Skips Your Login Gate: A Hands-On Audit for the Next.js Middleware Bypass</a><a class="ticker-item" href="/artikel/cisco-asa-ftd-cve-2026-131524-silent-fix/">Fixed in September, Exploited in November: Cisco&#x27;s Silent ASA/FTD VPN Flaw</a><a class="ticker-item" href="/artikel/operation-dystopia-akira-ransomware-takedown/">Operation Dystopia: Police Took 300 of Akira&#x27;s Servers, Not Its Business</a></div></div>
         </section>
 
         <section class="home-section"><div class="wrap">

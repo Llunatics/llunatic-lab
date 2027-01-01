@@ -52,6 +52,11 @@ S = {
     "search_empty": "No matching entries.",
     "foot_tag": "Independent security research & field notes",
     "hero_path": "llunatic-lab // index",
+    "term_label": "Live lab terminal",
+    "term_session": "tty0 // session: live",
+    "term_whoami": "independent security research & field notes",
+    "term_status_line": "tty0  read-only  //  en · id",
+    "term_glossary_line": "glossary: inline  //  feed: /rss.xml",
     "hero_h1": "Security <em>notes</em> for those who refuse to be the <em>next victim.</em>",
     "lede": ("Threat intel, hands-on tutorials, and case breakdowns. "
              "Technical terms carry inline definitions — <strong>hover</strong> "
@@ -92,6 +97,11 @@ S = {
     "search_empty": "Tidak ada entri yang cocok.",
     "foot_tag": "Riset keamanan independen & catatan teknis",
     "hero_path": "llunatic-lab // indeks",
+    "term_label": "Terminal lab langsung",
+    "term_session": "tty0 // sesi: aktif",
+    "term_whoami": "riset keamanan independen & catatan teknis",
+    "term_status_line": "tty0  read-only  //  id · en",
+    "term_glossary_line": "glosarium: inline  //  umpan: /id/rss.xml",
     "hero_h1": "Catatan <em>keamanan</em> untuk yang tidak mau jadi korban <em>berikutnya.</em>",
     "lede": ("Threat intel, tutorial praktis, dan bedah kasus keamanan siber. "
              "Istilah teknis dilengkapi definisi — <strong>arahkan kursor</strong> "
@@ -480,13 +490,64 @@ def main():
         )
         cat_archive = category_archive_html(arts, lang)
         latest_date = tgl_short(lang, arts[0]["date"]) if arts else ""
+        recent_entries = [
+            f"{a['date']}  {a['slug']}" for a in arts[:3]
+        ]
+        term_commands = [
+            {
+                "cmd": "whoami",
+                "out": [
+                    "kou@llunatic-lab",
+                    st["term_whoami"],
+                ],
+            },
+            {
+                "cmd": "ls entries/",
+                "out": recent_entries,
+            },
+            {
+                "cmd": "ls categories/",
+                "out": [
+                    "/threat-intel  /hands-on  /tools",
+                    "/case-breakdown  /concept  /cve",
+                ],
+            },
+            {
+                "cmd": "cat .session",
+                "out": [
+                    st["term_status_line"],
+                    st["term_glossary_line"],
+                ],
+            },
+        ]
+        term_json = json.dumps(term_commands, ensure_ascii=False).replace("</", "<\\/")
+        default_term_out = "".join(
+            f'<div class="term-out-row">{html.escape(line)}</div>'
+            for line in term_commands[0]["out"]
+        )
         home = f"""
         <section class="hero"><div class="wrap">
-          <div class="hero-path"><span>{st['hero_path']}</span><span class="sep" aria-hidden="true">/</span><span>{latest_date}</span></div>
-          <h1>{st['hero_h1']}</h1>
-          <p class="lede">{st['lede']}</p>
+          <div class="hero-grid">
+            <div class="hero-main">
+              <div class="hero-path hero-in" style="--d:0ms"><span>{st['hero_path']}</span><span class="sep" aria-hidden="true">/</span><span>{latest_date}</span></div>
+              <h1 class="hero-in" style="--d:70ms">{st['hero_h1']}</h1>
+              <p class="lede hero-in" style="--d:140ms">{st['lede']}</p>
+            </div>
+            <aside class="hero-term hero-in" style="--d:190ms" aria-label="{st['term_label']}">
+              <div class="term-status">
+                <span class="term-session"><span class="session-dot" aria-hidden="true"></span><span>{st['term_session']}</span></span>
+                <span class="term-clock" data-clock>--:--:--</span>
+              </div>
+              <div class="term-line">
+                <span class="term-prompt" aria-hidden="true">kou@lab:~$</span>
+                <span class="term-cmd" data-term-cmd>{html.escape(term_commands[0]['cmd'])}</span><span class="term-cursor" aria-hidden="true"></span>
+              </div>
+              <div class="term-out" data-term-out aria-live="off">{default_term_out}</div>
+              <script type="application/json" class="term-data">{term_json}</script>
+            </aside>
+          </div>
         </div>
-        <div class="ticker" role="region" aria-label="{st['latest']}"><div class="ticker-track">{ticker_items}</div></div>
+        <div class="ticker hero-in" style="--d:250ms" role="region" aria-label="{st['latest']}"><div class="ticker-track">{ticker_items}</div></div>
         </section>
 
         <section class="home-section"><div class="wrap">

@@ -150,6 +150,8 @@ home = (pub / "index.html").read_text(encoding="utf-8")
 ok(home.count('class="index-row rv"') >= 12, "beranda minimal 12 index-row terbaru")
 ok('class="topic-list"' in home and 'class="chip"' not in home, "topics sebagai daftar teks tanpa chip pill")
 ok('class="cat-grid"' in home and 'class="cat-group rv"' in home, "arsip per kategori tampil di beranda")
+ok('class="hero-term' in home and 'data-clock' in home and 'data-term-cmd' in home and 'ls entries/' in home,
+   "hero terminal hidup dengan clock dan perintah nyata terpasang")
 ok("published 3" not in home.lower() and "terbit 3" not in home.lower(), "tidak ada teks filler cadence di beranda EN")
 # LB18: lastmod artikel di sitemap = tanggal artikel itu sendiri
 _dates = {build.parse_md(md)["slug"]: build.parse_md(md)["date"] for md in p.glob("*.md") if not md.name.endswith(".id.md")}

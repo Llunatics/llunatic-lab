@@ -45,6 +45,7 @@
   var nav = document.querySelector(".nav");
   var prog = document.querySelector(".progress");
   var backTop = document.querySelector(".back-to-top");
+  var prose = document.querySelector(".prose");
   var rafPending = false;
 
   function syncScroll() {
@@ -53,7 +54,13 @@
     if (nav) nav.classList.toggle("is-scrolled", y > 12);
     if (backTop) backTop.classList.toggle("is-visible", y > 320);
     if (prog) {
-      var max = root.scrollHeight - root.clientHeight;
+      var max;
+      if (prose) {
+        var proseEnd = prose.offsetTop + prose.offsetHeight - window.innerHeight;
+        max = proseEnd > 0 ? proseEnd : (root.scrollHeight - root.clientHeight);
+      } else {
+        max = root.scrollHeight - root.clientHeight;
+      }
       prog.style.width = (max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0) + "%";
     }
   }
@@ -278,6 +285,131 @@
     });
     track.setAttribute("data-cloned", "1");
   });
+
+  /* ---------- live local clock ---------- */
+  var clockEls = document.querySelectorAll("[data-clock]");
+  if (clockEls.length) {
+    function pad2(n) { return n < 10 ? "0" + n : String(n); }
+    function formatClock() {
+      var now = new Date();
+      var hh = pad2(now.getHours());
+      var mm = pad2(now.getMinutes());
+      var ss = pad2(now.getSeconds());
+      var tz = "";
+      try {
+        var parts = Intl.DateTimeFormat(undefined, { timeZoneName: "short" }).formatToParts(now);
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === "timeZoneName") { tz = " " + parts[i].value; break; }
+        }
+      } catch (e) {}
+      return hh + ":" + mm + ":" + ss + tz;
+    }
+    function tickClock() {
+      var txt = formatClock();
+      clockEls.forEach(function (el) { el.textContent = txt; });
+    }
+    tickClock();
+    window.setInterval(tickClock, 1000);
+  }
+
+  /* ---------- live hero terminal typing ---------- */
+  var heroTerm = document.querySelector(".hero-term");
+  if (heroTerm) {
+    var cmdEl = heroTerm.querySelector("[data-term-cmd]");
+    var outEl = heroTerm.querySelector("[data-term-out]");
+    var dataEl = heroTerm.querySelector(".term-data");
+    var cmds = [];
+    if (dataEl) {
+      try { cmds = JSON.parse(dataEl.textContent || "[]"); } catch (e) { cmds = []; }
+    }
+    if (reduceMotion || !cmdEl || !outEl || !cmds.length) {
+      heroTerm.classList.add("is-static");
+      heroTerm.setAttribute("data-term-state", "static");
+    } else {
+      var cmdIdx = 0;
+      var termTimer = null;
+
+      function renderOut(lines) {
+        outEl.textContent = "";
+        lines.forEach(function (line, idx) {
+          var row = document.createElement("div");
+          row.className = "term-out-row is-new";
+          row.textContent = line;
+          row.style.animationDelay = (idx * 55) + "ms";
+          outEl.appendChild(row);
+        });
+      }
+
+      function schedule(fn, ms) {
+        clearTimeout(termTimer);
+        termTimer = window.setTimeout(function () {
+          if (document.visibilityState === "hidden") {
+            schedule(fn, 600);
+            return;
+          }
+          fn();
+        }, ms);
+      }
+
+      function typeCommand(item, pos) {
+        heroTerm.setAttribute("data-term-state", "typing");
+        cmdEl.textContent = item.cmd.slice(0, pos);
+        if (pos < item.cmd.length) {
+          var jitter = 42 + ((pos * 17) % 28);
+          schedule(function () { typeCommand(item, pos + 1); }, jitter);
+        } else {
+          schedule(function () {
+            heroTerm.setAttribute("data-term-state", "showing");
+            renderOut(item.out || []);
+            schedule(function () { eraseCommand(item.cmd, item.cmd.length); }, 2500);
+          }, 160);
+        }
+      }
+
+      function eraseCommand(text, pos) {
+        heroTerm.setAttribute("data-term-state", "erasing");
+        if (pos > 0) {
+          cmdEl.textContent = text.slice(0, pos - 1);
+          schedule(function () { eraseCommand(text, pos - 1); }, 24);
+        } else {
+          outEl.textContent = "";
+          cmdIdx = (cmdIdx + 1) % cmds.length;
+          schedule(function () { typeCommand(cmds[cmdIdx], 1); }, 200);
+        }
+      }
+
+      schedule(function () {
+        outEl.textContent = "";
+        cmdEl.textContent = "";
+        typeCommand(cmds[0], 1);
+      }, 420);
+    }
+  }
+
+  /* ---------- page fade transitions ---------- */
+  window.addEventListener("pageshow", function () {
+    document.body.classList.remove("is-leaving");
+  });
+  if (!reduceMotion) {
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      if (a.target && a.target !== "_self") return;
+      if (a.hasAttribute("download")) return;
+      var href = a.getAttribute("href");
+      if (!href || href.charAt(0) === "#" || href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) return;
+      var dest;
+      try { dest = new URL(a.href, window.location.href); } catch (err) { return; }
+      if (dest.origin !== window.location.origin) return;
+      if (dest.pathname === window.location.pathname && dest.search === window.location.search) return;
+      e.preventDefault();
+      document.body.classList.add("is-leaving");
+      window.setTimeout(function () {
+        window.location.href = dest.href;
+      }, 140);
+    });
+  }
 
   /* ---------- footer year ---------- */
   document.querySelectorAll(".js-year").forEach(function (el) {

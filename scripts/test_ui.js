@@ -41,6 +41,11 @@ class LocalResources extends ResourceLoader {
   const tickerTrack = document.querySelector(".ticker-track");
   ok(tickerTrack !== null && tickerTrack.getAttribute("data-cloned") === "1", "ticker marquee aktif dan diduplikasi seamless");
   ok(tickerTrack.querySelectorAll("a.ticker-item").length >= 16, "ticker berisi link artikel asli + klon loop");
+  const clockEl = document.querySelector("[data-clock]");
+  ok(clockEl !== null && /\d{2}:\d{2}:\d{2}/.test(clockEl.textContent), "jam lokal live terformat HH:MM:SS");
+  const heroTerm = document.querySelector(".hero-term");
+  ok(heroTerm !== null && ["typing", "showing", "erasing"].includes(heroTerm.getAttribute("data-term-state")),
+    "hero terminal hidup berjalan");
   document.querySelector(".theme-toggle").click();
   ok(document.documentElement.getAttribute("data-theme") === "light", "toggle -> light");
   ok(win.localStorage.getItem("llunatic-theme") === "light", "tema tersimpan");
@@ -158,6 +163,12 @@ class LocalResources extends ResourceLoader {
   await new Promise(r => setTimeout(r, 800));
   ok(!dom3.window.document.documentElement.classList.contains("has-reveal"),
     "prefers-reduced-motion menonaktifkan has-reveal");
+  const staticTerm = dom3.window.document.querySelector(".hero-term");
+  ok(staticTerm !== null && staticTerm.classList.contains("is-static"),
+    "prefers-reduced-motion membekukan animasi typing terminal");
 
+  dom.window.close();
+  dom2.window.close();
+  dom3.window.close();
   console.log("\n" + n + " asersi UI lolos.");
 })().catch(e => { console.error(e); process.exit(1); });
